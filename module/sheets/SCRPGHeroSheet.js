@@ -55,6 +55,16 @@ export class SCRPGCharacterSheet extends CharacterSheetBehavior(HandlebarsApplic
             cssClass:this.isEditable ? "editable" : "locked"});
     }
 
+    _replaceHTML(result, content, options) {
+        // Foundry saves scroll inside a Handlebars part. The Hero scrolls on
+        // the outer window-content instead; replacing the body can reset it.
+        const {scrollTop, scrollLeft} = content;
+        super._replaceHTML(result, content, options);
+        if (!options.isFirstRender && result.body) {
+            Object.assign(content, {scrollTop, scrollLeft});
+        }
+    }
+
     _attachPartListeners(partId, root, options) {
         super._attachPartListeners(partId,root,options);
         if (partId!=="body") return;

@@ -1047,9 +1047,33 @@
 .scrpg-hero-v2 :is(.hero-point,.scrpg-issue-bar,.collections) input[type=checkbox]::after {
     content: none;
 }
-.scrpg-hero-v2 .collections input[type=checkbox] {
-    appearance: auto;
-    accent-color: #223a62;
+.scrpg-hero-v2 .issues-grid .collections .scrpg-collections-pages {
+    color: #223a62;
+}
+.scrpg-hero-v2 .issues-grid .collections .scrpg-collections-pages button {
+    --button-text-color: #223a62;
+    --button-background-color: #fff;
+    --button-border-color: #66758a;
+    --button-hover-text-color: #223a62;
+    --button-hover-background-color: #e7f0fa;
+    --button-hover-border-color: #254d75;
+}
+.scrpg-hero-v2 .issues-grid .collections .scrpg-collections-pages button:disabled {
+    --button-text-color: #546278;
+    opacity: 1;
+}
+@media (forced-colors: none) {
+    .scrpg-hero-v2 .issues-grid .collections input[data-collection-field=used] {
+        appearance: none;
+        background: #fff;
+        border: 1px solid #66758a;
+        border-radius: 2px;
+    }
+    .scrpg-hero-v2 .issues-grid .collections input[data-collection-field=used]:checked {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3 3 7-7' fill='none' stroke='%23223a62' stroke-width='2'/%3E%3C/svg%3E");
+        background-position: center;
+        background-repeat: no-repeat;
+    }
 }
 .scrpg-hero-v2 :is(.hero-point,.scrpg-issue-bar,.collections) input[type=checkbox]:focus-visible {
     outline: 2px solid #254d75;

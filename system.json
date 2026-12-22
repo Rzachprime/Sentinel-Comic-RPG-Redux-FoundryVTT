@@ -17,7 +17,7 @@
             "name": "GamerDragon"
         }
     ],
-    "version": "1.6.0-alpha.95",
+    "version": "1.6.0-alpha.96",
     "compatibility": {
         "minimum": "14",
         "verified": "14.371",
@@ -93,7 +93,7 @@
     "initiative": "N/A",
     "url": "https://github.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT",
     "manifest": "https://raw.githubusercontent.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/refs/heads/main/system.json",
-    "download": "https://github.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/releases/download/v1.6.0-alpha.95/scrpg.zip",
+    "download": "https://github.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/releases/download/v1.6.0-alpha.96/scrpg.zip",
     "grid": {
         "type": 1,
         "distance": 5,
