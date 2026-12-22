@@ -92,7 +92,7 @@
     "primaryTokenAttribute": "wounds",
     "initiative": "N/A",
     "url": "https://github.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT",
-    "manifest": "https://raw.githubusercontent.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/main/system.json",
+    "manifest": "https://raw.githubusercontent.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/refs/heads/main/system.json",
     "download": "https://github.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/releases/download/v1.6.0-alpha.95/scrpg.zip",
     "grid": {
         "type": 1,

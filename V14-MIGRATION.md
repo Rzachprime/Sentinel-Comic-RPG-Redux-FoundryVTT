@@ -16,6 +16,8 @@ Run node --test tests/*.test.mjs with Node 24 and FOUNDRY_APP_ROOT pointing at F
 Build an offline candidate with scripts/Build-Release.ps1. Before deploying it, install using an isolated Foundry data directory and a copied world. Open a hero and each NPC sheet, change health/status, roll, link a summon, try a player session, and restart. Test previously imported macros and an old actor with an embedded ability. Do not replace the installed system or reopen a production world with the candidate until those checks pass.
 
 
+The permanent install and update URL is the public `main` branch’s `system.json` (see the README). Keep a distinct internal version, release tag and versioned ZIP URL for each build. Publish and verify the versioned release assets before advancing the public manifest on `main`; do not point it at a draft. The permanent link works for prereleases without labeling them as stable.
+
 ## Application V2 rollout
 
 - First slice: item editors use Foundry's ItemSheetV2 while retaining existing templates and field paths. Confirmation dialogs use DialogV2. Hero, NPC and planning actor sheets still use V1 and may log a warning.

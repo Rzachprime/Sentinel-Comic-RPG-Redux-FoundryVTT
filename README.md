@@ -13,9 +13,13 @@ This is an unofficial package and a copy of the rulebook will be required to use
 ## Install or update
 
 1. Back up any existing SCRPG world using Foundry's Setup screen.
-2. Open this repository's [Releases](https://github.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/releases) and select the desired release. Copy the link to its **system.json** asset.
-3. In Foundry Setup, go to **Game Systems → Install System**, paste that link in **Manifest URL**, and install.
-4. Launch your world and keep Foundry's backup option enabled if it prompts you to migrate.
+2. In Foundry Setup, go to **Game Systems → Install System** and paste the permanent manifest into **Manifest URL**:
+
+   `https://raw.githubusercontent.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/refs/heads/main/system.json`
+
+3. Install, then launch your world. Keep Foundry’s backup option enabled if it prompts you to migrate.
+
+The permanent link points to the current published Redux build, including prereleases. To pin an older build, use its **system.json** asset from [Releases](https://github.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/releases).
 
 If your system was installed from the old fork, use the Redux manifest rather than the old Update button for the first switch. Do not uninstall or delete your worlds. The public system does not include the Core Rulebook, private compendiums, or personal worlds. You can use its sheets with your own hand-entered content or compatible packs you have permission to use.
 
