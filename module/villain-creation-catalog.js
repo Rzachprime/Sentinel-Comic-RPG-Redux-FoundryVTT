@@ -1,8 +1,24 @@
 
-import { displaySource, normalizeSearch } from "./compendium-browser-index.js";
+import { compareCreationEntries, displaySource, normalizeSearch } from "./compendium-browser-index.js";
 
 const clean = value => typeof value === "string" ? value.trim() : "";
 export const VILLAIN_DICE = Object.freeze(["d4","d6","d8","d10","d12"]);
+const knownDie = value => VILLAIN_DICE.includes(value);
+
+export function readVillainApproachDice(doc) {
+    const dice = doc?.type === "villainApproach" ? doc.flags?.scrpg?.approachDice : null;
+    if (!dice || typeof dice !== "object" || Array.isArray(dice)) return null;
+    const powers = Array.isArray(dice.powers) ? dice.powers.filter(knownDie) : [];
+    const qualities = Array.isArray(dice.qualities) ? dice.qualities.filter(knownDie) : [];
+    const roleplaying = knownDie(dice.roleplaying) ? dice.roleplaying : null;
+    return powers.length || qualities.length || roleplaying ? {powers,qualities,roleplaying} : null;
+}
+
+export function readVillainArchetypeDice(doc) {
+    const rows = doc?.type === "villainArchetype" ? doc.flags?.scrpg?.statusRows : null;
+    return Array.isArray(rows) ? rows.filter(row => clean(row?.name) && knownDie(row.die))
+        .map(({name,die}) => ({name,die})) : [];
+}
 export const observesVillainDocument = (doc,user=game.user) =>
     doc?.visible===true && (!doc.testUserPermission || doc.testUserPermission(user,"OBSERVER"));
 
@@ -43,7 +59,7 @@ export function distinctVillainEntries(rows, preferred) {
         ids.add(id);
         if (key) printed.add(key);
         return true;
-    }).sort((a,b) => a.name.localeCompare(b.name) || a.reference.localeCompare(b.reference));
+    }).sort(compareCreationEntries);
 }
 
 const FIELDS = ["flags.scrpg.source","flags.scrpg.page","flags.scrpg.category","flags.scrpg.audience",

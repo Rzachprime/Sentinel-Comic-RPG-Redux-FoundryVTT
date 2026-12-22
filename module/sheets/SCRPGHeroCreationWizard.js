@@ -6,7 +6,7 @@ import {
 } from "../hero-creation-catalog.js";
 import { applyHeroCreationOption, appendHeroCreationAbilities } from "../hero-creation-apply.js";
 import {isRedWizardAbility,ownedRedAbility,redAbilityRows} from "../hero-creation-red.js";
-import {normalizeSearch} from "../compendium-browser-index.js";
+import {compareCreationEntries,normalizeSearch} from "../compendium-browser-index.js";
 
 const TABS = Object.freeze([
     {id:"backgrounds", title:"Backgrounds", field:"background", label:"Background", incoming:"Background"},
@@ -27,13 +27,13 @@ const ASSIGNMENT_STEPS = Object.freeze({
     powerSources:{label:"Power Source",flag:"powerSourceAssignmentDice",prior:"backgrounds"},
     archetypes:{label:"Archetype",flag:"archetypeAssignmentDice",prior:"powerSources"}
 });
-const PROCEDURAL_NOTES = {
-    backgrounds:"Choose manually or roll two d10s. The total is previewed first; either die is also a valid choice.",
-    powerSources:"Use the dice from the chosen Background. Check the source’s guidance for which traits and abilities to add.",
-    archetypes:"Use the dice from the chosen Power Source. Follow the guidance for any required traits or special choices.",
-    personalities:"Apply a Personality to set the Hero’s Status dice, Out ability, and backstory Quality. Check the effect on any existing choices.",
-    red:"Choose from the category associated with the trait you intend to use. The builder does not enforce eligibility or the number of selections.",
-    health:"Core Rulebook, p. 113. Choose the fixed +4 option here, or calculate and enter Health manually on the Hero sheet."
+const RULEBOOK_PAGES = {
+    backgrounds:"pp. 48–54",
+    powerSources:"pp. 56–70",
+    archetypes:"pp. 72–98",
+    personalities:"pp. 100–105",
+    red:"pp. 106–111",
+    health:"p. 113"
 };
 
 const byId = id => TABS.find(tab => tab.id === id);
@@ -42,9 +42,7 @@ const string = value => typeof value === "string" ? value : "";
 const diceList = dice => Array.isArray(dice) ? dice.filter(die => DIE_TYPES.includes(die)) : [];
 function nextDiceFor(profile) {
     if (diceList(profile?.nextStepDice).length) return profile.nextStepDice;
-    if (diceList(profile?.archetypeDice).length) return profile.archetypeDice;
-    // Verified Core archetype entries all use two d10s for the Personality step.
-    return profile?.type==="archetypes" && profile.sourceKey==="core rulebook" ? ["d10","d10"] : [];
+    return diceList(profile?.archetypeDice);
 }
 const dieRows = dice => diceList(dice).map(die => ({die,label:die.toUpperCase()}));
 const BACKGROUND_QUALITIES = /^(?:any )?(?:Mental|Physical|Information|Social)(?: or (?:Mental|Physical|Information|Social))*$/i;
@@ -79,7 +77,7 @@ function traitRows(catalog,profile) {
             if (key && (!previous || score(row)>score(previous))) byName.set(key,row);
         }
         return [...byName.values()].map(row=>({...row,traitType,suggested:recommendations.guided && recommended.has(nameKey(row))}))
-            .sort((a,b)=>Number(b.suggested)-Number(a.suggested));
+            .sort(compareCreationEntries);
     };
     return {power:list(catalog.powers ?? [],recommendations.powers,"power"),
         quality:list(catalog.qualities ?? [],recommendations.qualities,"quality")};
@@ -137,8 +135,7 @@ function sourceRender(profile) {
     const status = profile.statusDie;
     const choices=profile.type==="backgrounds" ? backgroundChoices(profile.eligibility) : [];
     return {...profile, ref:sourceRef(profile), assignment:dieRows(profile.assignmentDice),
-        choices, requiredChoices:choices.filter(row=>row.required).map(row=>row.label).join(", "),
-        coreBackground:profile.type==="backgrounds" && profile.sourceKey==="core rulebook",
+        choices,
         nextDice:dieRows(nextDiceFor(profile)),
         status:status && Object.entries(status).filter(([,die])=>DIE_TYPES.includes(die))
             .map(([zone,die])=>({zone,die})),
@@ -283,7 +280,7 @@ function buildWizard({ ApplicationV2, HandlebarsApplicationMixin }) {
             const redGroups=this.tab==="red" ? await this.prepareRedGroups(catalog) : [];
             const backgrounds=this.tab==="backgrounds";
             return {...parent, name:this.actor.name, fromUnlinkedToken:this.fromUnlinkedToken, tab:this.tab, tabs:TABS.map(item=>({...item,active:item.id===this.tab})),
-                red:this.tab==="red", redGroups, finalHealth:earliest, extraPowerDie, extraPowerChoices:sourceExtraPowerChoices(this.extraPowerRows), personality:this.tab==="personalities", note:PROCEDURAL_NOTES[this.tab],
+                red:this.tab==="red", redGroups, finalHealth:earliest, extraPowerDie, extraPowerChoices:sourceExtraPowerChoices(this.extraPowerRows), personality:this.tab==="personalities", reference:RULEBOOK_PAGES[this.tab], stepTitle:tab.title,
                 options:visibleSourceRows.map(row=>({...row,active:row.uuid===this.focusedUuid,ref:sourceRef(row)})),
                 profile:sourceRender(profile), hasProfile:Boolean(profile), current:tab.field ? this.actor.system[tab.field] : "",
                 currentField:tab.label, eligiblePrinciples:this.principles.length,
@@ -510,7 +507,7 @@ function buildWizard({ ApplicationV2, HandlebarsApplicationMixin }) {
             return this.perform(async()=>{
                 const confirmed=await foundry.applications.api.DialogV2.confirm({
                     window:{title:"Set Starting Health?"},rejectClose:false,
-                    content:`<p>Set both current and maximum Health to ${max}? (8 + ${displayed.red.toUpperCase()} maximum + ${die.toUpperCase()} maximum + 4.)</p>`
+                    content:`<p>Set both current and maximum Health to ${max}? See the Core Rulebook, p. 113.</p>`
                 });
                 if (!confirmed) return "Health unchanged.";
                 if (!eligibleRead(this.actor,game.user)) throw Error("This Hero is no longer editable.");
@@ -534,7 +531,7 @@ function buildWizard({ ApplicationV2, HandlebarsApplicationMixin }) {
             const row=!manual && sourceExtraPowerChoices(this.extraPowerRows).find(entry=>entry.uuid===key);
             const name=manual ? manualExtraPowerName(panel.querySelector("[data-extra-power-manual]")?.value,this.extraPowerRows) : row?.name;
             return this.perform(async()=>{
-                if (!name) throw Error("Choose or enter a Power outside the printed eligibility list.");
+                if (!name) throw Error("Choose a listed Power or check your manual entry against the source.");
                 const source=await this.selectedDocument(profile);
                 if (sourceExtraPowerDie(this.deps.profile(source))!==eligibleDie) throw Error("This Power Source no longer offers an extra die.");
                 let payload={name,type:"power",system:{}};
@@ -551,15 +548,15 @@ function buildWizard({ ApplicationV2, HandlebarsApplicationMixin }) {
                 }
                 if (!eligibleRead(this.actor,game.user)) throw Error("This Hero is no longer editable.");
                 const powers=Array.from(this.actor.items ?? []).filter(item=>item.type==="power");
-                if (powers.some(item=>item.flags?.scrpg?.heroCreation?.sourceExtraPower==="supernatural")) {
-                    throw Error("This Hero already has a Supernatural extra Power. Edit or remove it on the Hero sheet.");
+                if (powers.some(item=>Boolean(item.flags?.scrpg?.heroCreation?.sourceExtraPower))) {
+                    throw Error("This Hero already has an extra Power from creation. Edit or remove it on the Hero sheet.");
                 }
                 if (powers.some(item=>(!item.system?.aux || item.system.aux==="main") && normalizeSearch(item.name)===normalizeSearch(name))) {
                     throw Error("This Hero already has that Power. Assign its die on the Hero sheet instead.");
                 }
                 payload.system={...payload.system,aux:"main",dieType:eligibleDie};
                 payload.flags={...payload.flags,scrpg:{...payload.flags?.scrpg,heroCreation:{
-                    ...payload.flags?.scrpg?.heroCreation,sourceExtraPower:"supernatural"
+                    ...payload.flags?.scrpg?.heroCreation,sourceExtraPower:profile.uuid
                 }}};
                 const [created]=await this.actor.createEmbeddedDocuments("Item",[payload]);
                 if (!created) throw Error("That Power was not added.");
@@ -672,8 +669,8 @@ function buildWizard({ ApplicationV2, HandlebarsApplicationMixin }) {
                     .map(name=>`${value}: ${name}`)))];
                 const reference=alternativeChoices.length ? " Choices: "+alternativeChoices.join("; ")+"."
                     : totalChoices.length ? " Total matches "+totalChoices.join("; ")+"."
-                        : archetype ? " Check one die or the sum of any two against the Core Rulebook Archetypes chart (p. 72)."
-                            : " Use the printed table to interpret the dice.";
+                        : archetype ? " See the Core Rulebook Archetypes chart (p. 72)."
+                            : " See the Core Rulebook Personalities chart (p. 100).";
                 await roll.toMessage({speaker:foundry.documents.ChatMessage.getSpeaker({actor:this.actor}),
                     flavor:escape(`Hero Creation: ${opts.label} (${opts.formula}).${reference}`)});
                 return `${opts.label} dice posted to chat. No choice was applied.`;

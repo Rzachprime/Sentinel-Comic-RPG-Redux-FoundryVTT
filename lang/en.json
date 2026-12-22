@@ -18,10 +18,6 @@
             "minion": "Minion Roster (Legacy)"
         }
     },
-    "SCRPG.actorCreation.characters": "Characters",
-    "SCRPG.actorCreation.planning": "Scene & Adventure Tools",
-    "SCRPG.actorCreation.rosters": "Rosters",
-    "SCRPG.actorCreation.other": "Other",
     "ACTOR.TypeHero": "Hero",
     "ACTOR.TypeVillain": "Villain",
     "ACTOR.TypeEnvironment": "Environment",
@@ -49,6 +45,12 @@
     "SETTINGS.autoDefeatedInitiative.name": "Automatically mark defeated participants",
     "SETTINGS.autoDefeatedInitiative.hint": "Move participants to Defeated when their remaining Health reaches zero or a knockout is saved. The GM can still mark participants manually.",
     "SCRPG": {
+        "actorCreation": {
+            "characters": "Characters",
+            "planning": "Scene & Adventure Tools",
+            "rosters": "Rosters",
+            "other": "Other"
+        },
         "Credits": {
             "Title": "System Credits",
             "Open": "View Credits",

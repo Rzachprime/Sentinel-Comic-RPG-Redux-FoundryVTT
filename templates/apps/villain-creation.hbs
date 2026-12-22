@@ -30,7 +30,7 @@
     </aside>
     {{/if}}
     <main class="hero-create-detail" aria-label="{{step.title}} details">
-      <p class="hero-create-detail-note">{{step.note}} <strong>Core Rulebook, {{step.ref}}.</strong> For supplemental entries, check the listed source.</p>
+      <p class="hero-create-detail-note">See the <strong>Core Rulebook, {{step.ref}}</strong>, for {{step.title}}. For supplemental entries, see the listed source.</p>
       {{#if profile}}
       <section class="hero-create-panel">
         <header class="hero-create-profile">
@@ -47,14 +47,13 @@
         {{/if}}
         {{#if profile.assignment}}
         <div class="villain-create-assignment SCRPG">
-          <strong>Power dice</strong><div class="hero-create-dice">{{#each profile.powers}}<span class="hero-create-die" draggable="true" data-villain-die-drag="{{this}}" title="Drag {{this}}">{{scrpgDieLabel this true}}</span>{{/each}}</div>
-          <strong>Quality dice</strong><div class="hero-create-dice">{{#each profile.qualities}}<span class="hero-create-die" draggable="true" data-villain-die-drag="{{this}}" title="Drag {{this}}">{{scrpgDieLabel this true}}</span>{{/each}}</div>
-          <strong>Roleplaying Quality</strong><span class="hero-create-die" draggable="true" data-villain-die-drag="d8" title="Drag d8">{{scrpgDieLabel "d8" true}}</span>
+          {{#if profile.powers.length}}<strong>Power dice</strong><div class="hero-create-dice">{{#each profile.powers}}<span class="hero-create-die" draggable="true" data-villain-die-drag="{{this}}" title="Drag {{this}}">{{scrpgDieLabel this true}}</span>{{/each}}</div>{{/if}}
+          {{#if profile.qualities.length}}<strong>Quality dice</strong><div class="hero-create-dice">{{#each profile.qualities}}<span class="hero-create-die" draggable="true" data-villain-die-drag="{{this}}" title="Drag {{this}}">{{scrpgDieLabel this true}}</span>{{/each}}</div>{{/if}}
+          {{#if profile.roleplaying}}<strong>Roleplaying Quality</strong><span class="hero-create-die" draggable="true" data-villain-die-drag="{{profile.roleplaying}}" title="Drag {{profile.roleplaying}}">{{scrpgDieLabel profile.roleplaying true}}</span>{{/if}}
         </div>
         {{/if}}
         {{#if profile.statusBasis}}<p><strong>Status Basis:</strong> {{profile.statusBasis}}</p>{{/if}}
         {{#if profile.statuses.length}}
-        <p>For condition-based Status, choose Archetype on the Combat page and select the row that applies. Health-based Archetypes can use the Health bands.</p>
         <ul class="villain-create-status SCRPG">
           {{#each profile.statuses}}<li><span>{{name}}</span>{{scrpgDieLabel die true}}</li>{{/each}}
         </ul>
@@ -65,7 +64,7 @@
       {{#if offers.length}}
       <section class="hero-create-panel">
         <h2>{{step.title}} Abilities</h2>
-        <p>Refer to the source for how many to choose. Open an Item to read it, or drag its name onto the sheet.</p>
+        <p>Open an Item to view its entry, or drag its name onto the sheet.</p>
         <ul class="villain-create-ability-list">
           {{#each offers}}
           <li>

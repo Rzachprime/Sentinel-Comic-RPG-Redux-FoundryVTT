@@ -77,6 +77,15 @@
     block-size: auto;
     padding: .25rem .4rem;
 }
+.SCRPG.sheet.item .npc-build-dice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    margin: 0;
+    gap: .35rem .65rem;
+    align-items: center;
+}
+.SCRPG.sheet.item .npc-build-dice dt { font-weight: 600; overflow-wrap: anywhere; }
+.SCRPG.sheet.item .npc-build-dice dd { min-inline-size: 0; margin: 0; }
 .SCRPG.sheet.item .npc-build-item prose-mirror {
     --min-height: 8rem;
     --input-text-color: #251f23;

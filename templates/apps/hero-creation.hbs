@@ -14,7 +14,7 @@
   </nav>
   {{#if backgrounds}}
   <div class="hero-create-step-intro">
-    <p class="hero-create-intro">{{note}}</p>
+    <p class="hero-create-intro">See the <strong>Core Rulebook, {{reference}}</strong>, for Backgrounds.</p>
     <button type="button" data-action="roll" data-creation-roll="background" {{#if busy}}disabled{{/if}}>Roll Background (2d10)</button>
   </div>
   {{#if backgroundRoll}}
@@ -26,7 +26,7 @@
   </div>
   {{/if}}
   {{else}}
-  <p class="hero-create-intro">Choose manually or roll when you want. The Hero and GM decide which options meet the rules; the wizard does not enforce selections.</p>
+  {{#if reference}}<p class="hero-create-intro">See the <strong>Core Rulebook, {{reference}}</strong>, for {{stepTitle}}.</p>{{/if}}
   {{/if}}
   {{#if fromUnlinkedToken}}<p class="hero-create-feedback" role="status">This wizard edits {{name}} in the Actors sidebar. To drag dice or traits from here, open that Hero from the sidebar instead of using the unlinked token sheet.</p>{{/if}}
   {{#if problems.length}}<details class="hero-create-library-issues"><summary>Library notices</summary><ul>{{#each problems}}<li>{{this}}</li>{{/each}}</ul></details>{{/if}}
@@ -48,7 +48,6 @@
     </aside>
     {{/unless}}
     <main class="hero-create-detail">
-      {{#unless backgrounds}}<p class="hero-create-detail-note">{{note}}</p>{{/unless}}
       {{#if profile}}
       <section class="hero-create-panel">
         <header class="hero-create-profile">
@@ -60,21 +59,18 @@
           {{#if profile.choices.length}}<strong>Printed Quality Choices</strong>
           <ul>{{#each profile.choices}}<li>{{label}}{{#if required}} <strong>(required)</strong>{{/if}}</li>{{/each}}</ul>{{/if}}
           {{#if profile.assignment.length}}
-          <strong>Assign Dice to Selections</strong>
-          {{#if profile.requiredChoices}}<p>Include <strong>{{profile.requiredChoices}}</strong> among your selections.</p>{{/if}}
-          <p>Choose {{profile.assignment.length}} eligible Qualities and assign one of these dice to each.</p>
+          <strong>Assignment Dice</strong>
           <div class="hero-create-dice">
             {{#each profile.assignment}}
             <span class="hero-create-die SCRPG" draggable="true" data-creation-drag="die" data-creation-drag-key="{{die}}" title="Drag {{label}} onto a Quality's die rating">{{scrpgDieLabel die true}}</span>
             {{/each}}
           </div>
           {{else}}<p>No assignment dice are listed for this Background.</p>{{/if}}
-          <p class="hero-create-rulebook-ref">{{#if profile.coreBackground}}For specifics, refer to the Core Rulebook (pp. 44–45, 48–54).{{else}}For specifics, refer to this Background's source.{{/if}}</p>
+          <p class="hero-create-rulebook-ref">See the source listed on this entry for its rules.</p>
         </div>
         {{else}}
         {{#if profile.eligibility}}<p><strong>Printed choices:</strong> {{profile.eligibility}}</p>{{/if}}
         {{/if}}
-        {{#if profile.guidance.length}}<ul>{{#each profile.guidance}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
         {{#if profile.principleCategory}}
         <button type="button" data-action="principle" data-hero-creation-principle {{#unless eligiblePrinciples}}disabled{{/unless}} {{#if busy}}disabled{{/if}}>Choose a {{profile.principleCategory}} Principle</button>
         {{#unless eligiblePrinciples}}<p>No visible principles match this category.</p>{{/unless}}
@@ -98,26 +94,26 @@
         {{#if finalHealth.initialized}}
         <p>This Hero already has Health set. Edit established Health on the Hero sheet.</p>
         {{else if finalHealth.ready}}
-        <p>Fixed option: 8 + your Red die's maximum + the chosen trait die's maximum + 4. This sets both current and maximum Health and the printed Health ranges.</p>
+        <p>Preview the fixed Starting Health option before applying it to the sheet.</p>
         <p><strong>Red die:</strong> {{scrpgDieLabel finalHealth.red true}}</p>
         <label>Starting Health trait
           <select class="scrpg-paper-select" data-starting-health-trait {{#if busy}}disabled{{/if}}>
             {{#each finalHealth.traits}}<option value="{{id}}">{{name}} ({{die}})</option>
-            {{else}}<option value="none">No eligible Athletic Power or Mental Quality (d4)</option>{{/each}}
+            {{else}}<option value="none">No eligible trait (d4)</option>{{/each}}
           </select>
         </label>
         <button type="button" data-action="startingHealth" {{#if busy}}disabled{{/if}}>Review Starting Health</button>
-        <p>If an eligible custom trait is missing here, or you prefer the rolled option, use the rulebook and set Health on the Hero sheet.</p>
+        <p>You can also enter Health on the Hero sheet.</p>
         {{else}}
-        <p>Apply a Personality with a Red Status die before calculating Starting Health.</p>
+        <p>Starting Health preview unavailable: no Personality with a Red Status die is set.</p>
         {{/if}}
       </section>
       {{/if}}
 
       {{#if extraPowerDie}}
-      <section class="hero-create-panel" data-creation-extra-power aria-label="Supernatural extra Power">
+      <section class="hero-create-panel" data-creation-extra-power aria-label="Power Source extra Power">
         <h2>Extra Power: {{scrpgDieLabel extraPowerDie true}}</h2>
-        <p>Choose one Power outside the printed Supernatural list. This uses a separate d10, not a die from the Background.</p>
+        <p>Check this Power Source’s entry for eligibility.</p>
         {{#if extraPowerChoices.length}}
         <label>Power
           <select class="scrpg-paper-select" data-extra-power-choice {{#if busy}}disabled{{/if}}>
@@ -129,7 +125,7 @@
         {{else}}<p>No eligible off-list Powers are visible in the library.</p>{{/if}}
         <details data-creation-disclosure="extra-power-manual">
           <summary>Enter a Power manually</summary>
-          <p>Check the printed eligibility before entering the name. This creates a new sheet Power, not a copy of an inaccessible library Item.</p>
+          <p>This adds a new Power to the sheet without copying a library item.</p>
           <label>Off-list Power name <input type="text" maxlength="180" data-extra-power-manual {{#if busy}}disabled{{/if}}></label>
           <button type="button" data-action="extraPower" data-creation-manual="true" {{#if busy}}disabled{{/if}}>Add Named Power</button>
         </details>
@@ -140,7 +136,7 @@
       <section class="hero-create-panel">
         <h2>Assign Dice</h2>
         {{#if assignmentDice.length}}
-        <p>Assignment dice from your applied {{assignmentSourceStep}}: <strong>{{assignmentSource}}</strong>. Use the die sizes, not rolled values.</p>
+        <p>Assignment dice from your applied {{assignmentSourceStep}}: <strong>{{assignmentSource}}</strong>. Drag a die onto a rating on the Hero sheet.</p>
         <div class="hero-create-dice">
           {{#each assignmentDice}}
           <span class="hero-create-die SCRPG" draggable="true" data-creation-drag="die" data-creation-drag-key="{{die}}" title="Drag {{label}} onto a trait’s die rating">{{scrpgDieLabel die true}}</span>
@@ -162,7 +158,7 @@
       {{#if usePowers}}
       <details class="hero-create-panel" data-creation-disclosure="powers">
         <summary>Power Choices</summary>
-        <p>Drag a Power to the Hero sheet or click Add. Use the printed choices above; the list below includes all visible Powers.</p>
+        <p>Drag a Power to the Hero sheet or click Add. This list includes all visible Powers.</p>
         <label>Find a Power <input type="search" data-creation-filter="powers"></label>
         <ul class="hero-create-traits" data-filter-list="powers">
           {{#each traits.power}}
@@ -177,7 +173,7 @@
       {{#if useQualities}}
       <details class="hero-create-panel" data-creation-disclosure="qualities">
         <summary>Quality Choices</summary>
-        <p>Drag a Quality to the Hero sheet or click Add. The list includes all visible Qualities; use the printed choices above to guide your selections.</p>
+        <p>Drag a Quality to the Hero sheet or click Add. This list includes all visible Qualities.</p>
         <label>Find a Quality <input type="search" data-creation-filter="qualities"></label>
         <ul class="hero-create-traits" data-filter-list="qualities">
           {{#each traits.quality}}
@@ -272,7 +268,7 @@
           {{#each roll.dice}}<span class="hero-create-die SCRPG" draggable="true" data-creation-drag="die" data-creation-drag-key="{{die}}" title="Drag {{label}} onto a trait’s die rating">{{scrpgDieLabel die true}}</span>{{/each}}
         </div>{{/if}}{{/unless}}
         <button type="button" data-action="roll" {{#if busy}}disabled{{/if}}>Roll {{roll.formula}} to Chat</button>
-        {{#if assignmentTransfer.archetype}}<p>Use one die result or add any two to find a choice on the Archetypes chart (Core Rulebook, p. 72). Rolling does not apply an Archetype.</p>
+        {{#if assignmentTransfer.archetype}}<p>See the Core Rulebook Archetypes chart (p. 72). Rolling does not apply an Archetype.</p>
         {{else}}<p>This does not make a choice for the Hero.</p>{{/if}}
       </section>
       {{/if}}

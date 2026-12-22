@@ -24,11 +24,10 @@ export function fixedStartingHealth(red,trait) {
     return 8+Number(red.slice(1))+Number(trait.slice(1))+4;
 }
 
-/** Core Supernatural grants a separate d10, outside the incoming Background assignments. */
+/** Only the selected library entry can grant an extra die outside the incoming assignments. */
 export function sourceExtraPowerDie(profile) {
-    return profile?.type==="powerSources" && profile.sourceKey==="core rulebook" &&
-        profile.page===65 && normalizeSearch(profile.name)==="supernatural" && String(profile.eligibility ?? "").trim() &&
-        normalizeSearch(profile.eligibility)!=="varies" ? "d10" : null;
+    return profile?.type==="powerSources" && validDie(profile.extraPowerDie) &&
+        String(profile.eligibility ?? "").trim() && normalizeSearch(profile.eligibility)!=="varies" ? profile.extraPowerDie : null;
 }
 
 export function sourceExtraPowerChoices(rows) {

@@ -1,5 +1,5 @@
 import {distinctHeroCreationOptions,heroCreationProfile,isCustomHeroAbility} from "./hero-creation-catalog.js";
-import {normalizeSearch} from "./compendium-browser-index.js";
+import {compareCreationEntries,normalizeSearch} from "./compendium-browser-index.js";
 
 // Do not turn form-only assignments into global zones, even for custom abilities.
 const heroZones=new Set(["green","yellow","red"]);
@@ -47,7 +47,7 @@ export function redAbilityRows(hero,catalog) {
         groups.set(category,list);
     }
     return [...groups].sort(([a],[b])=>a.localeCompare(b)).map(([category,entries])=>({
-        category,entries:entries.sort((a,b)=>a.name.localeCompare(b.name))
+        category,entries:entries.sort(compareCreationEntries)
     }));
 }
 

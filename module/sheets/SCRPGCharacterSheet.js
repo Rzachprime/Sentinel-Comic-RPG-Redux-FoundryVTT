@@ -483,7 +483,7 @@ export const CharacterSheetBehavior = Base => class SCRPGCharacterBehavior exten
                 buttons: [
                     {action:"edit", label:"Edit", icon:"fa-solid fa-pen"},
                     ...(describeAbilityBindings(this.actor,item).length ? [{action:"rebind",label:"Rebind Traits",icon:"fa-solid fa-link"}] : []),
-                    {action:"delete", label:"DeleteΓÇª", icon:"fa-solid fa-trash"},
+                    {action:"delete", label:"Delete…", icon:"fa-solid fa-trash"},
                     {action:"cancel", label:"Cancel", type:"button", default:true}
                 ]
             });

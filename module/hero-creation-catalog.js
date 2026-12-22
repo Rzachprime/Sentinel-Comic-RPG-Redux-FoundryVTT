@@ -1,4 +1,4 @@
-import { displaySource, normalizeSearch } from "./compendium-browser-index.js";
+import { compareCreationEntries, displaySource, normalizeSearch } from "./compendium-browser-index.js";
 
 const LISTS = Object.freeze({
     backgrounds:"backgrounds", powerSources:"powerSources", archetypes:"archetypes", personality:"personalities",
@@ -7,7 +7,7 @@ const LISTS = Object.freeze({
 const FLAG_KEYS = [
     "source", "page", "category", "audience", "rollIndex", "referenceChartPage", "eligibility", "principleCategory",
     "assignmentDice", "nextStepDice", "archetypeDice", "personalityDice", "guidance", "abilityIds", "abilityId",
-    "customQualityDie", "outOriginal", "powerSource", "custom", "heroCreation.sourceUuid"
+    "customQualityDie", "outOriginal", "powerSource", "extraPowerDie", "custom", "heroCreation.sourceUuid"
 ];
 const INDEX_FIELDS = [
     ...FLAG_KEYS.map(key=>`flags.scrpg.${key}`), "flags.core.sourceId", "_stats.compendiumSource",
@@ -22,7 +22,7 @@ const dieList = val => Array.isArray(val) && val.length && val.every(d=>DICE.has
 const strings = val => Array.isArray(val) ? val.map(clean).filter(Boolean) : [];
 const indexNumber = val => Number.isSafeInteger(val) && val>0 ? val : null;
 const collator = new Intl.Collator(undefined,{sensitivity:"base",numeric:true});
-const order = (a,b)=>collator.compare(a.name,b.name) || collator.compare(a.source,b.source) || a.uuid.localeCompare(b.uuid);
+const order = compareCreationEntries;
 const uuidTail = uuid => uuid.split(".").at(-1);
 const sourceKey = val => normalizeSearch(displaySource(val,""));
 const packageName = packId => clean(packId).split(".")[0];
@@ -97,7 +97,7 @@ export function heroCreationProfile(item, {uuid,packId,title}={}) {
         outOriginal:item.type==="personality" ? clean(f.outOriginal) : "",
         traitDie:["power","quality"].includes(item.type) ? dice(system.dieType) : null,
         zone:item.type==="ability" ? zone : null,actionType:item.type==="ability" ? clean(system.type) : "",
-        powerSource:clean(f.powerSource)
+        powerSource:clean(f.powerSource),extraPowerDie:item.type==="powerSources" ? dice(f.extraPowerDie) : null
     };
 }
 
@@ -177,7 +177,7 @@ export function distinctHeroCreationOptions(rows,preferredUuid) {
         const seen=choices.get(id);
         if (!seen || score(row)>score(seen)) choices.set(id,row);
     }
-    return [...choices.values()];
+    return [...choices.values()].sort(order);
 }
 
 function grouped(rows) {
@@ -276,6 +276,6 @@ export function heroCreationRollTable(entries, selectedProfile) {
         if (!tables.has(key)) tables.set(key,{source:row.source,page:row.referenceChartPage,type:row.type,rows:[]});
         tables.get(key).rows.push(row);
     }
-    return [...tables.values()].sort((a,b)=>collator.compare(a.source,b.source) || a.page-b.page)
+    return [...tables.values()].sort(order)
         .map(table=>({...table,rows:table.rows.sort((a,b)=>a.rollIndex-b.rollIndex || order(a,b))}));
 }

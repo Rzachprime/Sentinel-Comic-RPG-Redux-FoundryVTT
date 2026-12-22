@@ -7,6 +7,7 @@ import { wireAbilityEditor } from "./ability-editor.js";
 import {abilityAutomationEditorView,wireAbilityAutomationEditor} from "./ability-automation-editor.js";
 
 import { isUpgradeHealth, villainUpgradeHealth } from "../villain-upgrade-health.js";
+import { readVillainApproachDice, readVillainArchetypeDice, villainCreationRow } from "../villain-creation-catalog.js";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
@@ -31,6 +32,12 @@ export default class SCRPGItemSheet extends HandlebarsApplicationMixin(ItemSheet
         const data = await super._prepareContext(options);
         const item = this.item;
         if (item.type==="environmentTwist") data.environmentActions=ENVIRONMENT_ACTIONS;
+        if (["villainApproach","villainArchetype"].includes(item.type)) {
+            const reference = villainCreationRow(item);
+            data.buildReference = reference?.originalSource ? reference.reference : "";
+            data.approachDice = readVillainApproachDice(item);
+            data.archetypeDice = readVillainArchetypeDice(item);
+        }
         const system = item.system;
         const enrich = text => foundry.applications.ux.TextEditor.implementation.enrichHTML(text ?? "", {
             relativeTo: item, secrets: item.isOwner

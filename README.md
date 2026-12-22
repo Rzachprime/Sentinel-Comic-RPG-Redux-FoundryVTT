@@ -32,8 +32,8 @@ If your system was installed from the old fork, use the Redux manifest rather th
     - Forms/Modes abilities, powers and description can be filled out on the Auxiliary tab but can also be viewed on the Power tab
     - Form/Mode can be changed on the Auxiliary tab or from the drop-down menu on the Power tab
     - Minion forms and minions can be tacked on minion tab
-- Hero heath ranges are automatically calculated from entering Max health
-- Hero Status is automatically determined from heath range and scene status
+- Hero health ranges are automatically calculated from entering Max health
+- Hero Status is automatically determined from health range and scene status
 - Powers, qualities, and abilities can be added directly on the character sheet
 - Power, quality and status die can be rolled individually
 - Power, quality and status die can be rolled together
@@ -44,7 +44,7 @@ If your system was installed from the old fork, use the Redux manifest rather th
 - Track Bonus and Penalties
     - Penalties will make dice roll chat messages red as a reminder
 - Background, Power Source, Archetype, Personality, and Principles items can be dragged onto the the character sheet
-- Abilites, Environment Twists, and Minion Forms can be submitted to chat
+- Abilities, Environment Twists, and Minion Forms can be submitted to chat
 - Items on character sheets can be edited and deleted by right clicking on them
 
 ## Compendium Browser
@@ -64,7 +64,9 @@ in the browser or from the system settings. Nothing is copied until you choose t
 import. Re-running skips items already copied by the installer and leaves existing
 world Items alone. Imported Items start GM-only; adjust permissions for any copies
 you want to share. The browser can also open and reference the compendiums without
-importing anything.
+importing anything. The creation wizards point to Core Rulebook sections. Villain
+Approach dice are displayed from the selected compendium entry; entries without
+dice still have the manual picker in Villain Creation.
 
 ## Game Settings
 

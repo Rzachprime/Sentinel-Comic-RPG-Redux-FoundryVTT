@@ -2,9 +2,9 @@
 import { normalizeSearch } from "./compendium-browser-index.js";
 import { villainHealth } from "./npcs/rules.js";
 import { prepareDroppedAbility } from "./ability-bindings.js";
-import { VILLAIN_STEPS, CORE_APPROACH_DICE } from "./villain-creation-steps.js";
+import { VILLAIN_STEPS } from "./villain-creation-steps.js";
 import { distinctVillainEntries, observesVillainDocument, villainAbilitiesFor, villainCreationCatalog,
-    villainCreationKind, villainCreationRow, VILLAIN_DICE } from "./villain-creation-catalog.js";
+    readVillainApproachDice, readVillainArchetypeDice, villainCreationKind, villainCreationRow, VILLAIN_DICE } from "./villain-creation-catalog.js";
 import { isUpgradeHealth, villainUpgradeHealth, villainUpgradeHealthSummary, villainHealthExtra } from "./villain-upgrade-health.js";
 export { villainCreationCatalog, villainCreationKind };
 
@@ -88,17 +88,13 @@ export function bindVillainCreationPanel(root,sheet,saveSearch) {
 export function villainBuildProfile(row,doc) {
     if (!row || !doc) return null;
     const flags=doc.flags?.scrpg ?? {};
-    const core=row.originalSource==="Core Rulebook";
-    const name=normalizeSearch(row.name);
-    const assignment=core && row.kind==="villainApproach" && Object.hasOwn(CORE_APPROACH_DICE,name)
-        ? CORE_APPROACH_DICE[name].map(dice=>dice.map(d=>"d"+d)) : null;
+    const assignment=row.kind==="villainApproach" ? readVillainApproachDice(doc) : null;
     return {...row,
         isTemplate:["villainApproach","villainArchetype"].includes(row.kind),
         health:Number.isSafeInteger(doc.system?.health) ? doc.system.health : null,
         statusBasis:typeof flags.statusBasis==="string" ? flags.statusBasis : "",
-        statuses:(Array.isArray(flags.statusRows) ? flags.statusRows : [])
-            .filter(r=>typeof r?.name==="string" && VILLAIN_DICE.includes(r.die)),
-        assignment, powers:assignment?.[0], qualities:assignment?.[1],
+        statuses:readVillainArchetypeDice(doc),
+        assignment, powers:assignment?.powers, qualities:assignment?.qualities, roleplaying:assignment?.roleplaying,
         upgradeHealth:villainUpgradeHealth(doc)?.value ?? null
     };
 }

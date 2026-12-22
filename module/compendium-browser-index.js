@@ -41,6 +41,17 @@ export function displaySource(source, fallback) {
         .replace(/,\s*\d{4} \d{2} \d{2},\s*high res$/i, "").trim();
 }
 
+const LOCAL_SOURCES = new Set(["","world items","homebrew","custom","player created","gm created"]);
+const creationSourceRank = source => source==="core rulebook" ? 0 : LOCAL_SOURCES.has(source) ? 2 : 1;
+
+export function compareCreationEntries(a,b) {
+    const source = row => normalizeSearch(row.source || row.originalSource || row.sourceKey);
+    const left=source(a), right=source(b);
+    return creationSourceRank(left)-creationSourceRank(right)
+        || compare(left,right) || compare(a.name ?? "",b.name ?? "")
+        || (a.page ?? 0)-(b.page ?? 0) || compare(a.uuid ?? "",b.uuid ?? "");
+}
+
 export function supplementFolderPath(pack) {
     const ancestry = [];
     const visited = new Set();

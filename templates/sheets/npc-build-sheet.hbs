@@ -1,6 +1,19 @@
 <div class="npc-build-item">
   <h2><input name="name" value="{{item.name}}" aria-label="Villain build name" /></h2>
   <p>Drag to a villain sheet to set the approach or archetype and its Health adjustment. Existing traits and current Health are retained.</p>
+  {{#if buildReference}}<p><strong>Rules reference:</strong> {{buildReference}}</p>{{/if}}
   <label>Health adjustment <input type="number" name="system.health" value="{{item.system.health}}" /></label>
+  {{#if approachDice}}
+  <dl class="npc-build-dice">
+    {{#if approachDice.powers.length}}<dt>Power dice</dt><dd>{{#each approachDice.powers}}{{scrpgDieLabel this true}} {{/each}}</dd>{{/if}}
+    {{#if approachDice.qualities.length}}<dt>Quality dice</dt><dd>{{#each approachDice.qualities}}{{scrpgDieLabel this true}} {{/each}}</dd>{{/if}}
+    {{#if approachDice.roleplaying}}<dt>Roleplaying Quality</dt><dd>{{scrpgDieLabel approachDice.roleplaying true}}</dd>{{/if}}
+  </dl>
+  {{/if}}
+  {{#if archetypeDice.length}}
+  <dl class="npc-build-dice">
+    {{#each archetypeDice}}<dt>{{name}}</dt><dd>{{scrpgDieLabel die true}}</dd>{{/each}}
+  </dl>
+  {{/if}}
   <div><prose-mirror name="system.description" toggled data-document-uuid="{{item.uuid}}" {{#if editable}}value="{{item.system.description}}"{{else}}disabled{{/if}}>{{{enrichedArchetypeDescription}}}</prose-mirror></div>
 </div>

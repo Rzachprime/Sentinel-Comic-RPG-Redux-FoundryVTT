@@ -1,4 +1,12 @@
 <div class="npc-sheet villain-sheet">
+  {{#*inline "villainNameCard"}}
+    <label class="villain-name villain-identity-card">Villain name
+      <span class="scrpg-fit-title" data-scrpg-fit-title><input name="name" value="{{npcName}}" {{#unless editable}}readonly{{/unless}} /></span>
+    </label>
+  {{/inline}}
+  {{#*inline "villainNameHeader"}}
+    <header class="villain-print-header"><div class="villain-intro">{{> villainNameCard}}</div></header>
+  {{/inline}}
 
   {{#*inline "villainTraitLedger"}}
   <section class="villain-ledger" aria-label="{{title}}" data-hero-trait-surface data-hero-creation-trait-type="{{itemType}}">
@@ -107,7 +115,7 @@
   </nav>
 
   {{#if (eq villainPage "back")}}
-    <h2>{{npcName}}</h2>
+    {{> villainNameHeader}}
     <div class="villain-top-grid" aria-label="Power, Quality, and Status">
       {{> villainTraitLedger title="Powers" entries=powers itemType="power" addLabel="Add Power"}}
       {{> villainTraitLedger title="Qualities" entries=qualities itemType="quality" addLabel="Add Quality"}}
@@ -251,7 +259,7 @@
     {{> villainCombatGroup title="Upgrades" entries=upgrades group="Upgrade" addLabel="Add Upgrade" empty="No upgrades yet."}}
     {{> villainCombatGroup title="Masteries" entries=masteries group="Mastery" addLabel="Add Mastery" empty="No masteries yet."}}
   {{else if (eq villainPage "setup")}}
-    <h2>{{npcName}}</h2>
+    {{> villainNameHeader}}
     <details class="npc-section">
     <summary>Health calculator &middot; p. 239 &middot; total {{healthCalculation}}</summary>
     <div class="npc-grid npc-calc">
@@ -267,7 +275,7 @@
   {{else}}
     <header class="villain-print-header">
       <div class="villain-intro">
-        <label class="villain-name villain-identity-card">Villain name <span class="scrpg-fit-title" data-scrpg-fit-title><input name="name" value="{{npcName}}" /></span></label>
+        {{> villainNameCard}}
         <label class="villain-dossier-field villain-biography">
           <span class="villain-caption">Biography</span>
           <textarea name="system.dossier.biography" rows="4">{{system.dossier.biography}}</textarea>

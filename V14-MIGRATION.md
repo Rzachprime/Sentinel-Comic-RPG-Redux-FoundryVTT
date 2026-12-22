@@ -11,7 +11,7 @@ This candidate keeps the system ID scrpg, all existing Actor and Item type names
 
 ## Validation and rollout
 
-Run node --test tests/*.test.mjs with Node 24 and FOUNDRY_APP_ROOT pointing at Foundry 14.371. This covers native schemas, actors with embedded items, source reloading, data preservation, compendium format and existing sheet/dice regressions. SCRPG_PRIVATE_TEST_ROOT can be set to a separate staged copy of the private packs to exercise pack loading.
+Run node --test tests/*.test.mjs with Node 24 and FOUNDRY_APP_ROOT pointing at Foundry 14.371. This covers native schemas, actors with embedded items, source reloading, data preservation, compendium format and existing sheet/dice regressions. Set SCRPG_PRIVATE_TEST_ROOT to a disposable extracted copy of the private library folder containing module.json (not the installed module). The optional check reads temporary copies with Foundry's bundled LevelDB engine and validates the manifest and Actor and Item data against Foundry schemas. It also accepts the historical staged system format containing system.json.
 
 Build an offline candidate with scripts/Build-Release.ps1. Before deploying it, install using an isolated Foundry data directory and a copied world. Open a hero and each NPC sheet, change health/status, roll, link a summon, try a player session, and restart. Test previously imported macros and an old actor with an embedded ability. Do not replace the installed system or reopen a production world with the candidate until those checks pass.
 

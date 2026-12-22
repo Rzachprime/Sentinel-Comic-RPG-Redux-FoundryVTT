@@ -46,7 +46,10 @@
     min-width: 0; display: grid; gap: .2rem; min-height: 5rem; padding: .34rem .46rem;
     border: 2px solid #b91f32; background: #f4efed; box-shadow: 2px 2px #432a2b;
 }
-.villain-sheet .villain-name { font: 400 1.2rem/1.08 var(--villain-lettering); color: #a91d2c; letter-spacing: .04em; }
+.villain-sheet .villain-name.villain-identity-card {
+    font: 400 1.2rem/1.08 var(--villain-lettering); color: #a91d2c; letter-spacing: .04em;
+    background: radial-gradient(circle, #b91f3233 .75px, transparent 1px) 0 0 / 6px 6px, #f4efed;
+}
 .scrpg-npc .villain-sheet .villain-identity-card input { border: 0; border-radius: 0; background: transparent; padding: .08rem .15rem; width: 100%; }
 .scrpg-npc .villain-sheet .villain-name input { font: 400 clamp(1.25rem,3.6cqi,2.3rem)/1.08 var(--villain-lettering); color: var(--villain-ink); height: auto; }
 .scrpg-npc .villain-sheet .villain-name input[name="name"] { padding-inline: .35rem; }
