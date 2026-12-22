@@ -1,0 +1,24 @@
+{{#*inline "principleEntry"}}
+<h4 class="principle-section" id="{{item.uuid}}-{{key}}">{{localize title}}</h4>
+<div>
+    <prose-mirror name="system.{{key}}" aria-labelledby="{{item.uuid}}-{{key}}" toggled data-document-uuid="{{item.uuid}}"
+        {{#if editable}}value="{{raw}}"{{else}}disabled{{/if}}>{{{description}}}</prose-mirror>
+</div>
+{{/inline}}
+
+<div class="{{cssClass}}">
+    <div class="sheet-content">
+        <div class="principle box-border">
+            <div>
+                <h3 class="principle-title"><input type="text" name="name" value="{{item.name}}"
+                    aria-label="{{localize "SCRPG.charInfo.principle"}}" placeholder="{{localize "SCRPG.charInfo.principle"}}"></h3>
+            </div>
+            {{> principleEntry key="roleplaying" title="SCRPG.principles.duringRoleplaying"
+                raw=item.system.roleplaying description=enrichedPrincipleRoleplaying}}
+            {{> principleEntry key="minorTwist" title="SCRPG.twist.minorTwist"
+                raw=item.system.minorTwist description=enrichedPrincipleMinorTwist}}
+            {{> principleEntry key="majorTwist" title="SCRPG.twist.majorTwist"
+                raw=item.system.majorTwist description=enrichedPrincipleMajorTwist}}
+        </div>
+    </div>
+</div>

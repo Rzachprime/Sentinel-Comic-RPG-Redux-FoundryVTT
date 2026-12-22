@@ -1,0 +1,106 @@
+{{#*inline "heroPageTab"}}
+  <a class="item" data-tab="{{page}}">{{#if labelKey}}{{localize labelKey}}{{else}}{{label}}{{/if}}</a>
+{{/inline}}
+
+{{#*inline "heroPageMasthead"}}
+  {{#if (eq heroSheetLayout "book")}}
+    {{> "systems/scrpg/templates/partials/book-companion-masthead.hbs" pageLabel=title}}
+  {{/if}}
+{{/inline}}
+
+{{#*inline "heroThreePlayPages"}}
+  <div class="tab powerabilities" data-group="primary" data-tab="powerabilities">
+    {{#if heroAuxCombat}}
+      {{> heroPageMasthead title=(localize "SCRPG.tabs.powers")}}
+      <section class="hero-aux-combat-link box-border">
+        <p>Use Auxiliary to switch forms and run combat in one place.</p>
+        <button type="button" data-hero-open-aux-combat>Open Auxiliary Combat</button>
+      </section>
+    {{else}}
+      {{> "systems/scrpg/templates/partials/hero-combat-page.hbs"}}
+    {{/if}}
+  </div>
+  <div class="tab auxiliary" data-group="primary" data-tab="auxiliary">
+    {{> heroPageMasthead title=(localize "SCRPG.tabs.auxiliary")}}
+    {{#if heroAuxCombat}}
+      <section class="scrpg-hero-aux-combat powerabilities" aria-label="Auxiliary Combat">
+        {{> "systems/scrpg/templates/partials/hero-combat-page.hbs" embeddedCombat=true}}
+      </section>
+    {{else}}
+      {{> "systems/scrpg/templates/partials/auxiliary.hbs"}}
+    {{/if}}
+  </div>
+  <div class="tab summons" data-group="primary" data-tab="summons">
+    {{#if (eq heroSheetLayout "book")}}
+      {{> heroPageMasthead title="Summons"}}
+      {{> "systems/scrpg/templates/partials/book-hero-summons.hbs"}}
+    {{else}}
+      {{> "systems/scrpg/templates/partials/hero-summons.hbs"}}
+    {{/if}}
+  </div>
+{{/inline}}
+
+{{#*inline "heroSheetPages"}}
+  <nav class="sheet-tabs tabs box-border" data-group="primary" aria-label="Character Sheet Pages">
+    {{#if (eq actor.type "hero")}}
+      {{> heroPageTab page="info" labelKey="SCRPG.tabs.heroInfo"}}
+      {{#if (eq actor.limited false)}}
+        {{> heroPageTab page="powerabilities" labelKey="SCRPG.tabs.powers"}}
+        {{> heroPageTab page="auxiliary" labelKey="SCRPG.tabs.auxiliary"}}
+        {{> heroPageTab page="summons" label="Summons"}}
+      {{/if}}
+      {{> heroPageTab page="minions" label="Sidekicks"}}
+      {{#if editable}}
+        <button type="button" class="scrpg-hero-creation-launcher" data-hero-creation-open="backgrounds">
+          <i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i> Hero Creation
+        </button>
+      {{/if}}
+    {{else}}
+      {{#if (eq actor.type "villain")}}{{> heroPageTab page="info" labelKey="SCRPG.tabs.villainInfo"}}{{/if}}
+      {{> heroPageTab page="minions" labelKey="SCRPG.tabs.minions"}}
+    {{/if}}
+  </nav>
+  <section class="sheet-body">
+    {{#if (eq actor.type "hero")}}
+      <div class="tab info" data-group="primary" data-tab="info">
+        {{#if (eq heroSheetLayout "book")}}
+          {{> "systems/scrpg/templates/partials/book-hero-info.hbs"}}
+        {{else}}
+          {{> "systems/scrpg/templates/partials/heroinfo.hbs"}}
+        {{/if}}
+        {{> "systems/scrpg/templates/partials/principles.hbs"}}
+        {{> "systems/scrpg/templates/partials/issuescollections.hbs"}}
+      </div>
+      {{#if (eq actor.limited false)}}{{> heroThreePlayPages}}{{/if}}
+    {{/if}}
+
+    <div class="tab minions" data-group="primary" data-tab="minions">
+      {{> heroPageMasthead title="Sidekicks"}}
+      {{#if (eq actor.type "hero")}}{{> "systems/scrpg/templates/partials/hero-sidekicks.hbs"}}{{/if}}
+      {{#if (eq heroSheetLayout "book")}}
+        {{> "systems/scrpg/templates/partials/book-hero-minions.hbs"}}
+      {{else}}
+        {{> "systems/scrpg/templates/partials/minions.hbs"}}
+      {{/if}}
+    </div>
+
+    {{#if (eq actor.type "villain")}}
+      <div class="tab info" data-group="primary" data-tab="info">
+        {{> "systems/scrpg/templates/partials/heroinfo.hbs"}}
+        {{> "systems/scrpg/templates/partials/powerquality.hbs"}}
+        {{#ifSetting "mod"}}{{> "systems/scrpg/templates/partials/mod.hbs"}}{{/ifSetting}}
+        {{> "systems/scrpg/templates/partials/abilities.hbs"}}
+      </div>
+    {{/if}}
+  </section>
+{{/inline}}
+
+{{#if nativeHeroSheet}}
+  <div class="{{cssClass}}{{#if heroSheetStyled}} scrpg scrpg-hero-layout scrpg-hero-{{heroSheetLayout}}{{/if}}">
+    {{> heroSheetPages}}
+  </div>
+{{else}}
+  <form class="{{cssClass}}{{#if heroSheetStyled}} scrpg scrpg-hero-layout scrpg-hero-{{heroSheetLayout}}{{/if}}" autocomplete="off">
+    {{> heroSheetPages}}
+  </form>
+{{/if}}

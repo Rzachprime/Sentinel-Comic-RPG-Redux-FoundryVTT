@@ -1,0 +1,17 @@
+{{#*inline "minionOutcome"}}
+<tr>
+    <td>{{name}}</td>
+    <td><div class="dice" style="margin-right: 6px">
+        <label>{{result.total}}</label>
+        {{#if result.img}}<img class="{{result.imgClass}}" src="{{result.img}}" alt="{{rating}}">{{/if}}
+    </div></td>
+</tr>
+{{/inline}}
+<div class="SCRPG chat roll">
+    <div class="dice-results dice-rolled box-border minion-roll" style="border: 2px solid black">
+        <table><tbody>
+            <tr><th colspan="2">{{groupName}}</th></tr>
+            {{#each minions}}{{> minionOutcome result=rollResult rating=dice}}{{/each}}
+        </tbody></table>
+    </div>
+</div>

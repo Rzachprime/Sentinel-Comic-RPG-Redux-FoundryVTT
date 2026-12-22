@@ -1,0 +1,98 @@
+{{#*inline "classicField"}}
+<td>
+  <h4>{{localize caption}}</h4>
+  <input type="text" name="{{field}}" value="{{value}}" aria-label="{{localize caption}}">
+  {{#if browse}}
+    {{#if editable}}
+      <button type="button" class="scrpg-hero-browse" data-hero-creation-open="{{browse}}" title="{{browseLabel}}" aria-label="{{browseLabel}}">Browse</button>
+    {{/if}}
+  {{/if}}
+</td>
+{{/inline}}
+
+<section class="character chargrid {{#if (eq actor.type "hero")}}chargrid-hero{{else}}chargrid-villain{{/if}}">
+  <div class="character-photo">
+    <img class="img-border {{#if (eq actor.type "hero")}}hero-img{{else}}villain-img{{/if}}" src="{{actor.img}}" title="{{actor.name}}" alt="{{actor.name}}" data-edit="img">
+  </div>
+
+  <div class="char-info {{#if (eq actor.type "hero")}}hero-info{{else}}villain-info{{/if}}">
+    <div class="names box-border">
+      <table>
+        <tbody>
+          <tr>
+            <td><h3>{{#if (eq actor.type "hero")}}{{localize "SCRPG.charInfo.heroName"}}{{else}}{{localize "SCRPG.charInfo.villainName"}}{{/if}}</h3></td>
+            <td><h3>{{localize "SCRPG.charInfo.alias"}}</h3></td>
+          </tr>
+          <tr>
+            <td><span class="scrpg-fit-title" data-scrpg-fit-title><input type="text" name="name" value="{{actor.name}}" aria-label="{{localize "Name"}}" placeholder="{{localize "Name"}}"></span></td>
+            <td><input type="text" name="system.alias" value="{{actor.system.alias}}" aria-label="{{localize "SCRPG.charInfo.alias"}}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    {{#if (eq actor.type "hero")}}
+      <div class="physical box-border">
+        <table>
+          <tbody>
+            <tr><td colspan="3"><h3>{{localize "SCRPG.charInfo.physicalAttributes"}}</h3></td></tr>
+            <tr>
+              {{> classicField field="system.gender" value=actor.system.gender caption="SCRPG.charInfo.gender"}}
+              {{> classicField field="system.age" value=actor.system.age caption="SCRPG.charInfo.age"}}
+              {{> classicField field="system.height" value=actor.system.height caption="SCRPG.charInfo.height"}}
+            </tr>
+            <tr>
+              {{> classicField field="system.eyes" value=actor.system.eyes caption="SCRPG.charInfo.eyes"}}
+              {{> classicField field="system.hair" value=actor.system.hair caption="SCRPG.charInfo.hair"}}
+              {{> classicField field="system.skin" value=actor.system.skin caption="SCRPG.charInfo.skin"}}
+            </tr>
+            <tr>{{> classicField field="system.build" value=actor.system.build caption="SCRPG.charInfo.build"}}</tr>
+            <tr>
+              <td colspan="3">
+                <h4>{{localize "SCRPG.charInfo.costume"}}</h4>
+                {{> "systems/scrpg/templates/partials/hero-rich-text.hbs" display=enrichedCostume path="system.costume" raw=actor.system.costume}}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    {{/if}}
+
+    <div class="characteristics box-border">
+      <table>
+        <tbody>
+          <tr><td colspan="2"><h3>{{localize "SCRPG.charInfo.characteristics"}}</h3></td></tr>
+          {{#if (eq actor.type "hero")}}
+            <tr>
+              {{> classicField field="system.background" value=actor.system.background caption="SCRPG.charInfo.background" browse="backgrounds" browseLabel="Browse Backgrounds"}}
+              {{> classicField field="system.powerSource" value=actor.system.powerSource caption="SCRPG.charInfo.powerSource" browse="powerSources" browseLabel="Browse Power Sources"}}
+            </tr>
+            <tr>
+              {{> classicField field="system.archetype" value=actor.system.archetype caption="SCRPG.charInfo.archetype" browse="archetypes" browseLabel="Browse Archetypes"}}
+              {{> classicField field="system.personality" value=actor.system.personality caption="SCRPG.charInfo.personality" browse="personalities" browseLabel="Browse Personalities"}}
+            </tr>
+          {{else}}
+            <tr>
+              {{> classicField field="system.approach" value=actor.system.approach caption="SCRPG.charInfo.approach"}}
+              {{> classicField field="system.archetype" value=actor.system.archetype caption="SCRPG.charInfo.archetype"}}
+            </tr>
+          {{/if}}
+        </tbody>
+      </table>
+    </div>
+
+    {{#if (eq actor.type "villain")}}
+      <div class="villain-health box-border">
+        <table>
+          <tbody>
+            <tr><td colspan="2"><h3>{{localize "SCRPG.charInfo.health"}}</h3></td></tr>
+            <tr>
+              {{> classicField field="system.wounds.max" value=actor.system.wounds.max caption="SCRPG.charInfo.maxHealth"}}
+              {{> classicField field="system.wounds.value" value=actor.system.wounds.value caption="SCRPG.charInfo.currentHealth"}}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    {{/if}}
+  </div>
+</section>

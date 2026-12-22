@@ -1,0 +1,211 @@
+{{#if heroPowerless.enabled}}
+<section class="box-border scrpg-powerless-setup" aria-label="Powerless Mode Powers">
+    <h3 class="section-name">Powerless Mode</h3>
+    <p>Choose two distinct Default Mode Powers to retain. Their assigned d6 and d10 apply only in Powerless Mode.</p>
+    {{#if heroPowerless.active}}<p role="status">{{heroPowerless.notice}}</p>{{/if}}
+    {{#unless heroPowerless.ready}}<p role="status">Assign both Powers before rolling in Powerless Mode.</p>{{/unless}}
+    <div class="scrpg-powerless-choices">
+        {{#each heroPowerless.slots}}
+        <label>Power at {{die}}
+            <select data-powerless-assign="{{die}}" data-scrpg-local {{#unless @root.heroPowerless.editable}}disabled{{/unless}}>
+                <option value="">Choose a Default Mode Power</option>
+                {{#each options}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+            </select>
+        </label>
+        {{/each}}
+    </div>
+</section>
+{{/if}}
+{{#if (eq heroSheetLayout "book")}}
+{{#*inline "bookAuxMode"}}
+<section class="scrpg-aux-mode scrpg-aux-mode-{{tier}}">
+    <header class="scrpg-aux-mode-heading">
+        <label class="scrpg-aux-mode-name">
+            <span class="scrpg-aux-mode-label">{{localize labelKey}}</span>
+            <input class="mode-name-input" type="text" name="system.modeName.{{mode}}"
+                value="{{lookup actor.system.modeName mode}}" placeholder="{{localize "SCRPG.sheet.name"}}"
+                aria-label="{{localize labelKey}}" />
+        </label>
+        <div class="scrpg-aux-mode-actions">
+            {{#if (eq actor.system.mode mode)}}<span class="scrpg-aux-active">Active</span>{{/if}}
+            {{#if bookCanEdit}}
+            <button type="button" class="show-{{mode}} mode-item" data-aux="{{mode}}"
+                aria-label="{{localize "SCRPG.button.show"}}: {{localize labelKey}}"
+                aria-expanded="{{#if (lookup actor.system.modeDisplayed mode)}}true{{else}}false{{/if}}">
+                <i class="fas fa-expand-arrows-alt" aria-hidden="true"></i> Details
+            </button>
+            <button type="button" class="set-mode mode-item" data-aux="{{mode}}"
+                aria-label="{{localize "SCRPG.button.changeMode"}}: {{localize labelKey}}"
+                aria-pressed="{{#if (eq actor.system.mode mode)}}true{{else}}false{{/if}}">
+                <i class="fas fa-upload" aria-hidden="true"></i> Use
+            </button>
+            {{/if}}
+        </div>
+    </header>
+    {{#if (lookup actor.system.modeDisplayed mode)}}
+    <div class="scrpg-aux-mode-body">
+        {{#unless (and (eq mode "green2") @root.heroPowerless.enabled)}}
+        {{> "systems/scrpg/templates/partials/auxiliarypowers.hbs" mode=mode}}
+        {{/unless}}
+        <section class="scrpg-aux-mode-description">
+            <h4>{{localize "SCRPG.abilities.description"}}</h4>
+            {{> "systems/scrpg/templates/partials/hero-rich-text.hbs" display=description path=descriptionField raw=(lookup actor.system.modeDescription mode)}}
+        </section>
+        {{#if showAbilities}}
+        <section class="scrpg-aux-abilities">
+            <h4>{{localize "SCRPG.abilities.abilities"}}</h4>
+            {{> "systems/scrpg/templates/partials/abilitiestable.hbs" mode=mode}}
+        </section>
+        {{/if}}
+    </div>
+    {{/if}}
+</section>
+{{/inline}}
+
+{{#*inline "bookAuxStatus"}}
+<div class="scrpg-aux-status-line scrpg-aux-status-{{powered}}">
+    <strong>{{localize zone}}</strong>
+    {{> "systems/scrpg/templates/partials/book-die-picker.hbs" rating=(lookup actor.system.statusDie powered)
+        label=(scrpgStatusDiceLabel "SCRPG.auxiliary.powered" zone) zone=powered statusKey=powered allowEdit=@root.editable}}
+    {{> "systems/scrpg/templates/partials/book-die-picker.hbs" rating=(lookup actor.system.statusDie civilian)
+        label=(scrpgStatusDiceLabel "SCRPG.auxiliary.civilian" zone) zone=powered statusKey=civilian allowEdit=@root.editable}}
+</div>
+{{/inline}}
+
+<div class="scrpg-book-aux">
+    <section class="scrpg-aux-frame scrpg-aux-settings">
+        <h3 class="scrpg-aux-tab">{{localize "SCRPG.tabs.auxiliary"}}</h3>
+        <div class="scrpg-aux-settings-grid">
+            <div class="scrpg-aux-setting">
+                <label><input class="set-modular" type="checkbox" name="system.modular" {{checked actor.system.modular}} data-dtype="boolean" />
+                    <strong>{{localize "SCRPG.auxiliary.modular"}}</strong></label>
+                {{#if actor.system.modular}}
+                <label><input class="set-powerless" type="checkbox" name="system.powerless" {{checked actor.system.powerless}} data-dtype="boolean" />
+                    {{localize "SCRPG.auxiliary.powerless"}}</label>
+                {{/if}}
+            </div>
+            <div class="scrpg-aux-setting">
+                <label><input class="set-formchanger" type="checkbox" name="system.formchanger" {{checked actor.system.formchanger}} data-dtype="boolean" />
+                    <strong>{{localize "SCRPG.auxiliary.formChanger"}}</strong></label>
+            </div>
+            <div class="scrpg-aux-setting">
+                <label><input type="checkbox" data-aux-enable-divided data-scrpg-local {{checked actor.system.divided}} data-dtype="boolean" />
+                    <strong>{{localize "SCRPG.auxiliary.divided"}}</strong></label>
+                {{#if actor.system.divided}}
+                {{#unless heroDivided.show}}
+                <label><input type="checkbox" name="system.dividedPsyche" {{checked actor.system.dividedPsyche}} data-dtype="boolean" />
+                    {{localize "SCRPG.auxiliary.dividedPsyche"}}</label>
+                {{/unless}}
+                <label><input type="checkbox" name="system.dividedStatus" {{checked actor.system.dividedStatus}} data-dtype="boolean" />
+                    {{localize "SCRPG.auxiliary.dividedStatus"}}</label>
+                {{/if}}
+            </div>
+        </div>
+    </section>
+
+    {{#if heroDivided.show}}
+    {{> "systems/scrpg/templates/partials/hero-divided-combat.hbs" heroDivided sharedCombat=sharedCombat}}
+    {{/if}}
+
+    {{#if (or actor.system.formchanger actor.system.modular)}}
+    <section class="scrpg-aux-frame scrpg-aux-modes">
+        <h3 class="scrpg-aux-tab">{{localize "SCRPG.abilities.formmode"}}</h3>
+        {{> bookAuxMode tier="green" mode="main" labelKey="SCRPG.modes.main" description=enrichedModeDescriptionMain descriptionField="system.modeDescription.main"}}
+        {{> bookAuxMode tier="green" mode="green1" labelKey="SCRPG.modes.green1" description=enrichedModeDescriptionGreen1 descriptionField="system.modeDescription.green1" showAbilities=true}}
+        {{#if actor.system.powerless}}
+        {{> bookAuxMode tier="green" mode="green2" labelKey="SCRPG.modes.green2" description=enrichedModeDescriptionGreen2 descriptionField="system.modeDescription.green2" showAbilities=actor.system.formchanger}}
+        {{/if}}
+        {{> bookAuxMode tier="yellow" mode="yellow1" labelKey="SCRPG.modes.yellow1" description=enrichedModeDescriptionYellow1 descriptionField="system.modeDescription.yellow1" showAbilities=true}}
+        {{#if actor.system.modular}}
+        {{> bookAuxMode tier="yellow" mode="yellow2" labelKey="SCRPG.modes.yellow2" description=enrichedModeDescriptionYellow2 descriptionField="system.modeDescription.yellow2" showAbilities=true}}
+        {{> bookAuxMode tier="red" mode="red1" labelKey="SCRPG.modes.red1" description=enrichedModeDescriptionRed1 descriptionField="system.modeDescription.red1" showAbilities=true}}
+        {{/if}}
+    </section>
+    {{/if}}
+
+    {{#if actor.system.dividedStatus}}
+    <section class="scrpg-aux-frame scrpg-aux-status">
+        <h3 class="scrpg-aux-tab">{{localize "SCRPG.powerquality.statusDice"}}</h3>
+        <div class="scrpg-aux-status-line scrpg-aux-status-labels">
+            <span class="scrpg-aux-status-zone-label">Zone</span>
+            <strong>{{localize "SCRPG.auxiliary.powered"}}</strong>
+            <strong>{{localize "SCRPG.auxiliary.civilian"}}</strong>
+        </div>
+        {{> bookAuxStatus powered="green" civilian="civilianGreen" zone="SCRPG.scene.green"}}
+        {{> bookAuxStatus powered="yellow" civilian="civilianYellow" zone="SCRPG.scene.yellow"}}
+        {{> bookAuxStatus powered="red" civilian="civilianRed" zone="SCRPG.scene.red"}}
+    </section>
+    {{/if}}
+</div>
+{{else}}
+{{#*inline "legacyStatusPicker"}}
+  {{> "systems/scrpg/templates/partials/book-die-picker.hbs" rating=(lookup actor.system.statusDie statusKey)
+    label=title zone=zone statusKey=statusKey allowEdit=editable}}
+{{/inline}}
+
+{{#*inline "classicAuxOption"}}
+  <td>
+    <label class="auxiliary-item">
+      <input type="checkbox" data-dtype="boolean" class="{{controlClass}}"
+        {{#if binding}}name="{{binding}}"{{else}}data-aux-enable-divided data-scrpg-local{{/if}} {{checked enabled}}>
+      <span>{{localize caption}}</span>
+    </label>
+  </td>
+{{/inline}}
+
+<div class="auxiliary-table">
+  <table class="box-border">
+    <tbody>
+      <tr>
+        {{> classicAuxOption binding="system.modular" controlClass="set-modular" caption="SCRPG.auxiliary.modular" enabled=actor.system.modular}}
+        {{#if (eq actor.system.modular true)}}
+          {{> classicAuxOption binding="system.powerless" controlClass="set-powerless" caption="SCRPG.auxiliary.powerless" enabled=actor.system.powerless}}
+        {{/if}}
+      </tr>
+      <tr>
+        {{> classicAuxOption binding="system.formchanger" controlClass="set-formchanger" caption="SCRPG.auxiliary.formChanger" enabled=actor.system.formchanger}}
+      </tr>
+      <tr>
+        {{> classicAuxOption caption="SCRPG.auxiliary.divided" enabled=actor.system.divided}}
+        {{#if (eq actor.system.divided true)}}
+          {{#unless heroDivided.show}}
+            {{> classicAuxOption binding="system.dividedPsyche" caption="SCRPG.auxiliary.dividedPsyche" enabled=actor.system.dividedPsyche}}
+          {{/unless}}
+          {{> classicAuxOption binding="system.dividedStatus" caption="SCRPG.auxiliary.dividedStatus" enabled=actor.system.dividedStatus}}
+        {{/if}}
+      </tr>
+    </tbody>
+  </table>
+</div>
+<br>
+
+{{#if heroDivided.show}}
+  {{> "systems/scrpg/templates/partials/hero-divided-combat.hbs" heroDivided sharedCombat=sharedCombat}}
+{{/if}}
+
+{{#if (eq actor.system.formchanger true)}}
+  {{> "systems/scrpg/templates/partials/formmodularcommon.hbs"}}
+{{/if}}
+{{#if (eq actor.system.modular true)}}
+  {{> "systems/scrpg/templates/partials/formmodularcommon.hbs" extendedModes=true}}
+{{/if}}
+
+{{#if (eq actor.system.dividedStatus true)}}
+  <header class="section-name section-name-divided">
+    <h3>{{localize "SCRPG.powerquality.statusDice"}}</h3>
+  </header>
+  <section class="status-dice box-border divided-status" aria-label="{{localize "SCRPG.powerquality.statusDice"}}">
+    <h3>{{localize "SCRPG.auxiliary.powered"}}</h3>
+    <h3>{{localize "SCRPG.auxiliary.civilian"}}</h3>
+    <select name="system.statusDie.green" class="status-die-update green-border green-status-background" aria-label="Powered Green">
+      {{selectOptions config.dieTypes selected=actor.system.statusDie.green localize=true}}
+    </select>
+    {{> legacyStatusPicker statusKey="green" zone="green" title="Powered Green"}}
+    {{> legacyStatusPicker statusKey="civilianGreen" zone="green" title="Civilian Green"}}
+    {{> legacyStatusPicker statusKey="yellow" zone="yellow" title="Powered Yellow"}}
+    {{> legacyStatusPicker statusKey="civilianYellow" zone="yellow" title="Civilian Yellow"}}
+    {{> legacyStatusPicker statusKey="red" zone="red" title="Powered Red"}}
+    {{> legacyStatusPicker statusKey="civilianRed" zone="red" title="Civilian Red"}}
+  </section>
+{{/if}}
+{{/if}}

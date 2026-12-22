@@ -1,0 +1,17 @@
+<div class="SCRPG chat roll">
+    <table class="box-border box-border-black {{#color}}{{item.system.aux}}{{/color}}-abilities">
+        <tbody>
+            <tr><td colspan="2" class="ability-title center-text">{{item.name}}</td></tr>
+            <tr>
+                <td class="center-text">{{#if abilityKind}}{{localize abilityKind}}{{/if}}</td>
+                <td class="center-text ability-icon">
+                    {{#each abilityActions}}
+                        <div class="icon"><i class="fas {{glyph}}" title="{{localize label}}"
+                            role="img" aria-label="{{localize label}}"></i></div>
+                    {{/each}}
+                </td>
+            </tr>
+            <tr><td colspan="2">{{{abilityGameText}}}</td></tr>
+        </tbody>
+    </table>
+</div>

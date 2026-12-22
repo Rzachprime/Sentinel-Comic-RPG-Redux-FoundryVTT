@@ -1,0 +1,23 @@
+{{#*inline "modifierBadge"}}
+<div class="{{tone}} mod-rolls">
+    <span class="mod-roll-text">{{system.value}}{{#if system.named}} {{name}}{{/if}}</span>
+    <div class="p-e-icon">
+        {{#if (eq system.persistent true)}}<i class="fas fa-hourglass" role="img"
+            aria-label="{{localize "SCRPG.mod.persistent"}}" title="{{localize "SCRPG.mod.persistent"}}"></i>{{/if}}
+        {{#if (eq system.exclusive true)}}<i class="fas fa-lock" role="img"
+            aria-label="{{localize "SCRPG.mod.exclusive"}}" title="{{localize "SCRPG.mod.exclusive"}}"></i>{{/if}}
+    </div>
+</div>
+{{/inline}}
+{{#if selectedmods.length}}
+<div class="box-border mod-box" style="border: 2px solid {{coloring}}">
+    {{#if (eq bonus true)}}<p>{{localize "SCRPG.mod.bonus"}}</p>{{/if}}
+    <div class="mod-bonus">
+        {{#each selectedmods}}{{#if (gte system.value 0)}}{{> modifierBadge tone="green-abilities"}}{{/if}}{{/each}}
+    </div>
+    {{#if (eq penalty true)}}<p>{{localize "SCRPG.mod.penalty"}}</p>{{/if}}
+    <div class="mod-penalty">
+        {{#each selectedmods}}{{#if (lte system.value 0)}}{{> modifierBadge tone="red-abilities"}}{{/if}}{{/each}}
+    </div>
+</div>
+{{/if}}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1080" viewBox="0 0 960 1080">
+  <title>Dark Urban: an original comic alley after midnight</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#273654"/><stop offset=".75" stop-color="#566078"/><stop offset="1" stop-color="#2f4055"/>
+    </linearGradient>
+    <linearGradient id="wall" x2=".94" y2=".76">
+      <stop stop-color="#412532"/><stop offset=".67" stop-color="#81505a"/><stop offset="1" stop-color="#5d3848"/>
+    </linearGradient>
+    <linearGradient id="street" x2="0" y2="1">
+      <stop stop-color="#67616b"/><stop offset="1" stop-color="#20293d"/>
+    </linearGradient>
+    <radialGradient id="flame">
+      <stop stop-color="#ffdda4" stop-opacity=".8"/><stop offset=".35" stop-color="#ea8951" stop-opacity=".48"/><stop offset="1" stop-color="#d26c43" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="brick" patternUnits="userSpaceOnUse" width="88" height="36">
+      <path d="M0 1h88M0 18h88M1 1v17m44 0v18" stroke="#2f2136" stroke-width="2" opacity=".5"/>
+      <path d="M4 3h38m10 17h33" stroke="#a77373" stroke-width="1.4" opacity=".42"/>
+    </pattern>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#232138" opacity=".52"/>
+    </pattern>
+    <filter id="soft"><feGaussianBlur stdDeviation="3.6"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v1080H0z"/>
+  <g filter="url(#soft)">
+    <path fill="#404a60" d="M295 689V468h44v-37h42v-41h34v-54h38v38h24v119h43V393h38v-42h13v-30h22v30h32v130h31V437h36v248z"/>
+    <path fill="#4b5267" d="M320 694V567h28v-64h47v45h16v-74h78v82h35v-58h69v-34h20v34h44v63h40v132z"/>
+    <path d="M0 1080 423 628h124l413 452z" fill="url(#street)"/>
+    <path d="M278 1080 449 682m196 398L533 690" stroke="#a87785" stroke-width="4" opacity=".25"/>
+    <path d="M0 0 373 272l49 376L0 1006z" fill="url(#wall)" stroke="#302137" stroke-width="8"/>
+    <path d="m960 0-367 253-48 398 415 320z" fill="url(#wall)" stroke="#302137" stroke-width="8"/>
+    <path d="M0 0 373 272l49 376L0 1006zm960 0-367 253-48 398 415 320z" fill="url(#brick)" opacity=".7"/>
+    <path fill="#31293e" d="m36 296 111 67v172L36 521zM222 416l58 25v100l-58-5zM725 430l58-22v133l-58 8zM847 380l80-68v200l-80 20zM53 733l122-61v207L53 988zM788 696l103 53v200l-103-88z"/>
+    <path d="m110 70 20 389-12 218M837 82l-19 340 2 247M12 219 350 386m596-173L609 371" fill="none" stroke="#242537" stroke-width="7" opacity=".7"/>
+    <path d="m508 760 16-6 3 82-42 54m77-122 31 21 36 133" fill="none" stroke="#c08f80" stroke-width="4" opacity=".19"/>
+    <path d="M686 395l56-25 4 59-57 19z" fill="#342638" stroke="#a36369" stroke-width="4"/>
+    <path d="m706 398 19 20m-2-26-17 30m4-35 14-5" fill="none" stroke="#c18d8a" stroke-width="3"/>
+    <path d="m181 374 101 37 1 54-101-26z" fill="#3a2a3d" stroke="#ad686c" stroke-width="4"/>
+    <path d="m194 401 24 18 12-10 14 19 17-8" fill="none" stroke="#c27c81" stroke-width="4"/>
+    <ellipse cx="654" cy="788" rx="139" ry="159" fill="url(#flame)"/>
+    <ellipse cx="658" cy="852" rx="99" ry="19" fill="#dd8557" opacity=".23"/>
+    <path d="M623 787h68l-8 67h-53z" fill="#5b444c" stroke="#2d2d3d" stroke-width="5"/>
+    <path d="M621 786q34-13 72 0m-66 35h59" stroke="#a97867" stroke-width="5"/>
+    <path d="M635 785c-20-20 11-31 7-57 14 10 11 20 17 22 11-12 19-32 13-42 30 22-1 39 11 52 4 4 4 19-6 25z" fill="#e28a50"/>
+    <path d="M647 784c-11-14 10-20 11-32 7 7 16 15 11 31z" fill="#f8c787"/>
+  </g>
+  <path fill="url(#dots)" opacity=".53" d="M0 0h960v1080H0z"/>
+</svg>
+

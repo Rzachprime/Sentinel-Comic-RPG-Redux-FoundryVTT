@@ -1,0 +1,973 @@
+/* Shared Actor shell: panels, split columns, and legacy section tabs. */
+.SCRPG.sheet.actor {
+  & h3 { border-bottom: 0; }
+
+  & .editor {
+    background-color: rgb(255 255 255 / 20%);
+    border: solid 1px #565656;
+    border-radius: 3px;
+    height: 6.25rem;
+  }
+  & .editor p { margin: .25rem; }
+
+  & .sheet-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  & :is(.box-border, .img-border) {
+    border: solid 2px black;
+    box-shadow: 2px 2px gray;
+  }
+  & .box-border { margin-bottom: 4px; }
+  & .left-border { border-left: solid 1px black; }
+
+  & .twocolgrid { display: grid; grid-template-columns: 1fr 1fr; }
+  & .chargrid { display: grid; gap: 4px; }
+  & .chargrid-hero { grid-template-columns: 2fr 3fr; }
+  & .chargrid-villain { grid-template-columns: 2fr 4fr; }
+
+  & .principles { background-color: white; }
+  & .principles .editor { margin-bottom: 8px; }
+  & .principle { padding: 4px; }
+  & .principle-section {
+    text-align: center;
+    border-top: dotted 2px black;
+    border-bottom: dotted 2px black;
+  }
+
+  & .section-name {
+    background: linear-gradient(#aa4618, #fbc015);
+    border: solid 1px black;
+    padding: 2px;
+    box-shadow: 2px 2px black;
+  }
+  & .section-name input {
+    all: unset;
+    width: 100%;
+  }
+  & :is(.section-name-principle, .section-name-powerquality) { width: 75%; }
+  & :is(.section-name-powerquality, .section-name-minion, .section-name-mod) { display: flex; }
+  & .section-name-powerquality { height: 1.625rem; }
+  & :is(.section-name-powerquality, .section-name-minion) .buttons { margin-left: auto; }
+  & :is(.section-name-ability, .section-name-formmode, .section-name-divided, .section-name-mod) {
+    width: max-content;
+  }
+  & :is(.section-name-ability, .section-name-formmode),
+  & :is(.section-name-divided, .section-name-minion, .section-name-mod) h3 { margin: 0; }
+  & .section-name-formmode {
+    max-width: 25%;
+    overflow: hidden;
+    border-radius: 0;
+    font-size: 1.125em;
+    font-family: Signika, sans-serif;
+  }
+  & .section-name-minion { width: 6rem; }
+}
+
+/* Dossier paper and portraits use the same structural hooks in the Classic
+   view, with alternative sheet themes supplying their own dimensions. */
+.SCRPG.sheet.actor {
+  & .hero-img { block-size: 476px; }
+  & .villain-img { block-size: 235px; }
+  & :is(.hero-img, .villain-img, .environment-img) {
+    inline-size: 100%;
+    background-color: var(--scrpg-record-paper);
+    object-fit: scale-down;
+  }
+  & .hero-info    { --scrpg-profile-title: #aa4618; --scrpg-profile-paper: #fce1c7; }
+  & .villain-info { --scrpg-profile-title: #99242a; --scrpg-profile-paper: #f8b7a8; }
+  & :is(.hero-info, .villain-info) h3 { margin: 0; color: var(--scrpg-profile-title); }
+  & .hero-info h4 { display: inline; color: #57595b; }
+  & :is(.hero-info, .villain-info) :is(.names, .physical, .characteristics),
+  & .villain-info .villain-health { background-color: var(--scrpg-profile-paper); }
+
+  & .char-info :is(table, th, td) {
+    margin-block: 0;
+    padding: 4px;
+    border: 0 solid var(--scrpg-record-ink);
+  }
+  & .char-info :is(table, th, td),
+  & .char-info table tr:nth-child(even) { background: inherit; }
+  & .char-info input {
+    all: unset;
+    inline-size: 100%;
+    text-align: center;
+    background: rgb(255 255 255 / 20%);
+    border: 1px solid var(--scrpg-field-outline);
+    border-radius: 3px;
+  }
+}
+/* Record names only: keep lettering off the border without changing other form controls. */
+:is(.SCRPG.sheet, .scrpg-npc.sheet) input[name="name"],
+.SCRPG.sheet.actor .char-info input:is([name="name"], [name="system.alias"]),
+.SCRPG.sheet.actor .section-name input:is([name="system.firstPrinciple.name"], [name="system.secondPrinciple.name"]) {
+  box-sizing: border-box;
+  padding-inline: .35rem;
+}
+
+/* Issue and reward ledgers use a low profile at all checkbox counts shown. */
+.SCRPG.sheet.actor {
+  & .issues-grid {
+    display: grid;
+    grid-template-columns: 10.625rem 1fr 1fr;
+    column-gap: 4px;
+  }
+  & :is(.hero-point, .back-issues, .collections) {
+    padding: 4px;
+    background-color: #e8f2f8;
+    & h3 { color: #232e63; }
+  }
+  & .hero-point {
+    & h3 { display: inline; }
+    & :is(table, tr, td) { margin: 0; padding: 0; border: 0; }
+    & input[type=checkbox] {
+      appearance: none;
+      inline-size: 20px;
+      block-size: 12px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid #767676;
+      border-radius: 50%;
+      background-color: var(--scrpg-record-paper);
+    }
+    & input[type=checkbox]:checked { background-color: #767676; filter: none; }
+    & input[type=checkbox]:hover { border-color: var(--scrpg-field-outline); }
+    & input[type=checkbox]:hover:checked { background-color: var(--scrpg-field-outline); }
+  }
+  & .hero-point-grid {
+    display: grid;
+    grid-template-columns: 55% auto;
+    border-block-end: 1px dotted var(--scrpg-record-ink);
+  }
+  & .hero-point-grid-item { grid-row: 1 / 3; }
+  & .hero-point-two   { --scrpg-point-columns: 2; }
+  & .hero-point-three { --scrpg-point-columns: 3; }
+  & .hero-point-four  { --scrpg-point-columns: 4; }
+  & :is(.hero-point-two, .hero-point-three, .hero-point-four) {
+    display: grid;
+    grid-template-columns: repeat(var(--scrpg-point-columns), auto);
+    gap: 4px;
+    place-content: center;
+  }
+  & .hero-point-four { justify-content: start; }
+  & .hero-reward-grid { display: grid; grid-template-columns: 1.5625rem auto; }
+  & :is(.back-issues, .collections) input[type=text] {
+    inline-size: 100%;
+    block-size: fit-content;
+    padding-block: 0;
+    padding-inline: 4px;
+    border: 0;
+    border-block-end: 1px dotted var(--scrpg-record-ink);
+    border-radius: 0;
+    background: inherit;
+  }
+  & :is(.back-issues, .collections) input[type=checkbox] {
+    inline-size: 16px;
+    block-size: 16px;
+    margin: auto;
+  }
+  & :is(.back-issues, .collections) .collection-grid {
+    display: grid;
+    grid-template-columns: 20px auto;
+  }
+}
+
+/* The classic combat view and compatibility panels use the same narrow dice
+   cell; newer Hero layouts can override tracks without replacing these fields. */
+.SCRPG.sheet.actor {
+  --scrpg-record-ink: #000;
+  --scrpg-record-paper: #fff;
+  --scrpg-field-outline: #565656;
+  --scrpg-field-active: #d3d3d3;
+  --scrpg-cell-inset: 4px;
+
+  & :is(.stats, .status-dice, .health, .page) { display: grid; }
+  & .stats { grid-template-columns: 3fr 2fr; }
+  & .status-dice { grid-template-columns: repeat(2, 1fr); }
+  & :is(.health, .page) { grid-template-columns: 2fr 1fr; }
+
+  & :is(.power-list, .quality-list, .status-dice, .status, .villain-status-list) {
+    padding-block: 4px 2px;
+    padding-inline: 2px;
+  }
+  & .status-dice select { display: block; }
+  & .status-dice :is(select, .health-box) {
+    margin: var(--scrpg-cell-inset);
+    text-align: center;
+  }
+  & .status-dice .health-box {
+    padding: 2px;
+    border-radius: 3px;
+  }
+  & .status-dice input { border: 1px solid var(--scrpg-field-outline); }
+  & .divided-status {
+    inline-size: 190px;
+    background-color: var(--scrpg-record-paper);
+  }
+  & :is(.divided-status h3, .status h4) { margin: 0; text-align: center; }
+  & .green-border  { --scrpg-status-stroke: #3eae4a; }
+  & .yellow-border { --scrpg-status-stroke: #c9b41b; }
+  & .red-border    { --scrpg-status-stroke: #db363d; }
+  & .black-border  { --scrpg-status-stroke: var(--scrpg-record-ink); }
+  & :is(.green-border, .yellow-border, .red-border, .black-border) {
+    border: 2px solid var(--scrpg-status-stroke);
+  }
+  & .max-update {
+    all: unset;
+    inline-size: 1.875rem;
+    border: 1px solid gray;
+    padding: 0;
+    white-space: nowrap;
+  }
+  & .status select {
+    display: block;
+    inline-size: 4.5rem;
+    margin-inline: auto;
+  }
+  & .status .current-health { display: flex; justify-content: center; }
+  & .status .current-health input {
+    inline-size: 4.5rem;
+    margin-block-end: 4px;
+    margin-inline-start: 8px;
+    text-align: center;
+  }
+  & .status .current-health .health-adjust {
+    display: flex;
+    flex-direction: column;
+    margin-inline-start: 1px;
+    font-size: .7rem;
+  }
+
+  & .powersqualities { background-color: var(--scrpg-record-paper); }
+  & .powersqualities :is(table, td, tr) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: inherit;
+  }
+  & .powersqualities table {
+    border-collapse: collapse;
+    border-style: hidden;
+  }
+  & .powersqualities table td { border: 1px solid var(--scrpg-record-ink); }
+  & .top-align { vertical-align: top; }
+  & :is(.power-item, .quality-item, .villain-status-item) {
+    display: grid;
+    grid-template-columns: auto 2.1875rem;
+    margin: 2px;
+    padding: 2px;
+    border: 1px solid var(--scrpg-field-outline);
+    border-radius: 3px;
+  }
+  & :is(.power-item-selected, .quality-item-selected, .villain-status-item-selected) {
+    background-color: var(--scrpg-field-active);
+  }
+  & :is(.power-item, .quality-item, .villain-status-item) .name {
+    max-inline-size: 180px;
+    overflow: hidden;
+  }
+  & :is(.power-item, .quality-item, .villain-status-item) .center,
+  & .quality { text-align: center; }
+
+  & .combined-roll {
+    display: grid;
+    grid-template-columns: 31% 31% 23% auto;
+    align-items: center;
+    inline-size: 100%;
+    margin-inline: auto;
+    text-align: center;
+    background: var(--scrpg-record-paper);
+  }
+  & .combined-roll a { font-size: 1.25rem; }
+  & .combined-roll p { overflow: hidden; }
+  & .combined-roll p:nth-child(-n+2) { max-inline-size: 240px; }
+  & .combined-roll p:nth-child(3) { max-inline-size: 180px; }
+}
+
+/* The four classic ability colorways share the printed ledger treatment. */
+.SCRPG.sheet.actor {
+  & .green-abilities   { --scrpg-ability-page: #b6d6aa; }
+  & .yellow-abilities  { --scrpg-ability-page: #faf5b1; }
+  & .red-abilities     { --scrpg-ability-page: #f8b7a8; }
+  & .villain-abilities { --scrpg-ability-page: #d8d8da; }
+  & :is(.green-abilities, .yellow-abilities, .red-abilities, .villain-abilities) {
+    margin-block-start: 0;
+    background-color: var(--scrpg-ability-page);
+    & :is(table, p) { margin: 0; }
+    & :is(td, tr, th) { padding: 4px; border: 1px dotted var(--scrpg-record-ink); }
+  }
+  & .out-box {
+    display: grid;
+    grid-template-columns: auto 20px;
+    background-color: #d8d8da;
+  }
+  & .out-box .out-box-child:last-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-inline-start: 1px dotted var(--scrpg-record-ink);
+  }
+  & .out-box a { padding: 4px; }
+  & .out-box input { border: 0; border-radius: 0; }
+
+  & .icon-position { display: flex; flex-wrap: wrap; justify-content: center; }
+  & .icon-position .icon {
+    inline-size: 14px;
+    block-size: 14px;
+    margin: 1px;
+    text-align: center;
+    vertical-align: middle;
+  }
+  & .ability-table {
+    --scrpg-ability-tracks: 2.8125rem 8.4375rem 2.1875rem auto 1.25rem;
+    display: grid;
+  }
+  & .ability-table :is(.ability-item, .ability-title) {
+    display: grid;
+    grid-template-columns: var(--scrpg-ability-tracks);
+  }
+  & .ability-table .ability-title { text-align: center; font-weight: 700; }
+  & .ability-table :is(.ability-title-child, .ability-item-child) { padding: 4px; }
+  & .ability-table .ability-item:nth-child(even) { background: rgb(255 255 255 / 20%); }
+  & .ability-table .ability-item-child {
+    display: flex;
+    align-items: center;
+    block-size: 100%;
+    border-top-style: dotted;
+    border-width: thin;
+  }
+  & .ability-table :is(.ability-title-child, .ability-item-child):not(:first-child) {
+    border-left-style: dotted;
+    border-width: thin;
+  }
+  & .ability-table .ability-item-child:is(:nth-child(1), :nth-child(3), :nth-child(5)) { justify-content: center; }
+}
+
+/* Mode name, controls, and trait list remain independently addressable on
+   both the character's Auxiliary page and copied mode rows. */
+.SCRPG.sheet.actor {
+  & .forms { display: grid; grid-template-columns: 2fr 4fr; gap: 4px; }
+  & .mode-card { padding: 10px; margin-block-end: 10px; }
+  & .mode-power { grid-row: 1 / 3; }
+  & .mode-name {
+    display: grid;
+    grid-template-columns: auto repeat(2, 2.1875rem);
+    inline-size: 50%;
+  }
+  & .mode-name-input { inline-size: 100%; border: 0; border-radius: 0; }
+  & .mode-item { display: flex; align-items: center; justify-content: center; }
+  & .select-border { border: 4px solid green; margin-block-end: 4px; }
+  & .mode-name-col { inline-size: 12.5rem; }
+  & .sheet-tabs { background-color: var(--scrpg-field-active); }
+  & .tabs .item.active {
+    font-weight: 700;
+    text-shadow: 0 0 10px var(--color-shadow-primary);
+  }
+  & .auxiliary-item { display: grid; grid-template-columns: auto 6.25rem; align-items: center; }
+  & .auxiliary-table table {
+    inline-size: auto;
+    margin: 0;
+    background-color: var(--scrpg-record-paper);
+  }
+  & .auxiliary-table tr { border-block: 1px solid var(--scrpg-record-ink); }
+  & .auxiliary-table p { margin: 0; }
+  & .auxiliary-table td:nth-child(n) { inline-size: 8.75rem; }
+}
+/* Older Environment sheets and the current sheet's retained twist-row hook. */
+.SCRPG.sheet.actor {
+  & .environment { display: grid; grid-template-columns: repeat(2, 50%); gap: 4px; }
+  & .environment-name {
+    color: var(--scrpg-record-paper);
+    font-size: 1.5rem;
+    text-shadow: 0 0 2px black, 0 0 2px black, 0 0 2px black, 0 0 2px black;
+  }
+  & .environment-title { padding: 4px; background-color: #73b743; }
+  & .environment-title :is(input, select) {
+    border: 0;
+    background: rgb(0 0 0 / 5%);
+    font-weight: 700;
+  }
+  & .environment-title input { text-align: right; }
+  & .environment-title select { text-align: center; }
+  & .environment-dice {
+    display: grid;
+    grid-template-columns: 5fr 1fr;
+    justify-content: end;
+    gap: 4px;
+    padding: 4px;
+  }
+  & .environment-dice a,
+  & .environment-buttons { display: flex; align-items: center; justify-content: center; }
+  & .environment-dice a { font-size: 1.25rem; }
+  & .environmentTwist-item {
+    display: grid;
+    grid-template-columns: auto 50px;
+    margin-inline: 4px;
+    margin-block-end: 4px;
+    padding: 4px;
+    border-radius: 3px;
+  }
+  & .environmentTwist-item p { margin: 0; }
+  & .green-twists  { --scrpg-twist-paper: #b6d6aa; --scrpg-twist-ink: #00662f; }
+  & .yellow-twists { --scrpg-twist-paper: #faf5b1; --scrpg-twist-ink: #f16326; }
+  & .red-twists    { --scrpg-twist-paper: #f8b7a8; --scrpg-twist-ink: #7d1415; }
+  & :is(.green-twists, .yellow-twists, .red-twists) {
+    padding: 4px;
+    background-color: var(--scrpg-twist-paper);
+    & .twist-title-color { color: var(--scrpg-twist-ink); }
+  }
+  & .environment-img { block-size: 500px; }
+  & .twist-title { display: flex; }
+  & .twist-title h3 { margin-inline-end: 10px; font-weight: 700; }
+  & .nested-name p:nth-child(-n+2) { display: inline; }
+  & .nested-name p:first-child { font-weight: 700; }
+}
+
+/* The Roster and Book companions share the inherited hook names, while
+   their form ledgers choose their own column template. */
+.SCRPG.sheet.actor {
+  & .heroMinion-list {
+    display: flex;
+    flex-wrap: wrap;
+    min-block-size: 7.5rem;
+    background-color: var(--scrpg-record-paper);
+  }
+  & .heroMinion-item {
+    inline-size: 11.6875rem;
+    margin: 4px;
+    & .minion-title {
+      padding: 0;
+      border-block-end: 2px solid var(--scrpg-record-ink);
+      & .minion-name {
+        display: flex;
+        padding: 2px;
+        background-color: #cd5c5c;
+        & h3 {
+          max-inline-size: 100px;
+          max-block-size: 1.25rem;
+          overflow: hidden;
+          margin: 0;
+        }
+      }
+      & .minion-button { margin-inline-start: auto; }
+    }
+    & .minion-stats th:first-child { inline-size: 4.375rem; }
+    & .minion-stats td:nth-child(2) { text-align: center; }
+  }
+  & .minion-form-table {
+    --scrpg-minion-form-name: 8.4375rem;
+    --scrpg-minion-form-tool: 1.25rem;
+    display: grid;
+    & :is(.villain-minion-form-title, .villain-minionForm-parent, .minion-form-title, .minionForm-parent) {
+      display: grid;
+      grid-template-columns: var(--scrpg-minion-form-name) auto var(--scrpg-minion-form-tool);
+    }
+    & :is(.minion-form-title, .minionForm-parent) {
+      grid-template-columns: var(--scrpg-minion-form-name) auto 5.5rem var(--scrpg-minion-form-tool);
+    }
+    & :is(.villain-minionForm-parent, .minionForm-parent):nth-child(even) {
+      background: rgb(255 255 255 / 20%);
+    }
+    & :is(.minion-form-title-child, .minionForm-child) { padding: 4px; }
+    & .minion-form-title-child { text-align: center; font-weight: 700; }
+    & .minionForm-child {
+      display: flex;
+      align-items: center;
+      block-size: 100%;
+      border-top-style: dotted;
+      border-width: thin;
+    }
+    & .minionForm-child:is(:nth-child(3), :nth-child(4)) { justify-content: center; }
+    & :is(.minion-form-title-child, .minionForm-child):not(:first-child) {
+      border-left-style: dotted;
+      border-width: thin;
+    }
+  }
+  & .buttons a { vertical-align: middle; }
+  & .minion-group-name {
+    display: grid;
+    grid-template-columns: auto 3.5rem repeat(3, 1.25rem);
+    inline-size: 50%;
+    background-color: #cd5c5c;
+  }
+  & .minion-group-name h3 { margin: 0; }
+  & .minion-group-name-input { inline-size: 100%; border: 0; border-radius: 0; }
+  & .minion-group-item { display: flex; align-items: center; justify-content: center; }
+  & .minion-count { display: flex; margin-block-end: 10px; }
+  & .minion-count h3 { margin-block: auto; margin-inline: 0; font-weight: 700; }
+}
+
+/* Legacy modifier table and chip controls. Respect the documented class and
+   column hooks used by both the classic and enhanced combat panels. */
+.SCRPG.sheet.actor {
+  & .mods {
+    --scrpg-mod-panel-track: 40%;
+    --scrpg-mod-button-edge: 33px;
+    --scrpg-mod-link-edge: 28px;
+    margin-block-end: 4px;
+    background-color: var(--scrpg-record-paper);
+    & table { margin: 0; background-color: inherit; }
+    & :is(td, th) { border: 1px dotted var(--scrpg-record-ink); }
+    & :is(th, td):first-child {
+      inline-size: 20%;
+      vertical-align: top;
+      & :is(.mod-dialogue, .mod-buttons) { inline-size: fit-content; margin-inline: auto; }
+    }
+    & :is(th, td):nth-child(2) { inline-size: var(--scrpg-mod-panel-track); }
+    & td:is(:nth-child(2), :nth-child(3)) { vertical-align: text-top; }
+    & .mod-buttons { display: grid; grid-template-columns: repeat(4, auto); }
+    & .mod-buttons-child { inline-size: var(--scrpg-mod-button-edge); block-size: var(--scrpg-mod-button-edge); }
+    & .mod-link {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      inline-size: var(--scrpg-mod-link-edge);
+      block-size: var(--scrpg-mod-link-edge);
+      margin: 2px;
+      line-height: normal;
+      text-align: center;
+    }
+    & .mod-link h3 { margin: 0; font-weight: 700; }
+    & .mod-link:active { box-shadow: none; margin-block-start: 3px; margin-inline-start: 3px; }
+  }
+  & :is(.penalties, .bonuses) {
+    display: flex;
+    flex-wrap: wrap;
+    & .p-e-icon { display: flex; flex-direction: column; text-align: center; font-size: .75rem; }
+    & .p-e-icon i { padding-block: 1px; padding-inline: 0; }
+  }
+  & .mod-item {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    align-items: center;
+    block-size: fit-content;
+    margin: 4px;
+    padding-inline: 2px;
+    & h3 {
+      max-inline-size: 100%;
+      overflow: hidden;
+      margin: 2px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    & .fa-trash { vertical-align: middle; margin: 2px; }
+  }
+  & .mod-dialogue {
+    display: flex;
+    flex-direction: column;
+    & :is(.mod-per-dialogue, .mod-exc-dialogue) { margin-inline-start: auto; }
+    & p { margin: 0; display: inline; }
+    & :is(p, input) { vertical-align: middle; }
+  }
+  & .deleteAllMods { margin-inline-start: 5px; }
+  & .fa-hourglass { color: #2e8b57; }
+  & .fa-lock { color: #cd5c5c; }
+  & .green-status-background  { --scrpg-vital-paper: #b6d6aa; }
+  & .yellow-status-background { --scrpg-vital-paper: #faf5b1; }
+  & .red-status-background    { --scrpg-vital-paper: #f8b7a8; }
+  & :is(.green-status-background, .yellow-status-background, .red-status-background) {
+    background-color: var(--scrpg-vital-paper);
+  }
+}
+
+/* Retain the old tracker CSS because worlds can still embed the legacy
+   markup. The modern Scene and encounter tracker use their own components. */
+.SCRPG.sheet.actor {
+  & .scene-tracker {
+    display: grid;
+    inline-size: fit-content;
+    margin-block: 0 10px;
+    margin-inline: auto;
+    background-color: var(--scrpg-record-paper);
+    & :is(.green-spaces, .yellow-spaces, .red-spaces) { display: flex; }
+    & .green-spaces-name  { --scrpg-clock-heading: #22622b; }
+    & .yellow-spaces-name { --scrpg-clock-heading: #61570f; }
+    & .red-spaces-name    { --scrpg-clock-heading: #99242a; }
+    & :is(.green-spaces-name, .yellow-spaces-name, .red-spaces-name) {
+      margin-block: auto;
+      margin-inline: 4px;
+      border-block-start: 3px solid var(--scrpg-clock-heading);
+      color: var(--scrpg-clock-heading);
+      text-align: center;
+      & h3 { font-weight: 700; }
+    }
+  }
+  & .scene-tracker-child {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px;
+    & :is(h3, select) { margin-block: 0; margin-inline: 4px; }
+  }
+  & .scene-tracker-options { border-block-end: 1px dotted var(--scrpg-record-ink); }
+  & .scene-tracker-presets { border-block-start: 1px dotted var(--scrpg-record-ink); }
+  & .scene-tracker-title {
+    display: flex;
+    justify-content: center;
+    & h1 { border-block-end: 0; margin: 6px 0 0 40px; }
+    & i { margin: 8px 0 0 6px; position: relative; right: 0; }
+  }
+  & .scene-tracker-spaces { display: grid; }
+  & .spaces {
+    position: relative;
+    & label { position: absolute; inset: 17px auto auto 22px; }
+  }
+  & .green-scene           { --scrpg-clock-fill: #133f19; }
+  & .green-scene-selected  { --scrpg-clock-fill: #35973f; }
+  & .yellow-scene          { --scrpg-clock-fill: #8b850e; }
+  & .yellow-scene-selected { --scrpg-clock-fill: #f9ef2f; }
+  & .red-scene             { --scrpg-clock-fill: #3b0d0e; }
+  & .red-scene-selected    { --scrpg-clock-fill: #d3252c; }
+  & :is(.green-scene, .green-scene-selected, .yellow-scene, .yellow-scene-selected, .red-scene, .red-scene-selected) polygon {
+    fill: var(--scrpg-clock-fill);
+    stroke: var(--scrpg-record-ink);
+    stroke-width: 1;
+  }
+  & .initiative-tracker {
+    inline-size: 70%;
+    margin-block: 0;
+    margin-inline: auto;
+    background-color: var(--scrpg-record-paper);
+  }
+  & .initiative-tracker-title { border: 0; padding-block-start: 6px; text-align: center; }
+  & .initiative {
+    display: flex;
+    margin-block: 0 6px;
+    margin-inline: auto;
+    & .buttons { margin: auto 6px auto 0; }
+  }
+  & .initiative-name {
+    display: flex;
+    border-block-end: 2px solid var(--scrpg-record-ink);
+    & h3 { margin-block: 4px; margin-inline: auto; }
+  }
+  & .initiative-name-available h3 { margin: 4px 0 4px 27.5px; }
+  & .initiative-name-done h3 { margin: 4px 0 4px 18px; }
+  & :is(.available-title, .done-title) { margin-block: 0; margin-inline: auto; }
+  & :is(.initiative-available, .initiative-done) {
+    display: flex;
+    flex-direction: column;
+    inline-size: 50%;
+    margin-block: 0;
+    margin-inline: 5px;
+    background-color: var(--scrpg-record-paper);
+  }
+  & .initiative-available { --scrpg-initiative-row: #c4debb; }
+  & .initiative-done { --scrpg-initiative-row: #f9c6ba; }
+  & :is(.initiative-available, .initiative-done) .initiativeActor-item {
+    background-color: var(--scrpg-initiative-row);
+  }
+  & .initiativeActor-item {
+    display: grid;
+    grid-template-columns: auto 25px;
+    margin-block: 8px 0;
+    margin-inline: 8px;
+    &:last-child { margin-block-end: 8px; }
+    & input { border-radius: 0; }
+    & a { margin: auto; }
+    & i { font-size: 20px; }
+  }
+}
+
+/* Legacy chat sizing is a compatibility contract: saved ChatMessages retain
+   their original HTML, so these layouts also apply to cards already posted. */
+.SCRPG.chat.roll {
+  --scrpg-chat-rule: #000;
+  --scrpg-chat-unprinted: #fff;
+  --scrpg-chat-panel-shadow: #808080;
+  --scrpg-chat-result-column: 40px;
+}
+.SCRPG.chat.roll .box-border {
+  margin-block-end: 4px;
+  box-shadow: 2px 2px var(--scrpg-chat-panel-shadow);
+}
+.SCRPG.chat.roll .box-border-black {
+  border: 2px solid var(--scrpg-chat-rule);
+}
+
+.SCRPG.chat.roll .main-roll {
+  --scrpg-chat-label-width: 90px;
+  --scrpg-chat-name-cap: 178px;
+}
+.SCRPG.chat.roll .minor-roll {
+  --scrpg-chat-label-width: 65px;
+  --scrpg-chat-name-cap: 169px;
+}
+.SCRPG.chat.roll :is(.main-roll, .minor-roll) th:first-child {
+  inline-size: var(--scrpg-chat-label-width);
+  min-inline-size: var(--scrpg-chat-label-width);
+}
+.SCRPG.chat.roll :is(.main-roll, .minor-roll) td:nth-child(2) {
+  max-inline-size: var(--scrpg-chat-name-cap);
+  overflow: hidden;
+}
+.SCRPG.chat.roll :is(.minor-roll td:nth-child(3), .minion-roll td:nth-child(2)) {
+  inline-size: var(--scrpg-chat-result-column);
+}
+.SCRPG.chat.roll .minion-roll td:first-child {
+  overflow: hidden;
+  text-align: start;
+}
+.SCRPG.chat.roll .minion-roll th {
+  block-size: 34px;
+  text-align: center;
+}
+.SCRPG.chat.roll .minion-roll tr {
+  border-block-end: 1px dotted var(--scrpg-chat-rule);
+}
+.SCRPG.chat.roll .minion-roll tr:first-child {
+  border-block-end-style: solid;
+}
+.SCRPG.chat.roll .minion-roll tr:last-child {
+  border-block-end-style: none;
+}
+.SCRPG.chat.roll .dice-rolled table {
+  margin: 0;
+  border: 0;
+  background-color: var(--scrpg-chat-unprinted);
+}
+.SCRPG.chat.roll .dice-rolled table th {
+  padding-inline-start: 8px;
+}
+.SCRPG.chat.roll .dice-rolled table td {
+  text-align: center;
+}
+
+.SCRPG.chat.roll .dice-results {
+  display: flex;
+  justify-content: center;
+  background-color: var(--scrpg-chat-unprinted);
+}
+.SCRPG.chat.roll .dice-results p { display: inline; }
+.SCRPG.chat.roll .dice-results .dice {
+  --scrpg-chat-die-edge: 1.5625rem;
+  position: relative;
+  display: inline-flex;
+  inline-size: var(--scrpg-chat-die-edge);
+  block-size: var(--scrpg-chat-die-edge);
+  margin: 2px;
+}
+.SCRPG.chat.roll .dice-results .dice :is(label, img) { position: absolute; }
+.SCRPG.chat.roll .dice-results .dice img { border: 0; }
+.SCRPG.chat.roll .dice-results .dice label {
+  z-index: 1;
+  inset-block-start: 4px;
+  inline-size: 100%;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Each archived die class opts into the same luminance-to-pigment pipeline.
+   Without one of these classes the monochrome Foundry image is untouched. */
+.SCRPG.chat.roll .dice-results .d4  { --scrpg-die-mask: invert(69%) sepia(89%) saturate(3407%) hue-rotate(189deg) brightness(108%) contrast(99%); }
+.SCRPG.chat.roll .dice-results .d6  { --scrpg-die-mask: invert(79%) sepia(45%) saturate(559%) hue-rotate(47deg) brightness(82%) contrast(89%); }
+.SCRPG.chat.roll .dice-results .d8  { --scrpg-die-mask: invert(74%) sepia(16%) saturate(5893%) hue-rotate(346deg) brightness(105%) contrast(97%); }
+.SCRPG.chat.roll .dice-results .d10 { --scrpg-die-mask: invert(35%) sepia(79%) saturate(1183%) hue-rotate(330deg) brightness(98%) contrast(90%); }
+.SCRPG.chat.roll .dice-results .d12 { --scrpg-die-mask: invert(45%) sepia(9%) saturate(2852%) hue-rotate(247deg) brightness(118%) contrast(78%); }
+.SCRPG.chat.roll .dice-results :is(.d4, .d6, .d8, .d10, .d12) {
+  filter: brightness(0) saturate(100%) var(--scrpg-die-mask);
+}
+/* Ability cards and already-posted journal cards share the same paper palette. */
+.SCRPG.chat.roll .green-abilities { --scrpg-chat-paper: #b6d6aa; }
+.SCRPG.chat.roll .yellow-abilities { --scrpg-chat-paper: #faf5b1; }
+.SCRPG.chat.roll .red-abilities { --scrpg-chat-paper: #f8b7a8; }
+.SCRPG.chat.roll .villain-abilities { --scrpg-chat-paper: #d8d8da; }
+
+.SCRPG.chat.roll :is(.green-abilities, .yellow-abilities, .red-abilities, .villain-abilities) {
+  background-color: var(--scrpg-chat-paper);
+  margin-top: 0;
+}
+.SCRPG.chat.roll :is(.green-abilities, .yellow-abilities, .red-abilities, .villain-abilities) :is(table, p) {
+  margin: 0;
+}
+.SCRPG.chat.roll :is(.green-abilities, .yellow-abilities, .red-abilities, .villain-abilities) :is(td, tr, th) {
+  padding: 4px;
+  border: 1px dotted black;
+}
+.SCRPG.chat.roll .icon,
+.SCRPG.chat.roll :is(.nested-name p:first-child, .nested-name p:nth-child(2)) {
+  display: inline;
+}
+.SCRPG.chat.roll {
+  & .ability-title, & .nested-name p:first-child { font-weight: 700; }
+  & .center-text { text-align: center; }
+  & .ability-icon { width: 50%; }
+  & .scene h3 {
+    margin: 4px;
+    text-align: center;
+  }
+}
+/* The modifier badges stay grouped by sign and keep their original cap height
+   in narrow or popped-out chat, including on messages from old versions. */
+.SCRPG.chat.roll .mod-box {
+  padding-block: 3.5px;
+  padding-inline: 0;
+  background-color: var(--scrpg-chat-unprinted);
+}
+.SCRPG.chat.roll .mod-box p {
+  margin: 0;
+  margin-inline-start: 8px;
+  font-weight: 700;
+}
+.SCRPG.chat.roll .mod-box :is(.mod-bonus, .mod-penalty) {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: 16px;
+}
+.SCRPG.chat.roll .mod-rolls {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  block-size: 21px;
+  inline-size: max-content;
+  margin: 2px;
+  padding-block: 1px;
+  padding-inline: 5px;
+  border: 1px solid var(--scrpg-chat-rule);
+  white-space: nowrap;
+  font-weight: 700;
+}
+.SCRPG.chat.roll :is(.mod-rolls, .mod-roll-text) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.SCRPG.chat.roll .mod-rolls .p-e-icon {
+  margin-block: auto;
+  margin-inline: 4px 0;
+  font-size: .7rem;
+}
+.SCRPG.chat.roll .fa-hourglass { color: #2e8b57; }
+.SCRPG.chat.roll .fa-lock { color: #cd5c5c; }
+
+/* Archive-only scene tracker cards. New scenes post a splash instead, but
+   no migration should repaint the scene cards in existing chat history. */
+.SCRPG.chat.roll :is(.green-current, .green-total, .green-spaces-name) {
+  --scrpg-old-current: #35973f;
+  --scrpg-old-total: #133f19;
+  --scrpg-old-heading: #22622b;
+}
+.SCRPG.chat.roll :is(.yellow-current, .yellow-total, .yellow-spaces-name) {
+  --scrpg-old-current: #f9ef2f;
+  --scrpg-old-total: #8b850e;
+  --scrpg-old-heading: #61570f;
+}
+.SCRPG.chat.roll :is(.red-current, .red-total, .red-spaces-name) {
+  --scrpg-old-current: #d3252c;
+  --scrpg-old-total: #3b0d0e;
+  --scrpg-old-heading: #99242a;
+}
+.SCRPG.chat.roll :is(.green-current, .yellow-current, .red-current) { color: var(--scrpg-old-current); }
+.SCRPG.chat.roll :is(.green-total, .yellow-total, .red-total) { color: var(--scrpg-old-total); }
+.SCRPG.chat.roll .status-font {
+  font-size: 22px;
+  text-shadow: -1px 0 var(--scrpg-chat-rule), 0 1px var(--scrpg-chat-rule),
+    1px 0 var(--scrpg-chat-rule), 0 -1px var(--scrpg-chat-rule);
+}
+.SCRPG.chat.roll .scene-output {
+  padding: 2px;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+}
+.SCRPG.chat.roll .scene-section { display: grid; }
+.SCRPG.chat.roll .scene-section :is(.green-spaces-name, .yellow-spaces-name, .red-spaces-name) {
+  margin-block: auto;
+  margin-inline: 4px;
+  border-block-start: 3px solid var(--scrpg-old-heading);
+  color: var(--scrpg-old-heading);
+  text-align: center;
+}
+.SCRPG.chat.roll .scene-section :is(.green-spaces-name, .yellow-spaces-name, .red-spaces-name) h3 {
+  margin: 0;
+  border: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.SCRPG.chat.roll .scene-stars { display: flex; }
+.SCRPG.chat.roll .scene-stars i {
+  margin-block: 2px;
+  margin-inline: auto;
+  padding-inline: 2px;
+}
+.SCRPG.chat.roll .scene-checked {
+  margin: auto;
+  position: relative;
+  & label {
+    inset: 5px auto auto 5px;
+    position: absolute;
+  }
+  & label i { font-size: 12px; }
+}
+/* Chat effects are explicit drag sources, not automatic damage on roll. */
+.scrpg-combat-effect { display:flex; flex-wrap:wrap; align-items:center; gap:.26rem; margin:.35rem 0; }
+.scrpg-combat-effect button { width:auto; min-height:1.6rem; padding:.2rem .48rem; }
+.scrpg-combat-effect [draggable="true"] { cursor:grab; border:1px solid #8d2336; font-weight:700; background:#f8d3cf; color:#352020; }
+.scrpg-combat-effect [data-effect-kind="boost"] { background:#d7ebd8; border-color:#38804b; }
+.scrpg-combat-effect [data-effect-kind="hinder"] { background:#f3e4ba; border-color:#846b28; }
+.scrpg-combat-effect small { flex-basis:100%; }
+.scrpg-combat-effect-editor { display:grid; gap:.3rem; }
+.scrpg-combat-effect-editor label { display:flex; align-items:center; gap:.3rem; }
+.scrpg-abilities-heading { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem .6rem; }
+.scrpg-hero-effect-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.18rem; }
+.scrpg-hero-effect-actions > span { font-size:.73rem; font-weight:650; margin-inline-end:.08rem; }
+.SCRPG .scrpg-hero-effect-actions button {
+  display:grid; place-items:center; width:1.5rem; height:1.5rem; padding:.12rem;
+  line-height:1; background:#fffdf6; border:1px solid #a79a8b; color:#292321;
+}
+.scrpg-hero-effect-actions button img { display:block; width:1rem; height:1rem; border:0; }
+.SCRPG .scrpg-effect-roll { width:auto; padding:.15rem .36rem; }
+
+/* Item actions are in a separate dialog, not a menu clipped inside a row. */
+.SCRPG .scrpg-row-tools { display:flex; justify-content:center; align-items:center; gap:.16rem; }
+.SCRPG .item-manage {
+  width:auto; min-width:1.5rem; height:1.5rem; padding:.05rem .22rem; line-height:1; font-weight:bold;
+}
+.SCRPG .minion-form-table .minionForm-child:last-child {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.15rem;
+}
+
+/* Power and Quality descriptions fill the panel; only the editor content scrolls. */
+.SCRPG.sheet.item .scrpg-trait-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+.SCRPG.sheet.item .scrpg-trait-item .sheet-content {
+  flex: 1 1 auto;
+  height: auto;
+  min-block-size: 0;
+}
+.SCRPG.sheet.item .scrpg-trait-item .sheet-header,
+.SCRPG.sheet.item .scrpg-trait-item .type-table {
+  flex: 0 0 auto;
+}
+.SCRPG.sheet.item .scrpg-trait-description {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  min-block-size: 8rem;
+  min-inline-size: 0;
+  gap: .25rem;
+  padding: .4rem;
+  color: #24212a;
+  background: #fffefa;
+}
+.SCRPG.sheet.item .scrpg-trait-description h4 { margin: 0; }
+.SCRPG.sheet.item .scrpg-trait-description prose-mirror {
+  --editor-text-color: #24212a;
+  --input-text-color: #24212a;
+  flex: 1 1 0;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+.SCRPG.sheet.item .scrpg-trait-description .editor-container { min-block-size: 0; }
+.SCRPG.sheet.item .scrpg-trait-description .editor-content {
+  color: #24212a;
+  caret-color: #24212a;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}

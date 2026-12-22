@@ -1,0 +1,57 @@
+{{#*inline "poolRow"}}
+    <tr><th scope="row">{{localize label}}</th><td>{{name}}</td></tr>
+{{/inline}}
+
+<div class="SCRPG chat roll scrpg-comic-roll" data-roll-tone="{{coloring}}">
+    <header class="scrpg-comic-banner">{{#if singleAbilityDie}}Ability Roll{{else}}Action Roll{{/if}}</header>
+    <div class="dice-rolled box-border main-roll" style="border: 2px solid {{coloring}}">
+        <table>
+            <tbody>
+                {{#if singleAbilityDie}}
+                    <tr><th scope="row">Ability die</th><td>{{names.[0]}}</td></tr>
+                {{else if (eq type "environment")}}
+                    {{> poolRow label="SCRPG.environment.dieOne" name=names.[0]}}
+                    {{> poolRow label="SCRPG.environment.dieTwo" name=names.[1]}}
+                    {{> poolRow label="SCRPG.environment.dieThree" name=names.[2]}}
+                {{else}}
+                    {{#if (eq civilianMode true)}}
+                        {{> poolRow label="SCRPG.powerquality.quality" name=names.[0]}}
+                    {{else}}
+                        {{> poolRow label="SCRPG.powerquality.power" name=names.[0]}}
+                    {{/if}}
+                    {{#if (eq poweredMode true)}}
+                        {{> poolRow label="SCRPG.powerquality.power" name=names.[1]}}
+                    {{else}}
+                        {{> poolRow label="SCRPG.powerquality.quality" name=names.[1]}}
+                    {{/if}}
+                    <tr><th scope="row">{{localize "SCRPG.powerquality.status"}}</th><td>
+                        {{#if (eq names.[2] "green")}}{{localize "SCRPG.scene.green"}}
+                        {{else if (eq names.[2] "yellow")}}{{localize "SCRPG.scene.yellow"}}
+                        {{else if (eq names.[2] "red")}}{{localize "SCRPG.scene.red"}}{{/if}}
+                        {{#unless (eq type "hero")}}{{names.[2]}}{{/unless}}
+                    </td></tr>
+                {{/if}}
+            </tbody>
+        </table>
+    </div>
+    {{> "systems/scrpg/templates/chat/partials/modDisplay.hbs"}}
+    {{#if sceneMods.length}}
+        <section class="scrpg-scene-roll-mods" aria-label="Scene modifiers">
+            <strong>Scene modifiers</strong>
+            <ul>
+                {{#each sceneMods}}<li>{{signed}} {{name}}{{#unless (eq action "all")}} ({{action}}){{/unless}}</li>{{/each}}
+            </ul>
+        </section>
+    {{/if}}
+    <dl class="scrpg-comic-dice" aria-label="Roll results">
+        {{#each dice}}
+            <div class="scrpg-comic-result {{imgClass}}">
+                <dt>{{dicePosition}}</dt>
+                <dd>
+                    {{#if img}}<span class="scrpg-polymath-die" data-die="d{{faces}}" aria-label="d{{faces}}">d{{faces}}</span>{{/if}}
+                    <strong>{{total}}</strong>
+                </dd>
+            </div>
+        {{/each}}
+    </dl>
+</div>

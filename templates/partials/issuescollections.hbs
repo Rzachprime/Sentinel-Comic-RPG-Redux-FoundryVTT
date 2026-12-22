@@ -1,0 +1,90 @@
+{{#*inline "issuePanelHeading"}}
+    <h3{{#if (eq heroSheetLayout "book")}} class="scrpg-book-front-heading scrpg-book-point-heading"{{/if}}>{{localize caption}}</h3>
+{{/inline}}
+
+{{#*inline "heroRewardMark"}}
+    <input type="checkbox" name="system.heroPoints.{{rewardKey}}.{{key}}" {{checked (lookup reward key)}}
+        data-dtype="boolean" aria-label="{{localize "SCRPG.issues.heroPointRewards"}} +{{amount}} ({{number}})">
+{{/inline}}
+
+{{#*inline "heroRewardRow"}}
+    <div><h3>+{{amount}}</h3></div>
+    <div class="hero-point-four">
+        {{> heroRewardMark reward=(lookup actor.system.heroPoints rewardKey) key="one" number="1"}}
+        {{> heroRewardMark reward=(lookup actor.system.heroPoints rewardKey) key="two" number="2"}}
+        {{> heroRewardMark reward=(lookup actor.system.heroPoints rewardKey) key="three" number="3"}}
+        {{> heroRewardMark reward=(lookup actor.system.heroPoints rewardKey) key="four" number="4"}}
+    </div>
+{{/inline}}
+
+{{#*inline "backIssueField"}}
+    <input type="text" name="system.backIssues.{{key}}" value="{{lookup actor.system.backIssues key}}"
+        aria-label="{{localize "SCRPG.issues.backIssues"}} ({{number}})">
+{{/inline}}
+
+<section class="issues-grid">
+    <div class="box-border hero-point">
+        {{#if (eq heroSheetLayout "book")}}
+        <label class="scrpg-unspent-points">
+            <span class="scrpg-book-front-heading scrpg-book-point-heading scrpg-unspent-title" aria-hidden="true">
+                <span>{{localize "SCRPG.heroSheet.unspentHeroPointsLineOne"}}</span>
+                <span>{{localize "SCRPG.heroSheet.unspentHeroPointsLineTwo"}}</span>
+            </span>
+            <input name="system.heroPoints.unspent" type="number" min="0" step="1" data-dtype="Number"
+                value="{{actor.system.heroPoints.unspent}}" aria-label="{{localize "SCRPG.heroSheet.unspentHeroPoints"}}"
+                title="{{localize "SCRPG.heroSheet.unspentHint"}}">
+        </label>
+        {{else}}
+        {{> "systems/scrpg/templates/partials/hero-issue-points.hbs"}}
+        {{/if}}
+
+        <div>
+            {{> issuePanelHeading caption="SCRPG.issues.heroPointRewards"}}
+            <div class="hero-reward-grid">
+                {{> heroRewardRow amount="1" rewardKey="one"}}
+                {{> heroRewardRow amount="2" rewardKey="two"}}
+                {{> heroRewardRow amount="3" rewardKey="three"}}
+                {{> heroRewardRow amount="4" rewardKey="four"}}
+            </div>
+        </div>
+    </div>
+
+    {{#if (eq heroSheetLayout "book")}}
+    <div class="scrpg-issue-bar">
+        {{> "systems/scrpg/templates/partials/hero-issue-points.hbs"}}
+    </div>
+    {{/if}}
+
+    <div class="box-border back-issues">
+        {{> issuePanelHeading caption="SCRPG.issues.backIssues"}}
+        {{> backIssueField key="one" number="1"}}
+        {{> backIssueField key="two" number="2"}}
+        {{> backIssueField key="three" number="3"}}
+        {{> backIssueField key="four" number="4"}}
+        {{> backIssueField key="five" number="5"}}
+        {{> backIssueField key="six" number="6"}}
+    </div>
+
+    {{!-- Existing six collections are page one; new pages are opt-in. --}}
+    <div class="box-border collections" data-collection-page="{{heroCollections.page}}">
+        {{> issuePanelHeading caption="SCRPG.issues.collections"}}
+        {{#each heroCollections.rows}}
+        <div class="collection-grid">
+            <input type="checkbox" {{#if usedPath}}name="{{usedPath}}"{{/if}} {{checked used}}
+                data-dtype="boolean" data-collection-key="{{key}}" data-collection-field="used"
+                aria-label="Collection {{slot}} used" {{#unless ../heroCollections.canEdit}}disabled{{/unless}} />
+            <input type="text" {{#if namePath}}name="{{namePath}}"{{/if}} value="{{name}}"
+                data-collection-key="{{key}}" data-collection-field="names" aria-label="Collection {{slot}}"
+                {{#unless ../heroCollections.canEdit}}readonly{{/unless}} />
+        </div>
+        {{/each}}
+        <div class="scrpg-collections-pages" aria-label="Collections pages">
+            <button type="button" data-collection-nav="previous" title="Previous page" aria-label="Previous Collections page" {{#if heroCollections.previous}}data-collection-available{{else}}disabled{{/if}}><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+            <span aria-live="polite">Page {{heroCollections.displayPage}} of {{heroCollections.total}}</span>
+            <button type="button" data-collection-nav="next" title="Next page" aria-label="Next Collections page" {{#if heroCollections.next}}data-collection-available{{else}}disabled{{/if}}><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+            {{#if heroCollections.canEdit}}{{#unless heroCollections.next}}
+            <button type="button" data-collection-nav="add" title="Add page after filling six Collections" aria-label="Add Collections page"><i class="fas fa-plus" aria-hidden="true"></i></button>
+            {{/unless}}{{/if}}
+        </div>
+    </div>
+</section>

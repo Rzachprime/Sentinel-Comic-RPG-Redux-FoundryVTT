@@ -1,0 +1,36 @@
+<div class="status">
+    <h4>{{#if actor.system.ascendingDamage}}Current Damage{{else}}{{localize "SCRPG.powerquality.currentHealth"}}{{/if}}</h4>
+    <div class="current-health">
+        {{#if heroSheetStyled}}<span class="scrpg-current-burst">{{/if}}
+        <input class="health-update {{#if (lte actor.system.wounds.value actor.system.health.redHigh)}}red-border red-status-background{{else if (lte actor.system.wounds.value actor.system.health.yellowHigh)}}yellow-border yellow-status-background{{else}}green-border green-status-background{{/if}}"
+            data-hero-vital="current" type="number" min="0" max="{{actor.system.wounds.max}}" step="1" value="{{heroVital}}" {{#unless heroCanEditVital}}readonly{{/unless}}
+            aria-label="{{#if actor.system.ascendingDamage}}Current Damage{{else}}{{localize "SCRPG.powerquality.currentHealth"}}{{/if}}">
+        {{#if heroSheetStyled}}</span>{{/if}}
+        {{#if heroCanEditVital}}<div class="health-adjust">
+            <button type="button" class="increase-health" aria-label="{{#if actor.system.ascendingDamage}}Increase damage{{else}}Increase health{{/if}}" title="{{#if actor.system.ascendingDamage}}Increase damage{{else}}Increase health{{/if}}">
+                <i class="fas fa-angle-double-up" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="decrease-health" aria-label="{{#if actor.system.ascendingDamage}}Decrease damage{{else}}Decrease health{{/if}}" title="{{#if actor.system.ascendingDamage}}Decrease damage{{else}}Decrease health{{/if}}">
+                <i class="fas fa-angle-double-down" aria-hidden="true"></i>
+            </button>
+        </div>{{/if}}
+    </div>
+    {{#if heroCanEditVital}}
+    <button type="button" class="hero-damage-toggle" role="switch" aria-checked="{{#if actor.system.ascendingDamage}}true{{else}}false{{/if}}">
+        <span class="hero-damage-track" aria-hidden="true"></span><span>Ascending Damage</span>
+    </button>
+    {{/if}}
+    {{#if actor.system.ascendingDamage}}<small class="scrpg-health-left">{{actor.system.wounds.value}} Health left</small>{{/if}}
+
+    <h4 id="{{actor.id}}-scene-tier">{{localize "SCRPG.powerquality.sceneStatus"}}</h4>
+    {{#with actor.system.scene as |tier|}}
+        <select name="system.scene" aria-labelledby="{{../actor.id}}-scene-tier"
+            class="scene-update {{tier}}-border {{tier}}-status-background">
+            {{selectOptions ../config.scenes selected=tier localize=true}}
+        </select>
+    {{else}}
+        <select name="system.scene" aria-labelledby="{{actor.id}}-scene-tier">
+            {{selectOptions config.scenes selected=actor.system.scene localize=true}}
+        </select>
+    {{/with}}
+</div>

@@ -1,0 +1,23 @@
+<div class="{{cssClass}}">
+    <header class="villain-status-title sheet-header">
+        <h3 class="box-border white-abilities"><input type="text" name="name" value="{{item.name}}"
+            aria-label="{{localize 'Name'}}" placeholder="{{localize 'Name'}}"></h3>
+    </header>
+    <div class="sheet-content">
+        <table class="box-border powerquality"><tbody>
+            <tr>
+                <th scope="col">{{localize "SCRPG.sheet.die"}}</th>
+                <th scope="col">{{localize "SCRPG.sheet.description"}}</th>
+            </tr>
+            <tr>
+                <td>
+                    <select name="system.dieType" aria-label="{{localize "SCRPG.sheet.die"}}">
+                        {{selectOptions config.dieTypes selected=item.system.dieType localize=true}}
+                    </select>
+                </td>
+                <td><prose-mirror name="system.description" aria-label="{{localize "SCRPG.sheet.description"}}" toggled
+                    data-document-uuid="{{item.uuid}}" {{#if editable}}value="{{item.system.description}}"{{else}}disabled{{/if}}>{{{enrichedVillainStatusDescription}}}</prose-mirror></td>
+            </tr>
+        </tbody></table>
+    </div>
+</div>

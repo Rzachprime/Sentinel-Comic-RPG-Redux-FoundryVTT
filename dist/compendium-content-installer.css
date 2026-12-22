@@ -1,0 +1,146 @@
+#scrpg-private-content-installer .scrpg-installer {
+    display: grid;
+    gap: .65rem;
+    padding: .75rem;
+}
+#scrpg-private-content-installer .scrpg-installer-heading {
+    padding: .65rem .8rem;
+    background: #932820;
+    color: #fff7e4;
+    border: 1px solid #35120f;
+}
+#scrpg-private-content-installer .scrpg-installer-heading h2 {
+    margin: 0;
+    color: inherit;
+    border: 0;
+}
+#scrpg-private-content-installer p { margin: .2rem 0; }
+#scrpg-private-content-installer .scrpg-installer-categories {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+#scrpg-private-content-installer .scrpg-installer-categories label {
+    display: flex;
+    align-items: flex-start;
+    gap: .45rem;
+    padding: .5rem .25rem;
+}
+#scrpg-private-content-installer .scrpg-installer-categories small {
+    display: block;
+    line-height: 1.35;
+}
+#scrpg-private-content-installer .scrpg-installer-categories li + li {
+    border-top: 1px solid var(--color-border-light-tertiary, #8b8171);
+}
+#scrpg-private-content-installer .scrpg-installer-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+    justify-content: flex-end;
+}
+#scrpg-private-content-installer .scrpg-installer-footer button { width: auto; }
+#scrpg-private-content-installer .scrpg-installer-errors {
+    border: 1px solid currentColor;
+    padding: .45rem .55rem;
+    overflow-wrap: anywhere;
+}
+
+#scrpg-private-content-installer .scrpg-update-comparison {
+    margin: 0 0 .6rem 1.9rem;
+    overflow-wrap: anywhere;
+}
+
+#scrpg-private-content-installer .scrpg-update-comparison dl {
+    display: grid;
+    gap: .25rem;
+}
+
+#scrpg-private-content-installer .scrpg-update-comparison dd {
+    white-space: pre-wrap;
+    margin: 0 0 .45rem;
+    padding: .35rem .5rem;
+    border-inline-start: 2px solid currentColor;
+}
+
+#scrpg-private-content-installer:has(.scrpg-installer-update-mode) {
+    max-height: calc(100dvh - 1.5rem);
+}
+
+#scrpg-private-content-installer:has(.scrpg-installer-update-mode) .window-content {
+    min-height: 0;
+}
+
+#scrpg-private-content-installer .scrpg-installer-update-mode {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    max-height: calc(100dvh - 4rem);
+    box-sizing: border-box;
+}
+
+#scrpg-private-content-installer .scrpg-installer-update-mode > :not(.scrpg-installer-update-scroll) {
+    flex: none;
+}
+
+#scrpg-private-content-installer .scrpg-installer-update-primary,
+#scrpg-private-content-installer .scrpg-installer-update-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem .5rem;
+}
+
+#scrpg-private-content-installer .scrpg-installer-update-primary {
+    justify-content: space-between;
+}
+
+#scrpg-private-content-installer .scrpg-installer-update-primary:empty {
+    display: none;
+}
+
+#scrpg-private-content-installer .scrpg-installer-update-toolbar button {
+    width: auto;
+}
+
+#scrpg-private-content-installer .scrpg-installer-update-secondary {
+    margin-top: .35rem;
+}
+
+#scrpg-private-content-installer .scrpg-installer-update-scroll {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    padding: 2px .35rem 2px 2px;
+}
+
+#scrpg-private-content-installer .scrpg-installer-update-scroll:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+#scrpg-private-content-installer .scrpg-installer {
+    color-scheme: only light;
+    color: #302328;
+    background: #fff8ec;
+}
+#scrpg-private-content-installer .scrpg-installer :is(legend,dt) {
+    color: inherit;
+}
+#scrpg-private-content-installer .scrpg-installer button {
+    color: #302328;
+    background: #f7e7d2;
+    border-color: #8d7366;
+}
+#scrpg-private-content-installer .scrpg-installer button:disabled {
+    color: #58464d;
+    background: #eee6df;
+    opacity: 1;
+}
+#scrpg-private-content-installer .scrpg-installer :is(button,input,summary):focus-visible {
+    outline: 2px solid #624172;
+    outline-offset: 1px;
+}

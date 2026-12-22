@@ -1,0 +1,60 @@
+<section class="scrpg-book-minion-sheet" aria-label="Hero minions">
+    <section class="scrpg-book-companion-panel scrpg-book-minion-forms">
+        <h3 class="scrpg-book-companion-title">Minion Forms</h3>
+        <p>Drag a Minion Form onto an editable Sidekick, Summon, or roster card to attach its rules.</p>
+        {{#if editable}}<div class="scrpg-book-companion-toolbar">
+            <button type="button" class="item-create" data-type="minionForm"><i class="fas fa-plus" aria-hidden="true"></i> Add form</button>
+        </div>{{/if}}
+        <table class="scrpg-book-form-ledger minion-form-list item-list">
+            <thead><tr><th scope="col">{{localize "SCRPG.sheet.name"}}</th><th scope="col">{{localize "SCRPG.sheet.description"}}</th><th scope="col">{{localize "SCRPG.sheet.bonus"}}</th><th scope="col">Actions</th></tr></thead>
+            <tbody>
+                {{#each actor.minionForm}}
+                <tr class="item minionForm-item" data-item-id="{{_id}}">
+                    <th scope="row">{{name}}</th>
+                    <td>{{{system.description}}}</td>
+                    <td>{{getLocalizeMinionBonus system.bonus}}</td>
+                    <td><div class="scrpg-row-tools">{{#if ../editable}}
+                        <button type="button" class="roll-item" aria-label="{{localize "SCRPG.button.displayMinionForm"}}: {{name}}" title="{{localize "SCRPG.button.displayMinionForm"}}"><i class="fas fa-comment-alt" aria-hidden="true"></i></button>
+                        <button type="button" class="item-manage" aria-label="Manage {{name}}" title="Edit or delete {{name}}">⋯</button>
+                    {{/if}}</div></td>
+                </tr>
+                {{else}}
+                <tr><td colspan="4" class="scrpg-book-empty-note">No minion forms yet.</td></tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </section>
+    <section class="scrpg-book-companion-panel scrpg-book-minion-roster"{{#if (and editable gm)}} data-hero-minion-drop{{/if}}>
+        <h3 class="scrpg-book-companion-title">GM-Granted Minions</h3>
+        <p>Optional house rule, separate from permanent Sidekicks.</p>
+        {{#if (and editable gm)}}<div class="scrpg-book-companion-toolbar">
+            <button type="button" class="item-create" data-type="heroMinion"><i class="fas fa-plus" aria-hidden="true"></i> Add minion</button>
+            <button type="button" class="delete-all" data-type="heroMinion" title="{{localize "SCRPG.button.deleteMinions"}}"><i class="fas fa-trash" aria-hidden="true"></i> Clear roster</button>
+        </div>{{/if}}
+        {{#if (and editable gm)}}<p class="scrpg-hero-minion-drop-note">Drop an Individual Minion Actor here to grant it to this Hero.</p>{{/if}}
+        <div class="scrpg-book-minion-cards heroMinion-list item-list">
+            {{#each actor.heroMinion}}
+            <article class="scrpg-book-hero-minion-card heroMinion-item item" data-item-id="{{_id}}" {{#if ../editable}}data-minion-form-target{{/if}}>
+                <header class="scrpg-book-hero-minion-name">
+                    <div class="scrpg-minion-name-actions"><h4 title="{{name}}"><span class="scrpg-companion-name">{{name}}</span></h4>
+                    {{#if ../editable}}<button type="button" class="item-manage" aria-label="Manage {{name}}" title="Edit or delete {{name}}">⋯</button>{{/if}}</div>
+                    <div class="scrpg-book-companion-die" title="{{system.dieType}}">{{scrpgDieLabel system.dieType true}}</div>
+                </header>
+                <dl><dt>{{localize "SCRPG.minion.action"}}</dt><dd>{{getLocalizeMinionAbility system.action}}</dd>
+                    <dt>{{localize "SCRPG.minion.form"}}</dt><dd>{{system.form}}</dd></dl>
+                {{#if ../editable}}
+                <div class="scrpg-book-companion-actions">
+                    <button type="button" class="roll-minion"><i class="fas fa-dice" aria-hidden="true"></i> Roll die</button>
+                    <span class="scrpg-minion-die-adjust">
+                        <button type="button" class="downgrade-minion" aria-label="{{localize "SCRPG.button.downgrade"}}: {{name}}" title="{{localize "SCRPG.button.downgrade"}}"><i class="fas fa-angle-double-down" aria-hidden="true"></i></button>
+                        <button type="button" class="upgrade-minion" aria-label="{{localize "SCRPG.button.upgrade"}}: {{name}}" title="{{localize "SCRPG.button.upgrade"}}"><i class="fas fa-angle-double-up" aria-hidden="true"></i></button>
+                    </span>
+                </div>
+                {{/if}}
+            </article>
+            {{else}}
+            <p class="scrpg-book-empty-note">No minions on this roster yet.</p>
+            {{/each}}
+        </div>
+    </section>
+</section>

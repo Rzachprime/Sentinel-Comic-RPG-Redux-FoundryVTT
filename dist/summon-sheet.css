@@ -1,0 +1,184 @@
+/* Summon-only: share the established comic NPC banner, with a clearer two-page spread. */
+.scrpg-npc .scrpg-summon-product {
+    --summon-ink: #311f2b;
+    --summon-paper: #fffaf0;
+    --summon-peach: #f8d7be;
+    --summon-accent: #8f3345;
+    --summon-edge: #a76764;
+    --npc-card-ink: var(--summon-ink);
+    --npc-card-paper: var(--summon-paper);
+    display: grid;
+    gap: .65rem;
+    padding: .6rem;
+    background: var(--summon-paper);
+    color: var(--summon-ink);
+}
+.scrpg-npc .scrpg-summon-product .npc-product-spread.scrpg-summon-spread {
+    grid-template-columns: minmax(125px, .68fr) minmax(0, 1.85fr);
+    align-items: start;
+    gap: .65rem;
+}
+.scrpg-npc .scrpg-summon-product :is(.npc-product-art,.npc-product-copy) { min-width: 0; }
+.scrpg-npc .scrpg-summon-product .npc-product-art-preview {
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+}
+.scrpg-npc .scrpg-summon-product .npc-product-art-preview img { width: 100%; height: 100%; object-fit: contain; }
+.scrpg-npc .scrpg-summon-product .npc-product-copy > .npc-section {
+    padding: .48rem;
+    color: var(--summon-ink);
+    border: 1px solid var(--summon-edge);
+    box-shadow: 2px 2px #862b3d25;
+    background: #fffdf8;
+}
+.scrpg-npc .scrpg-summon-product .npc-product-copy > .npc-section h3 {
+    margin: -.47rem -.47rem .45rem;
+    padding: .25rem .48rem;
+    color: var(--summon-ink);
+    border: 0;
+    border-bottom: 1px solid var(--npc-comic-edge);
+    background: var(--npc-comic-fade);
+    font-family: var(--npc-comic-font);
+    font-size: 1.2rem;
+    letter-spacing: .045em;
+}
+.scrpg-npc .scrpg-summon-product :is(.npc-section h3 small,.npc-section h4 small) { font: 700 .7rem system-ui, sans-serif; }
+.scrpg-npc .scrpg-summon-product .scrpg-summon-state {
+    background: #f8ead4;
+    border: 1px solid #1f1317;
+    color: #341c2d;
+    padding: .17rem .36rem;
+    font: 800 .72rem system-ui, sans-serif;
+    text-transform: uppercase;
+}
+.scrpg-npc .scrpg-summon-product .scrpg-summon-state.is-inactive { background: #e4dfdf; color: #4a3d44; }
+.scrpg-npc .scrpg-summon-product .scrpg-summon-drop-hint {
+    padding: .4rem;
+    border: 1px dashed var(--summon-accent);
+    background: #fff5e9;
+}
+.scrpg-npc .scrpg-summon-product :is(select,textarea,input) { max-width: 100%; }
+.scrpg-npc .scrpg-summon-product .npc-grid > label { min-width: 0; }
+.scrpg-npc .scrpg-summon-product .npc-product-copy :is(.npc-row,.npc-rows) { overflow-wrap: anywhere; }
+.scrpg-npc .scrpg-summon-product .npc-page-toggle button[aria-pressed="true"] { background: #8f3345; color: #fff; }
+.scrpg-linked-form-hint { display: block; max-width: 12em; }
+@container npc-product (max-width: 420px) {
+    .scrpg-npc .scrpg-summon-product .npc-product-spread.scrpg-summon-spread { grid-template-columns: 1fr; }
+    .scrpg-npc .scrpg-summon-product .npc-product-art { display: grid; grid-template-columns: minmax(6rem,.8fr) minmax(0,1.2fr); }
+    .scrpg-npc .scrpg-summon-product .npc-page-toggle { grid-column: 1/-1; }
+    .scrpg-npc .scrpg-summon-product .npc-grid { grid-template-columns: 1fr; }
+}
+
+
+.scrpg-npc .scrpg-summon-product .scrpg-summon-setup .npc-grid {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));
+}
+.scrpg-npc .scrpg-summon-product .scrpg-summon-setup .npc-grid :is(label,select,input) {
+    min-width:0;
+    max-width:100%;
+    width:100%;
+    box-sizing:border-box;
+}
+.scrpg-npc .scrpg-summon-product .scrpg-summon-setup select {
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.scrpg-summons-roster .summon-roster-stack {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: .65rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.scrpg-summons-roster .summon-roster-grid {
+    list-style: none;
+    margin: 0;
+    padding: .2rem .3rem .35rem .12rem;
+    max-block-size: 19.4rem;
+    overflow: auto;
+    scrollbar-gutter: stable;
+}
+.scrpg-summons-roster .summon-roster-grid li { min-inline-size: 0; margin: 0; }
+.scrpg-npc .scrpg-summons-roster [data-summon-select] {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: 1.9rem minmax(0,1fr);
+    justify-items: center;
+    align-items: start;
+    gap: .18rem;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    padding: .25rem .36rem;
+    border: 1px solid var(--npc-card-edge);
+    border-radius: 3px;
+    background: linear-gradient(145deg,#f1f7ed,#dbe7e8);
+    box-shadow: 1px 2px #68483f40;
+    color: var(--npc-card-ink);
+    text-align: center;
+    text-shadow: none;
+    white-space: normal;
+}
+.scrpg-npc .scrpg-summons-roster [data-summon-select][aria-pressed="true"] {
+    border-color: #285956;
+    box-shadow: inset 0 0 0 1px #285956;
+    background: #e5f3ed;
+}
+.scrpg-npc .scrpg-summons-roster [data-summon-select]:focus-visible {
+    outline: 2px solid #244d72;
+    outline-offset: 1px;
+}
+.scrpg-summons-roster .summon-roster-thumb {
+    display: grid;
+    place-items: center;
+    inline-size: 1.85rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 2px;
+    background: #d4e4df;
+}
+.scrpg-summons-roster .summon-roster-thumb img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    border: 0;
+}
+.scrpg-summons-roster .summon-roster-identity { min-inline-size:0; inline-size:100%; max-inline-size:100%; }
+.scrpg-summons-roster .summon-roster-identity .scrpg-companion-name { inline-size:100%; text-align:start; font: 700 .8rem/1.2 system-ui,sans-serif; }
+.scrpg-npc .scrpg-summons-roster [data-summon-select] small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: inherit;
+    opacity: 1;
+    font: 500 .72rem/1.2 system-ui,sans-serif;
+}
+.scrpg-summons-roster .npc-page-toggle [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
+.scrpg-summons-roster .summon-roster-detail-header { display:flex; align-items:center; gap:.55rem; }
+.scrpg-summons-roster .summon-roster-detail-header p { margin:.25rem 0; }
+.scrpg-summons-roster .summon-roster-detail-header img { width:2.75rem; height:2.75rem; object-fit:contain; flex:none; }
+.scrpg-summons-roster .summon-roster-inspector details { margin:.45rem 0; }
+.scrpg-npc .scrpg-summon-product .npc-creation-chart {
+    color: var(--summon-ink);
+    background: var(--summon-paper);
+}
+.scrpg-npc .scrpg-summon-product .npc-creation-chart thead {
+    color: var(--summon-ink);
+    background: #f5d6c7;
+}
+.scrpg-npc .scrpg-summon-product .npc-creation-chart tbody tr:nth-child(even) {
+    background: #f6ebdb;
+}
+.scrpg-npc .scrpg-summon-product .scrpg-summon-setup input:not([type=checkbox]) {
+    background: #fffdfa;
+    color: var(--summon-ink);
+}
+.scrpg-npc .scrpg-summon-product :is(input,textarea)::placeholder {
+    color: #574450;
+    opacity: 1;
+}
+
+.scrpg-summons-roster [data-summon-select] {max-inline-size:100%;}
+.scrpg-summons-roster .summon-roster-identity {min-inline-size:0;}

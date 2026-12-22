@@ -1,0 +1,421 @@
+.scrpg-plan-sheet {
+    --plan-ink:#242326; --plan-paper:#fff9ec; --plan-panel:#fffef9; --plan-rule:#94837b; --plan-accent:#c44521;
+    --plan-font:"SCRPG Bangers",Impact,sans-serif;
+    background:var(--plan-paper); color:var(--plan-ink);
+    display:grid; gap:1rem; padding:1rem; min-width:0; container:campaign-plan / inline-size;
+}
+.scrpg-plan-sheet[data-difficulty="easy"] {--plan-paper:linear-gradient(90deg,#bce0aa,#52b84a);--plan-panel:#fcfff8;--plan-rule:#61835a;--plan-accent:#286439;}
+.scrpg-plan-sheet[data-difficulty="moderate"] {--plan-paper:linear-gradient(90deg,#e2e5ad,#ffe64a);--plan-panel:#fffdf3;--plan-rule:#a68a3d;--plan-accent:#77550e;}
+.scrpg-plan-sheet[data-difficulty="difficult"] {--plan-paper:linear-gradient(90deg,#ffcf8a,#ffa627);--plan-panel:#fffaf3;--plan-rule:#ac6f3b;--plan-accent:#993913;}
+.scrpg-plan-sheet :is(input,textarea,select,button) { color:inherit; background:#fffefa; min-width:0; border-color:var(--plan-rule); }
+.scrpg-plan-sheet :is(input,textarea,select,button):focus-visible { outline:2px solid #6a3485; outline-offset:2px; }
+.scrpg-plan-sheet :is(h2,h3,h4,p) {margin:0;}
+.scrpg-plan-masthead {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.55rem;
+    background:radial-gradient(circle,#331d1633 .7px,transparent 1px) 0 0/5px 5px, var(--plan-panel);
+    border:2px solid var(--plan-accent); box-shadow:3px 3px #442f253b; padding:.45rem .6rem;
+}
+.scrpg-plan-masthead > div {flex:1 1 15rem; min-width:0; display:grid; gap:.15rem;}
+.scrpg-plan-masthead > div > span:not(.scrpg-fit-title) {font:1.08rem/1 var(--plan-font); letter-spacing:.06em;color:var(--plan-accent);}
+.scrpg-plan-masthead input {width:100%;font:2rem/1.1 var(--plan-font); border:0; border-radius:0; height:auto; background:transparent; padding:.12rem .2rem;}
+.scrpg-plan-masthead input[name="name"] {padding-inline:.35rem;}
+.scrpg-plan-masthead h2 {font:2rem/1.1 var(--plan-font);}
+.scrpg-plan-masthead label {display:grid; gap:.14rem; min-width:7rem;font-weight:700;}
+.scrpg-plan-opening {display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:.55rem;}
+.scrpg-plan-panel,.scrpg-encounter-section {
+    display:block; position:relative; background:var(--plan-panel); border:1px solid var(--plan-rule);
+    box-shadow:2px 2px #492c2028; padding:.48rem .55rem .55rem; min-width:0;
+}
+.scrpg-plan-panel > :is(input,textarea) {width:100%;}
+.scrpg-plan-panel textarea {resize:vertical; min-height:3.4rem;}
+.scrpg-plan-sheet .scrpg-plan-caption {
+    position:relative; z-index:1; width:fit-content; display:block; font:1.23rem/1 var(--plan-font);
+    background:radial-gradient(circle,#99371655 .72px,transparent .92px) 0 0/5px 5px, linear-gradient(#e78644,#ffcf66);
+    border:1px solid #874b2d; box-shadow:2px 2px #452b1c31; color:#321b14; padding:.15rem .43rem; margin:-.85rem 0 .36rem -.15rem;
+}
+.scrpg-scene-guide p {line-height:1.2;}
+.scrpg-scene-guide label {display:flex; gap:.25rem; align-items:center; margin:.23rem 0; font-weight:700;}
+.scrpg-scene-guide input,.scrpg-challenge-progress input {width:4rem; text-align:center;}
+.scrpg-scene-guide dl {display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.18rem .36rem; margin:.2rem 0; }
+.scrpg-scene-guide dt {font-weight:700;}
+.scrpg-scene-guide dd {margin:0; min-width:0;}
+.scrpg-scene-guide small,.scrpg-plan-empty {font-size:.77rem;}
+.scrpg-plan-bar,.scrpg-encounter-section header {display:flex; justify-content:space-between; align-items:start; gap:.33rem; flex-wrap:wrap;}
+.scrpg-plan-buttons {display:flex; gap:.2rem; flex-wrap:wrap; margin-bottom:.25rem;}
+.scrpg-plan-sheet button {width:auto; white-space:normal; line-height:1.1; padding:.21rem .33rem; height:auto;}
+.scrpg-clock-band {
+    display:grid; grid-template-columns:3.1rem minmax(0,1fr) max-content; gap:.3rem; align-items:center;
+    border-top:1px solid var(--plan-rule); padding:.21rem 0;
+}
+.scrpg-clock-band h4,.scrpg-scene-initiative h4 {font:1.12rem/1 var(--plan-font);}
+.scrpg-clock-boxes {display:flex; flex-wrap:wrap; gap:.16rem;}
+.scrpg-plan-sheet .scrpg-clock-boxes button {width:1.53rem; min-height:1.48rem; font-weight:700; padding:.1rem; border:1px solid var(--clock-ink);}
+.scrpg-clock-band[data-zone="green"] {--clock-ink:#24603e;--clock-fill:#b6d7b0;}
+.scrpg-clock-band[data-zone="yellow"] {--clock-ink:#77560b;--clock-fill:#f0d775;}
+.scrpg-clock-band[data-zone="red"] {--clock-ink:#a72b36;--clock-fill:#eeb3b0;}
+.scrpg-plan-sheet .scrpg-clock-boxes button[aria-pressed="true"] {background:var(--clock-fill);outline:1px solid var(--clock-ink);}
+.scrpg-clock-band label {display:flex; align-items:center; gap:.2rem; font-size:.82rem;}
+.scrpg-clock-band select {width:3rem;}
+.scrpg-scene-initiative {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; }
+.scrpg-scene-initiative > .scrpg-init-defeated {grid-column:1/-1;}
+.scrpg-scene-initiative > section {border:1px solid var(--plan-rule);padding:.26rem;min-width:0;}
+.scrpg-scene-initiative h4 {margin-bottom:.23rem;}
+.scrpg-active-turn {display:flex;flex-wrap:wrap;gap:.35rem;font-size:.9rem;margin:.25rem 0;}
+.scrpg-init-hint {margin:.25rem 0;}
+/* Leave room for adjacent count, tracker and sharing controls. Hover and
+   assistive tech still receive the unchanged full label from the template. */
+.scrpg-linked-name-text {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+.scrpg-plan-sheet :is(button.scrpg-init-name, button.scrpg-plan-link) {
+    height: auto;
+    min-inline-size: 0;
+}
+.scrpg-init-row {display:grid;grid-template-columns:minmax(0,1fr) minmax(5.7rem,auto) minmax(2.65rem,auto);align-items:center;gap:.25rem;padding:.2rem;margin-top:.1rem;}
+.scrpg-init-columns {font-size:.73rem;font-weight:700;border-bottom:1px solid var(--plan-rule);}
+.scrpg-init-controls {display:flex;flex-wrap:wrap;gap:.25rem;align-items:center;}
+.scrpg-init-participant {min-width:0;overflow-wrap:anywhere;}
+.scrpg-init-participant small {display:block;}
+.scrpg-plan-sheet .scrpg-init-name {text-align:left;max-width:100%;overflow-wrap:anywhere;}
+.scrpg-plan-sheet .scrpg-init-remove {justify-self:center;}
+.scrpg-init-row[data-active="true"] {background:#f8e1a1;outline:1px solid #a46e27;}
+.scrpg-encounter-roster {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem .45rem; margin-top:.9rem;}
+.scrpg-encounter-section ol {padding:0; margin:.23rem 0 0; list-style:none;}
+.scrpg-encounter-section li {
+    display:flex; align-items:center; gap:.26rem; padding:.18rem 0; border-bottom:1px solid var(--plan-rule);
+}
+.scrpg-encounter-section li:last-child {border-bottom:0;}
+.scrpg-encounter-section li > :first-child {flex:1; min-width:0; overflow-wrap:anywhere;}
+.scrpg-encounter-section input {width:3rem;}
+.scrpg-encounter-challenge-name {display:flex;flex-wrap:wrap;align-items:center;gap:.14rem .28rem;}
+.scrpg-encounter-challenge-name .scrpg-plan-link {min-width:0;max-width:100%;overflow-wrap:anywhere;}
+.scrpg-encounter-challenge-type {
+    color:var(--plan-ink);background:#efe7f2;border:1px solid #b09db8;border-radius:.2rem;
+    padding:.08rem .28rem;font-size:.74rem;line-height:1.15;
+}
+.scrpg-plan-sheet .scrpg-encounter-initiative {flex:none; width:1.65rem;min-height:1.55rem;padding-inline:.12rem;}
+.scrpg-plan-sheet .scrpg-plan-link {text-align:start; background:transparent; border:0; box-shadow:none; padding:.15rem;}
+.scrpg-plan-link:hover {text-decoration:underline;}
+.scrpg-plan-roster-wrap h2 {font:1.6rem/1 var(--plan-font);}
+.scrpg-plan-roster-wrap > p {margin:.16rem 0 .35rem;}
+.scrpg-challenge-progress {display:flex; flex-wrap:wrap; gap:.3rem; align-items:end;}
+.scrpg-challenge-progress label {display:grid; gap:.15rem; font-weight:700;}
+.scrpg-challenge-progress strong {padding:.2rem .3rem;}
+.scrpg-environment-plan .environment-title,
+.scrpg-environment-plan .section-name {background:#ffe4a9;border-color:var(--plan-rule);}
+.scrpg-environment-plan .tab.info > .scrpg-plan-panel {margin-top:.7rem; margin-bottom:.4rem;}
+.scrpg-environment-plan .scrpg-plan-panel :is(.editor,prose-mirror) {min-height:4rem;}
+@container campaign-plan (max-width: 510px) {
+    .scrpg-plan-sheet :is(.scrpg-plan-opening,.scrpg-scene-initiative) {grid-template-columns:minmax(0,1fr);}
+    .scrpg-clock-band {grid-template-columns:3rem minmax(0,1fr);}
+    .scrpg-clock-band label {grid-column:2;}
+}
+@container campaign-plan (max-width: 385px) {
+    .scrpg-plan-sheet .scrpg-encounter-roster {grid-template-columns:minmax(0,1fr);}
+}
+
+.scrpg-plan-sheet .scrpg-difficulty-control { display:grid; gap:.13rem; align-self:center; min-width:0; }
+.scrpg-difficulty-label { text-transform:uppercase; letter-spacing:.12em; font:1rem/1 var(--plan-font); }
+.scrpg-difficulty-picker {
+    position:relative; display:flex; align-items:center; justify-content:space-between; gap:.42rem;
+    width:max-content; min-width:8rem; max-width:100%; padding:.27rem .47rem; cursor:pointer;
+    border:1px solid var(--plan-accent); box-shadow:2px 2px #44312557; background:var(--plan-paper);
+}
+.scrpg-difficulty-badge {
+    color:var(--badge-ink,#183d28); font:2rem/1 var(--plan-font); letter-spacing:.03em; text-transform:uppercase;
+}
+.scrpg-difficulty-picker[data-value="easy"] { background:#e5f2e4; }
+.scrpg-difficulty-picker[data-value="moderate"] { background:#fff1bf; --badge-ink:#54400d; }
+.scrpg-difficulty-picker[data-value="difficult"] { background:var(--plan-panel); --badge-ink:var(--plan-accent); }
+.scrpg-difficulty-caret { font-size:.63rem; color:#302019; }
+.scrpg-plan-sheet .scrpg-difficulty-picker select {
+    position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:inherit;
+}
+.scrpg-difficulty-picker:focus-within { outline:2px solid #6a3485; outline-offset:2px; }
+.scrpg-difficulty-picker:has(select:disabled) { cursor:default; }
+@media (forced-colors:active) {
+    .scrpg-difficulty-picker :is(.scrpg-difficulty-badge,.scrpg-difficulty-caret) {display:none;}
+    .scrpg-plan-sheet .scrpg-difficulty-picker select {position:static; height:auto; opacity:1;}
+}
+
+/* Scene and Adventure Twist logs */
+.scrpg-twist-overview:not([hidden]) {display:grid; gap:1rem; min-width:0;}
+.scrpg-plan-sheet [data-twist-log-drop]:not([hidden]) {display:grid; gap:.65rem;}
+.scrpg-plan-sheet [role="tabpanel"][hidden] {display:none;}
+
+.scrpg-plan-sheet [data-twist-log-drop] ol {display:grid; gap:.6rem; margin:0; padding-inline-start:1.5rem;}
+.scrpg-plan-sheet [data-twist-log-drop] li {border-bottom:1px solid var(--plan-rule); padding:.4rem 0;}
+.scrpg-plan-sheet .scrpg-scene-gm-notes {display:grid; gap:.4rem; padding-bottom:.75rem; border-bottom:1px solid var(--plan-rule);}
+.scrpg-plan-sheet .scrpg-scene-gm-notes textarea {min-height:8rem; resize:vertical;}
+.scrpg-plan-sheet .scrpg-twist-log-heading {display:flex; align-items:center; justify-content:space-between; gap:.5rem;}
+.scrpg-plan-sheet .scrpg-twist-log-heading button {min-width:1.8rem; min-height:1.8rem; font-size:1.2rem;}
+
+.scrpg-encounter-section .scrpg-encounter-foundry-scene > .scrpg-plan-link {
+    flex: 0 1 auto;
+    width: auto;
+    white-space: normal;
+}
+.scrpg-encounter-section .scrpg-encounter-activate {
+    flex: none;
+    width: auto;
+    margin-inline-start: auto;
+    background: #ffe4a1;
+}
+.scrpg-encounter-section .scrpg-encounter-activate:disabled {
+    background: #e9f2df;
+    opacity: 1;
+}
+
+.scrpg-plan-sheet .scrpg-adventure-gm-notes {
+    display: grid;
+    gap: .45rem;
+    padding-bottom: .65rem;
+    border-bottom: 1px solid var(--plan-rule);
+}
+.scrpg-plan-sheet .scrpg-adventure-note-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+.scrpg-plan-sheet .scrpg-adventure-note-actions button,
+.scrpg-plan-sheet .scrpg-adventure-note-list button { width: auto; }
+.scrpg-plan-sheet .scrpg-adventure-art-drop {
+    border: 1px dashed var(--plan-rule);
+    padding: .6rem;
+    background: #fff9e9;
+}
+.scrpg-plan-sheet .scrpg-adventure-note-list {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+}
+.scrpg-plan-sheet .scrpg-adventure-note-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.scrpg-plan-sheet .scrpg-adventure-note-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    padding: .2rem;
+    margin-bottom: .35rem;
+    cursor: zoom-in;
+}
+.scrpg-plan-sheet .scrpg-adventure-note-image img {
+    display: block;
+    max-width: 100%;
+    max-height: 14rem;
+    object-fit: contain;
+}
+
+.scrpg-environment-plan [data-environment-scene-setup] {
+    display: grid;
+    gap: .45rem;
+    margin-block: .7rem;
+}
+.scrpg-environment-plan [data-environment-scene-setup] label { display: grid; gap: .2rem; }
+.scrpg-env-setup-actions,.scrpg-env-template-list li,[data-environment-twist-spawn] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem;
+}
+.scrpg-env-template-list { padding-inline-start: .6rem; }
+.scrpg-env-template-list li { padding-block: .2rem; }
+.scrpg-env-template-list li > span { flex: 1; }
+.scrpg-environment-plan :is(.scrpg-env-template-list,[data-environment-scene-setup],[data-environment-twist-spawn]) button {
+    width: auto;
+    padding-inline: .45rem;
+}
+.scrpg-env-spawn-drop { border: 1px dashed #8a674c; padding: .55rem; background: #fff3d5; color: #202020; }
+
+/* The Scene's saved Mods span the entire roster, not one roster column. */
+.scrpg-plan-sheet .scrpg-scene-mods {
+    --scene-mod-ink: #2d2630;
+    --scene-mod-rule: #a98b6e;
+    --scene-mod-paper: #fffdf6;
+    display: grid;
+    gap: .5rem;
+    margin: .84rem 0 .62rem;
+    background: var(--scene-mod-paper);
+    color: var(--scene-mod-ink);
+}
+.scrpg-scene-mod-map,.scrpg-scene-mod-subhead,.scrpg-scene-mod-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .28rem .48rem;
+    min-width: 0;
+}
+.scrpg-scene-mod-map > span,.scrpg-scene-mod-row :is(small,li span) {overflow-wrap:anywhere;}
+.scrpg-scene-mod-status,.scrpg-scene-mod-value {
+    padding: .14rem .37rem;
+    border: 1px solid var(--scene-mod-rule);
+    background: #f5e7d6;
+    color: #45372d;
+    font: 700 .75rem/1.15 system-ui,sans-serif;
+}
+.scrpg-scene-mod-status[data-active="true"],.scrpg-scene-mod-value {
+    border-color: #608874;
+    background: #dceee0;
+    color: #214732;
+}
+.scrpg-plan-sheet .scrpg-scene-mods [data-scene-mods-command="activate"] {background:#dceee0;}
+.scrpg-plan-sheet .scrpg-scene-mods [data-scene-mods-command="deactivate"] {background:#f9e1d9;}
+.scrpg-scene-mod-hint,.scrpg-scene-mod-row small {font-size:.77rem;line-height:1.32;}
+.scrpg-scene-mod-list {display:grid;gap:.45rem;min-width:0;}
+.scrpg-scene-mod-row {
+    display: grid;
+    grid-template-columns: minmax(0,1.18fr) minmax(0,1fr);
+    border: 1px solid var(--scene-mod-rule);
+    background: #fffaf1;
+    min-width: 0;
+}
+.scrpg-scene-mod-row > :is(.scrpg-scene-mod-edit,.scrpg-scene-mod-targets) {
+    display: grid;
+    align-content: start;
+    gap: .34rem;
+    min-width: 0;
+    padding: .4rem;
+}
+.scrpg-scene-mod-row > .scrpg-scene-mod-targets {
+    border-inline-start: 1px dashed var(--scene-mod-rule);
+    background: #f2f6ef;
+}
+.scrpg-scene-mod-subhead {
+    min-height: 1.52rem;
+    padding: .12rem .32rem;
+    border-bottom: 1px solid var(--scene-mod-rule);
+    background: radial-gradient(circle,#99583b38 .65px,transparent 1px) 0 0 / 5px 5px,
+        linear-gradient(to right,#f4d6a4,#fff5dd);
+}
+.scrpg-scene-mod-targets .scrpg-scene-mod-subhead {
+    background: radial-gradient(circle,#38736138 .65px,transparent 1px) 0 0 / 5px 5px,
+        linear-gradient(to right,#d2e6d8,#f6fbef);
+}
+.scrpg-plan-sheet .scrpg-scene-mod-subhead h4 {color:var(--scene-mod-ink);font:1.08rem/1 var(--plan-font);}
+.scrpg-scene-mod-value {font-family:var(--plan-font);font-weight:400;font-size:.92rem;}
+.scrpg-scene-mod-value[data-value^="-"] {border-color:#a56b70;background:#f7d9da;color:#722d38;}
+.scrpg-scene-mod-fields {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(3.5rem,.5fr);
+    gap: .25rem;
+}
+.scrpg-scene-mod-row label {
+    display: grid;
+    gap: .13rem;
+    align-content: start;
+    min-width: 0;
+    font-size: .76rem;
+    font-weight: 700;
+}
+.scrpg-scene-mod-row label :is(input:not([type="checkbox"]),select) {width:100%;min-width:0;max-width:100%;}
+.scrpg-scene-mod-row .scrpg-scene-mod-enabled {display:flex;align-items:center;gap:.25rem;align-self:end;min-height:1.58rem;}
+.scrpg-scene-mod-enabled input {flex:none;}
+.scrpg-scene-mod-row-actions small {flex:1 1 9rem;}
+.scrpg-scene-mod-targets ul {display:flex;flex-wrap:wrap;gap:.24rem;min-width:0;list-style:none;padding:0;margin:0;}
+.scrpg-scene-mod-targets li {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    min-width: 0;
+    max-width: 100%;
+    padding: .13rem .22rem .13rem .34rem;
+    border: 1px solid #7a9987;
+    background: #e0eee3;
+    font-size: .8rem;
+}
+.scrpg-plan-sheet .scrpg-scene-mod-targets li button {flex:none;min-width:1.24rem;min-height:1.24rem;padding:.12rem;}
+.scrpg-plan-sheet .scrpg-scene-mod-add {justify-self:start;}
+@container campaign-plan (max-width: 450px) {
+    .scrpg-scene-mod-row {grid-template-columns:minmax(0,1fr);}
+    .scrpg-scene-mod-row > .scrpg-scene-mod-targets {border-inline-start:none;border-block-start:1px dashed var(--scene-mod-rule);}
+}
+
+/* Foundry headings and definition lists normally use theme ink rather than inheriting. */
+.scrpg-plan-sheet :is(.scrpg-scene-guide dt,.scrpg-scene-guide dd,
+    .scrpg-scene-initiative h4,.scrpg-plan-roster-wrap>h2) {
+    color: var(--plan-ink);
+}
+.scrpg-plan-sheet :is(input,textarea)::placeholder {
+    color: #534652;
+    opacity: 1;
+}
+.scrpg-plan-sheet .scrpg-scene-mods [data-scene-mods-command]:disabled {
+    opacity: 1;
+    background: #ebe6df;
+    color: #5b4a50;
+    cursor: not-allowed;
+}
+
+.scrpg-plan-sheet .scrpg-scene-status-scope {
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-block: .25rem .4rem;
+    color: var(--plan-ink);
+}
+.scrpg-plan-sheet .scrpg-scene-status-scope small {
+    flex: 1 1 15rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+
+.SCRPG.sheet.actor .window-content:has(nav.scrpg-actor-tabs),
+.scrpg-challenge-book:has(> nav.scrpg-actor-tabs) {
+    scrollbar-gutter: stable;
+}
+
+/* Keep the shared navigation on the same row when panels differ in height. */
+:is(.scrpg-plan-sheet, .scrpg-challenge-book):has(> .scrpg-actor-tabs) {
+    align-content: start;
+}
+:is(.scrpg-plan-sheet, .scrpg-challenge-book) > nav.scrpg-actor-tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: stretch;
+    align-self: start;
+    gap: 0;
+    margin: 0;
+    border: 1px solid var(--env-edge, var(--challenge-line, var(--plan-rule, #86788a)));
+    background: var(--env-paper, var(--challenge-plain, var(--plan-panel, #fff9ec)));
+    color: var(--env-ink, var(--challenge-ink, var(--plan-ink, #2f2531)));
+}
+:is(.scrpg-plan-sheet, .scrpg-challenge-book) > nav.scrpg-actor-tabs > :is(a.item,button) {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 2rem;
+    margin: 0;
+    padding: .18rem .28rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: none;
+}
+:is(.scrpg-plan-sheet, .scrpg-challenge-book) > nav.scrpg-actor-tabs > :is(.active,[aria-selected="true"],[aria-pressed="true"],:hover) {
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+    text-shadow: none;
+}
+:is(.scrpg-plan-sheet, .scrpg-challenge-book) > nav.scrpg-actor-tabs > :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}
+
+.scrpg-planning-v2 > .window-content {display:block;padding:0;overflow:auto;min-width:0;min-height:0;}
+
+.scrpg-planning-v2 .scrpg-environment-plan .sheet-body > .tab:not(.active) { display: none; }

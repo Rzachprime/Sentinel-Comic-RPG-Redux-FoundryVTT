@@ -1,0 +1,96 @@
+{{#*inline "scrpgModChip"}}
+<button type="button" class="mod-item item mod-select box-border scrpg-mod-compact {{./color}}-abilities{{#if item.system.selected}} {{./color}}-border{{/if}}"
+    data-item-id="{{item._id}}" aria-pressed="{{#if item.system.selected}}true{{else}}false{{/if}}"
+    title="{{#if item.system.named}}{{item.name}}: {{/if}}{{#if (gt item.system.value 0)}}+{{/if}}{{item.system.value}}{{#if item.system.persistent}}, {{localize "SCRPG.mod.persistent"}}{{/if}}{{#if item.system.exclusive}}, {{localize "SCRPG.mod.exclusive"}}{{/if}}">
+    {{#if item.system.named}}<span class="scrpg-mod-chip-name">{{item.name}}</span>{{/if}}
+    <span class="scrpg-mod-chip-stats">
+        <span class="scrpg-mod-chip-value">{{#if (gt item.system.value 0)}}+{{/if}}{{item.system.value}}</span>
+        {{#if item.system.persistent}}<i title="{{localize "SCRPG.mod.persistent"}}" class="fas fa-hourglass" role="img" aria-label="{{localize "SCRPG.mod.persistent"}}"></i>{{/if}}
+        {{#if item.system.exclusive}}<i title="{{localize "SCRPG.mod.exclusive"}}" class="fas fa-lock" role="img" aria-label="{{localize "SCRPG.mod.exclusive"}}"></i>{{/if}}
+    </span>
+</button>
+{{/inline}}
+{{#*inline "sheetModifierChoices"}}
+    {{#multiple 4}}
+        <div class="mod-buttons-child">
+            <a class="create-mod mod-link box-border {{../paper}}-abilities" data-type="mod"
+                data-value="{{../sign}}{{@index}}" title="{{localize "SCRPG.button.addNew"}}"><h3>{{../sign}}{{@index}}</h3></a>
+        </div>
+    {{/multiple}}
+{{/inline}}
+
+{{#*inline "sheetModifierColumn"}}
+    {{#if (eq actor.type "hero")}}
+        <button type="button" data-mod-add-all="{{multiplier}}" title="{{addAllHint}}">Add All</button>
+        <div class="{{tray}}" aria-label="{{availableLabel}}"><small>Available</small>
+            {{#each actor.mod}}
+                {{#unless system.selected}}
+                    {{#if (or (and (eq ../multiplier 1) (gte system.value 1)) (and (eq ../multiplier -1) (lte system.value -1)))}}
+                        {{> scrpgModChip item=this color=../paper}}
+                    {{/if}}
+                {{/unless}}
+            {{/each}}
+        </div>
+        <div class="{{tray}}" aria-label="{{rollLabel}}"><small>Next Roll</small>
+            {{#each actor.mod}}
+                {{#if system.selected}}
+                    {{#if (or (and (eq ../multiplier 1) (gte system.value 1)) (and (eq ../multiplier -1) (lte system.value -1)))}}
+                        {{> scrpgModChip item=this color=../paper}}
+                    {{/if}}
+                {{/if}}
+            {{/each}}
+        </div>
+    {{else}}
+        <div class="{{tray}}">
+            {{#each actor.mod}}
+                {{#if (or (and (eq ../multiplier 1) (gte system.value 0)) (and (eq ../multiplier -1) (lte system.value 0)))}}
+                    {{> scrpgModChip item=this color=../paper}}
+                {{/if}}
+            {{/each}}
+        </div>
+    {{/if}}
+{{/inline}}
+
+<section>
+    <header class="section-name section-name-mod">
+        <h3>{{localize "SCRPG.mod.mod"}}</h3>
+        <a class="delete-all" data-type="mod" title="{{localize "SCRPG.button.deleteMods"}}"><i class="fas fa-trash" aria-hidden="true"></i></a>
+    </header>
+    <div class="mods item-list">
+        <table class="box-border">
+            <tbody>
+                <tr>
+                    <th scope="col">{{localize "SCRPG.mod.addNew"}}</th>
+                    <th scope="col">{{localize "SCRPG.mod.bonus"}}</th>
+                    <th scope="col">{{localize "SCRPG.mod.penalty"}}</th>
+                </tr>
+                <tr>
+                    <td class="mod-create-td">
+                        <div><input name="system.modName" type="text" value="{{actor.system.modName}}"
+                            aria-label="{{localize "SCRPG.mod.modName"}}" placeholder="{{localize "SCRPG.sheet.name"}}"></div>
+                        <div class="mod-dialogue">
+                            <div class="mod-per-dialogue">
+                                <p>{{localize "SCRPG.mod.persistent"}} <i class="fas fa-hourglass" aria-hidden="true"></i></p>
+                                <input type="checkbox" name="system.persistent" aria-label="{{localize "SCRPG.mod.persistent"}}"
+                                    {{checked actor.system.persistent}} data-dtype="boolean">
+                            </div>
+                            <div class="mod-exc-dialogue">
+                                <p>{{localize "SCRPG.mod.exclusive"}} <i class="fas fa-lock" aria-hidden="true"></i></p>
+                                <input type="checkbox" name="system.exclusive" aria-label="{{localize "SCRPG.mod.exclusive"}}"
+                                    {{checked actor.system.exclusive}} data-dtype="boolean">
+                            </div>
+                        </div>
+                        <div class="mod-buttons">
+                            {{> sheetModifierChoices paper="green" sign="+"}}
+                            {{> sheetModifierChoices paper="red" sign="-"}}
+                        </div>
+                    </td>
+                    <td>{{> sheetModifierColumn multiplier=1 tray="bonuses" paper="green" availableLabel="Available bonuses" rollLabel="Bonuses for next roll"
+                        addAllHint="Select available bonuses for the next roll; choose between competing exclusives"}}</td>
+                    <td>{{> sheetModifierColumn multiplier=-1 tray="penalties" paper="red" availableLabel="Available penalties" rollLabel="Penalties for next roll"
+                        addAllHint="Select available penalties for the next roll; choose between competing exclusives"}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

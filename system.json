@@ -1,0 +1,238 @@
+{
+    "id": "scrpg",
+    "title": "Sentinel Comics RPG Redux (Unofficial)",
+    "description": "An unofficial Foundry VTT system for Sentinel Comics: The Roleplaying Game, redeveloped for Foundry v14 by Richard Troester (Rzachprime) with Astra (OpenAI), based on the original system by RabidRaccoon.",
+    "authors": [
+        {
+            "name": "Rzachprime",
+            "url": "https://github.com/Rzachprime"
+        },
+        {
+            "name": "Astra (OpenAI)"
+        },
+        {
+            "name": "RabidRaccoon"
+        },
+        {
+            "name": "GamerDragon"
+        }
+    ],
+    "version": "1.6.0-alpha.93",
+    "compatibility": {
+        "minimum": "14",
+        "verified": "14.371",
+        "maximum": "14"
+    },
+    "esmodules": [
+        "SCRPG.js"
+    ],
+    "styles": [
+        "dist/item-panels.css",
+        "dist/SCRPG.css",
+        "dist/npc.css",
+        "dist/npc-product.css",
+    "dist/npc-compact-combat.css",
+        "dist/summon-sheet.css",
+        "dist/villain-book.css",
+        "dist/campaign-journal.css",
+        "dist/compendium-browser.css",
+        "dist/compendium-content-installer.css",
+        "dist/encounter-planning.css",
+        "dist/chat-quick-dice.css",
+        "dist/chat-message-shell.css",
+        "dist/scene-tracker-comic.css",
+        "dist/scene-combat-tracker.css",
+        "dist/environment-sheet.css",
+        "dist/challenge-sheet.css",
+        "dist/twist-sheet.css",
+        "dist/token-art.css",
+        "dist/hero-layouts.css",
+        "dist/hero-sidekicks.css",
+        "dist/hero-divided-combat.css",
+        "dist/hero-creation.css",
+        "dist/villain-creation.css",
+        "dist/combat-effect-editor.css",
+        "dist/ability-automation-editor.css",
+        "dist/ability-item.css",
+        "dist/legacy-item-readability.css",
+        "dist/hero-out.css",
+        "dist/hero-bursts.css",
+        "dist/hero-book-lettering.css",
+        "dist/hero-book-combat-lettering.css",
+        "dist/hero-book-panels.css",
+        "dist/book-hero-companions.css",
+        "dist/book-hero-auxiliary.css",
+        "dist/compact-modifiers.css",
+        "dist/fonts/polymath/polymath.css",
+        "dist/sheet-paper-controls.css",
+        "dist/actor-title-fit.css"
+    ],
+    "packs": [
+        {
+            "name": "macros",
+            "label": "SCRPG Macros",
+            "path": "packs/macros",
+            "type": "Macro"
+        },
+        {
+            "name": "twist-examples",
+            "label": "SCRPG Twist Examples",
+            "path": "packs/twist-examples",
+            "type": "Actor",
+            "ownership": {"PLAYER":"NONE","TRUSTED":"NONE","ASSISTANT":"NONE"}
+        }
+    ],
+    "languages": [
+        {
+            "lang": "en",
+            "name": "English",
+            "path": "lang/en.json"
+        }
+    ],
+    "primaryTokenAttribute": "wounds",
+    "initiative": "N/A",
+    "url": "https://github.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT",
+    "manifest": "https://raw.githubusercontent.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/main/system.json",
+    "download": "https://github.com/Rzachprime/Sentinel-Comic-RPG-Redux-FoundryVTT/releases/download/v1.6.0-alpha.93/scrpg.zip",
+    "grid": {
+        "type": 1,
+        "distance": 5,
+        "units": "ft",
+        "diagonals": 0
+    },
+    "documentTypes": {
+        "JournalEntryPage": {
+            "campaignManager": {}
+        },
+        "Actor": {
+            "hero": {
+                "htmlFields": [
+                    "costume",
+                    "out",
+                    "modeDescription.main",
+                    "modeDescription.green1",
+                    "modeDescription.green2",
+                    "modeDescription.yellow1",
+                    "modeDescription.yellow2",
+                    "modeDescription.red1",
+                    "firstPrinciple.roleplaying",
+                    "firstPrinciple.minorTwist",
+                    "firstPrinciple.majorTwist",
+                    "secondPrinciple.roleplaying",
+                    "secondPrinciple.minorTwist",
+                    "secondPrinciple.majorTwist"
+                ]
+            },
+            "villain": {
+                "htmlFields": [
+                    "notes"
+                ]
+            },
+            "environment": {
+                "htmlFields": [
+                    "description"
+                ]
+            },
+            "scene": {},
+            "challenge": {},
+            "twist": {},
+            "adventure": {},
+            "minion": {},
+            "lieutenant": {
+                "htmlFields": [
+                    "notes"
+                ]
+            },
+            "singleMinion": {
+                "htmlFields": [
+                    "notes"
+                ]
+            },
+            "sidekick": {"htmlFields": ["notes"]},
+            "summon": {
+                "htmlFields": [
+                    "notes"
+                ]
+            },
+            "summonsRoster": {"htmlFields": []},
+            "minionGroup": {
+                "htmlFields": [
+                    "notes"
+                ]
+            }
+        },
+        "Item": {
+            "power": {
+                "htmlFields": [
+                    "description"
+                ]
+            },
+            "quality": {
+                "htmlFields": [
+                    "description"
+                ]
+            },
+            "ability": {
+                "htmlFields": [
+                    "gameText"
+                ]
+            },
+            "villainStatus": {
+                "htmlFields": [
+                    "description"
+                ]
+            },
+            "environmentTwist": {
+                "htmlFields": [
+                    "description"
+                ]
+            },
+            "heroMinion": {},
+            "minionForm": {
+                "htmlFields": [
+                    "description"
+                ]
+            },
+            "mod": {},
+            "principles": {
+                "htmlFields": [
+                    "roleplaying",
+                    "minorTwist",
+                    "majorTwist"
+                ]
+            },
+            "backgrounds": {
+                "htmlFields": [
+                    "description"
+                ]
+            },
+            "powerSources": {
+                "htmlFields": [
+                    "description"
+                ]
+            },
+            "archetypes": {
+                "htmlFields": [
+                    "description"
+                ]
+            },
+            "personality": {
+                "htmlFields": [
+                    "description",
+                    "out"
+                ]
+            },
+            "initiativeActor": {},
+            "villainApproach": {
+                "htmlFields": [
+                    "description"
+                ]
+            },
+            "villainArchetype": {
+                "htmlFields": [
+                    "description"
+                ]
+            }
+        }
+    }
+}

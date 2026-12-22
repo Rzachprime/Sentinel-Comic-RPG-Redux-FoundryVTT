@@ -1,0 +1,282 @@
+<section class="hero-create-wizard" aria-label="Hero Creation">
+  {{#if unavailable}}
+  <p>This Hero is no longer available to edit.</p>
+  {{else}}
+  <header class="hero-create-banner">
+    <div><p>Sentinel Comics RPG</p><h1>Hero Creation</h1></div>
+    <div><strong>{{name}}</strong><button type="button" data-action="refresh" {{#if busy}}disabled{{/if}}>Refresh Library</button></div>
+  </header>
+  <p class="hero-create-rules-notice"><strong>Use the Core Rulebook for the full character creation rules.</strong> The steps below are a guide, not the complete rules.</p>
+  <nav class="hero-create-tabs" aria-label="Creation steps">
+    {{#each tabs}}
+    <button type="button" data-action="heroCreationTab" data-creation-tab="{{id}}" aria-pressed="{{active}}" {{#if @root.busy}}disabled{{/if}}>{{title}}</button>
+    {{/each}}
+  </nav>
+  {{#if backgrounds}}
+  <div class="hero-create-step-intro">
+    <p class="hero-create-intro">{{note}}</p>
+    <button type="button" data-action="roll" data-creation-roll="background" {{#if busy}}disabled{{/if}}>Roll Background (2d10)</button>
+  </div>
+  {{#if backgroundRoll}}
+  <div class="hero-create-background-results" aria-label="Rolled Background choices">
+    <strong>{{backgroundRoll.summary}}</strong>
+    {{#each backgroundRoll.choices}}
+    <button type="button" data-action="source" data-creation-uuid="{{uuid}}" {{#if @root.busy}}disabled{{/if}}>Preview {{value}}: {{name}}</button>
+    {{/each}}
+  </div>
+  {{/if}}
+  {{else}}
+  <p class="hero-create-intro">Choose manually or roll when you want. The Hero and GM decide which options meet the rules; the wizard does not enforce selections.</p>
+  {{/if}}
+  {{#if fromUnlinkedToken}}<p class="hero-create-feedback" role="status">This wizard edits {{name}} in the Actors sidebar. To drag dice or traits from here, open that Hero from the sidebar instead of using the unlinked token sheet.</p>{{/if}}
+  {{#if problems.length}}<details class="hero-create-library-issues"><summary>Library notices</summary><ul>{{#each problems}}<li>{{this}}</li>{{/each}}</ul></details>{{/if}}
+  {{#if result}}<p class="hero-create-feedback" role="status">{{result}}</p>{{/if}}
+  <div class="hero-create-spread{{#if red}} hero-create-red-only{{else if finalHealth}} hero-create-red-only{{/if}}">
+    {{#unless red}}
+    <aside class="hero-create-source-list">
+      <label>Find {{currentField}} <input type="search" data-creation-filter="sources" placeholder="Search by name or source"></label>
+      {{#if current}}<p>On sheet: <strong>{{current}}</strong></p>{{/if}}
+      <ul data-filter-list="sources" aria-label="{{currentField}} options">
+        {{#each options}}
+        <li data-filter-text="{{name}} {{source}}">
+          <button type="button" data-action="source" data-creation-uuid="{{uuid}}" aria-pressed="{{active}}" {{#if @root.busy}}disabled{{/if}}>
+            <span class="hero-create-source-label">{{name}}{{#if ref}} - {{ref}}{{/if}}</span>
+          </button>
+        </li>
+        {{else}}<li>No visible {{currentField}} Items. Enable your library module or add an Item to a visible compendium.</li>{{/each}}
+      </ul>
+    </aside>
+    {{/unless}}
+    <main class="hero-create-detail">
+      {{#unless backgrounds}}<p class="hero-create-detail-note">{{note}}</p>{{/unless}}
+      {{#if profile}}
+      <section class="hero-create-panel">
+        <header class="hero-create-profile">
+          <div><h2>{{profile.name}}</h2>{{#if profile.ref}}<small>{{profile.ref}}</small>{{/if}}</div>
+          <button type="button" data-action="apply" {{#if busy}}disabled{{/if}}>Apply {{currentField}}</button>
+        </header>
+        {{#if backgrounds}}
+        <div class="hero-create-background-assignment" aria-label="Background Quality assignment">
+          {{#if profile.choices.length}}<strong>Printed Quality Choices</strong>
+          <ul>{{#each profile.choices}}<li>{{label}}{{#if required}} <strong>(required)</strong>{{/if}}</li>{{/each}}</ul>{{/if}}
+          {{#if profile.assignment.length}}
+          <strong>Assign Dice to Selections</strong>
+          {{#if profile.requiredChoices}}<p>Include <strong>{{profile.requiredChoices}}</strong> among your selections.</p>{{/if}}
+          <p>Choose {{profile.assignment.length}} eligible Qualities and assign one of these dice to each.</p>
+          <div class="hero-create-dice">
+            {{#each profile.assignment}}
+            <span class="hero-create-die SCRPG" draggable="true" data-creation-drag="die" data-creation-drag-key="{{die}}" title="Drag {{label}} onto a Quality's die rating">{{scrpgDieLabel die true}}</span>
+            {{/each}}
+          </div>
+          {{else}}<p>No assignment dice are listed for this Background.</p>{{/if}}
+          <p class="hero-create-rulebook-ref">{{#if profile.coreBackground}}For specifics, refer to the Core Rulebook (pp. 44–45, 48–54).{{else}}For specifics, refer to this Background's source.{{/if}}</p>
+        </div>
+        {{else}}
+        {{#if profile.eligibility}}<p><strong>Printed choices:</strong> {{profile.eligibility}}</p>{{/if}}
+        {{/if}}
+        {{#if profile.guidance.length}}<ul>{{#each profile.guidance}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+        {{#if profile.principleCategory}}
+        <button type="button" data-action="principle" data-hero-creation-principle {{#unless eligiblePrinciples}}disabled{{/unless}} {{#if busy}}disabled{{/if}}>Choose a {{profile.principleCategory}} Principle</button>
+        {{#unless eligiblePrinciples}}<p>No visible principles match this category.</p>{{/unless}}
+        {{/if}}
+        {{#if personality}}
+        <div class="hero-create-status-dice">
+          {{#each profile.status}}<p><strong>{{zone}}</strong> {{scrpgDieLabel die true}}</p>{{/each}}
+        </div>
+        {{#if profile.customQualityDie}}<p><strong>Backstory Quality:</strong> {{scrpgDieLabel profile.customQualityDie true}}. Rename it on your Hero sheet.</p>{{/if}}
+        {{#if profile.outDisplay}}<p><strong>Out:</strong> {{profile.outDisplay}}</p>{{/if}}
+        <button type="button" data-action="heroCreationTab" data-creation-tab="red" {{#if busy}}disabled{{/if}}>Open Red Abilities</button>
+        {{/if}}
+      </section>
+      {{else}}
+      {{#unless red}}{{#unless finalHealth}}<p>Pick a source from the list to see its choices.</p>{{/unless}}{{/unless}}
+      {{/if}}
+
+      {{#if finalHealth}}
+      <section class="hero-create-panel" data-starting-health aria-label="Starting Health">
+        <h2>Starting Health</h2>
+        {{#if finalHealth.initialized}}
+        <p>This Hero already has Health set. Edit established Health on the Hero sheet.</p>
+        {{else if finalHealth.ready}}
+        <p>Fixed option: 8 + your Red die's maximum + the chosen trait die's maximum + 4. This sets both current and maximum Health and the printed Health ranges.</p>
+        <p><strong>Red die:</strong> {{scrpgDieLabel finalHealth.red true}}</p>
+        <label>Starting Health trait
+          <select class="scrpg-paper-select" data-starting-health-trait {{#if busy}}disabled{{/if}}>
+            {{#each finalHealth.traits}}<option value="{{id}}">{{name}} ({{die}})</option>
+            {{else}}<option value="none">No eligible Athletic Power or Mental Quality (d4)</option>{{/each}}
+          </select>
+        </label>
+        <button type="button" data-action="startingHealth" {{#if busy}}disabled{{/if}}>Review Starting Health</button>
+        <p>If an eligible custom trait is missing here, or you prefer the rolled option, use the rulebook and set Health on the Hero sheet.</p>
+        {{else}}
+        <p>Apply a Personality with a Red Status die before calculating Starting Health.</p>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      {{#if extraPowerDie}}
+      <section class="hero-create-panel" data-creation-extra-power aria-label="Supernatural extra Power">
+        <h2>Extra Power: {{scrpgDieLabel extraPowerDie true}}</h2>
+        <p>Choose one Power outside the printed Supernatural list. This uses a separate d10, not a die from the Background.</p>
+        {{#if extraPowerChoices.length}}
+        <label>Power
+          <select class="scrpg-paper-select" data-extra-power-choice {{#if busy}}disabled{{/if}}>
+            <option value="">Choose a Power</option>
+            {{#each extraPowerChoices}}<option value="{{uuid}}">{{name}} ({{category}})</option>{{/each}}
+          </select>
+        </label>
+        <button type="button" data-action="extraPower" {{#if busy}}disabled{{/if}}>Add Extra Power</button>
+        {{else}}<p>No eligible off-list Powers are visible in the library.</p>{{/if}}
+        <details data-creation-disclosure="extra-power-manual">
+          <summary>Enter a Power manually</summary>
+          <p>Check the printed eligibility before entering the name. This creates a new sheet Power, not a copy of an inaccessible library Item.</p>
+          <label>Off-list Power name <input type="text" maxlength="180" data-extra-power-manual {{#if busy}}disabled{{/if}}></label>
+          <button type="button" data-action="extraPower" data-creation-manual="true" {{#if busy}}disabled{{/if}}>Add Named Power</button>
+        </details>
+      </section>
+      {{/if}}
+
+      {{#if canAssign}}{{#if assignOtherDice}}
+      <section class="hero-create-panel">
+        <h2>Assign Dice</h2>
+        {{#if assignmentDice.length}}
+        <p>Assignment dice from your applied {{assignmentSourceStep}}: <strong>{{assignmentSource}}</strong>. Use the die sizes, not rolled values.</p>
+        <div class="hero-create-dice">
+          {{#each assignmentDice}}
+          <span class="hero-create-die SCRPG" draggable="true" data-creation-drag="die" data-creation-drag-key="{{die}}" title="Drag {{label}} onto a trait’s die rating">{{scrpgDieLabel die true}}</span>
+          {{/each}}
+        </div>
+        <button type="button" data-action="postAssignmentDice" data-creation-dice="incoming" {{#if busy}}disabled{{/if}}>Post {{currentField}} Dice to Chat</button>
+        {{else}}<p>Apply a {{assignmentSourceStep}} in the previous step to carry over its dice. You can also use Manual Dice.</p>{{/if}}
+        <details class="hero-create-manual" data-creation-disclosure="manual">
+          <summary>Manual Dice</summary>
+          <div class="hero-create-dice">
+            {{#each manualDice}}
+            <span class="hero-create-die SCRPG" draggable="true" data-creation-drag="die" data-creation-drag-key="{{die}}" title="Drag {{label}} onto a trait’s die rating">{{scrpgDieLabel die true}}</span>
+            {{/each}}
+          </div>
+        </details>
+      </section>
+      {{/if}}{{/if}}
+      {{#if canAssign}}{{#if profile}}
+      {{#if usePowers}}
+      <details class="hero-create-panel" data-creation-disclosure="powers">
+        <summary>Power Choices</summary>
+        <p>Drag a Power to the Hero sheet or click Add. Use the printed choices above; the list below includes all visible Powers.</p>
+        <label>Find a Power <input type="search" data-creation-filter="powers"></label>
+        <ul class="hero-create-traits" data-filter-list="powers">
+          {{#each traits.power}}
+          <li data-filter-text="{{name}} {{category}}">
+            <span draggable="true" data-creation-drag="trait" data-creation-drag-key="{{#if uuid}}{{uuid}}{{else}}{{id}}{{/if}}" title="Drag {{name}} to the Hero sheet">{{name}}{{#if category}} <small>{{category}}</small>{{/if}}{{#if suggested}} <small class="hero-create-suggested">{{#if @root.backgrounds}}Printed choice{{else}}Suggested{{/if}}</small>{{/if}}</span>
+            <button type="button" data-action="trait" data-creation-trait-key="{{#if uuid}}{{uuid}}{{else}}{{id}}{{/if}}" aria-label="Add {{name}}" {{#if @root.busy}}disabled{{/if}}>Add</button>
+          </li>
+          {{else}}<li>No visible Powers.</li>{{/each}}
+        </ul>
+      </details>
+      {{/if}}
+      {{#if useQualities}}
+      <details class="hero-create-panel" data-creation-disclosure="qualities">
+        <summary>Quality Choices</summary>
+        <p>Drag a Quality to the Hero sheet or click Add. The list includes all visible Qualities; use the printed choices above to guide your selections.</p>
+        <label>Find a Quality <input type="search" data-creation-filter="qualities"></label>
+        <ul class="hero-create-traits" data-filter-list="qualities">
+          {{#each traits.quality}}
+          <li data-filter-text="{{name}} {{category}}">
+            <span draggable="true" data-creation-drag="trait" data-creation-drag-key="{{#if uuid}}{{uuid}}{{else}}{{id}}{{/if}}" title="Drag {{name}} to the Hero sheet">{{name}}{{#if category}} <small>{{category}}</small>{{/if}}{{#if suggested}} <small class="hero-create-suggested">{{#if @root.backgrounds}}Printed choice{{else}}Suggested{{/if}}</small>{{/if}}</span>
+            <button type="button" data-action="trait" data-creation-trait-key="{{#if uuid}}{{uuid}}{{else}}{{id}}{{/if}}" aria-label="Add {{name}}" {{#if @root.busy}}disabled{{/if}}>Add</button>
+          </li>
+          {{else}}<li>No visible Qualities.</li>{{/each}}
+        </ul>
+      </details>
+      {{/if}}
+      {{/if}}{{/if}}
+
+      {{#if red}}
+      <section class="hero-create-panel hero-create-red">
+        <h2>Red Abilities by Category</h2>
+        <p>Select an Ability to read it, then click Apply to add a copy to this Hero.</p>
+        {{#each redGroups}}
+        <section class="hero-create-red-group" aria-label="{{category}}">
+          <h3>{{category}}</h3>
+          <ul class="hero-create-red-options">
+            {{#each entries}}
+            <li>
+              <button type="button" data-action="previewRed" data-creation-uuid="{{uuid}}"
+                aria-expanded="{{#if active}}true{{else}}false{{/if}}" {{#if @root.busy}}disabled{{/if}}>
+                <span>{{name}}</span>{{#if custom}}<small>Custom</small>{{/if}}
+              </button>
+              {{#if owned.length}}<span hidden data-red-owned-count="{{owned.length}}"></span>{{/if}}
+            </li>
+            {{/each}}
+          </ul>
+          {{#if detail}}
+          <article class="hero-create-red-preview" aria-label="{{detail.name}} preview" tabindex="-1" data-creation-red-preview>
+            <header class="hero-create-profile">
+              <div><h4>{{detail.name}}</h4>{{#if detail.ref}}<small>{{detail.ref}}</small>{{/if}}{{#if detail.custom}}<small>Custom Ability</small>{{/if}}</div>
+              {{#unless detail.ownedOnly}}<button type="button" data-action="applyRed" data-creation-uuid="{{detail.uuid}}" {{#if @root.busy}}disabled{{/if}}>Apply</button>{{/unless}}
+            </header>
+            <div class="hero-create-red-description">{{#if detail.description}}{{{detail.description}}}{{else}}<p>No description is available.</p>{{/if}}</div>
+            {{#if detail.owned.length}}
+            <div class="hero-create-red-owned">
+              <strong>Copies on this Hero</strong>
+              <ul>
+                {{#each detail.owned}}
+                <li>
+                  <span>{{name}}</span>
+                  <button type="button" data-action="removeRed" data-creation-owned-id="{{id}}" data-creation-uuid="{{../detail.uuid}}"
+                    title="Remove this copy of {{name}}" aria-label="Remove this copy of {{name}}" {{#if @root.busy}}disabled{{/if}}><span aria-hidden="true">&times;</span></button>
+                </li>
+                {{/each}}
+              </ul>
+            </div>
+            {{/if}}
+          </article>
+          {{/if}}
+        </section>
+        {{else}}<p>No visible Red Abilities. Enable a Hero creation library containing them.</p>{{/each}}
+      </section>
+      {{else if hasAbilityRows}}
+      <section class="hero-create-panel hero-create-abilities">
+        <h2>Available Abilities</h2>
+        <p>Check the Abilities you want, then click Add Selected, or drag them individually to the Hero sheet. Copies with the same name are allowed.</p>
+        {{#each abilityGroups}}
+        <fieldset><legend>{{category}}</legend>
+          {{#each entries}}
+          <label><input type="checkbox" data-creation-ability value="{{uuid}}" {{#if checked}}checked{{/if}} {{#if @root.busy}}disabled{{/if}}>
+            <span draggable="true" data-creation-drag="item" data-creation-drag-key="{{uuid}}" title="Drag {{name}} to the Hero sheet">{{name}}{{#if actionType}} <small>{{actionType}}</small>{{/if}}</span>
+          </label>
+          {{/each}}
+        </fieldset>
+        {{/each}}
+        <div class="hero-create-ability-actions">
+          <span><strong data-creation-selection-count>{{selectedCount}}</strong> selected</span>
+          <button type="button" data-action="abilities" {{#unless selectedCount}}disabled{{/unless}} {{#if busy}}disabled{{/if}}>Add Selected</button>
+        </div>
+      </section>
+      {{/if}}
+      {{#if unresolved}}<p>Some printed Ability entries could not be found in the available compendiums. Check the source or refresh the library.</p>{{/if}}
+      {{#if assignmentTransfer}}
+      <section class="hero-create-panel" aria-label="{{assignmentTransfer.label}} assignment dice">
+        <h2>{{assignmentTransfer.label}} Assignment Dice</h2>
+        <div class="hero-create-dice">
+          {{#each assignmentTransfer.dice}}<span class="hero-create-die SCRPG" draggable="true" data-creation-drag="die" data-creation-drag-key="{{die}}" title="Drag {{label}} onto a trait's die rating">{{scrpgDieLabel die true}}</span>{{/each}}
+        </div>
+        <button type="button" data-action="postAssignmentDice" {{#if busy}}disabled{{/if}}>Post {{assignmentTransfer.label}} Dice to Chat</button>
+        <p>No roll needed. Apply this {{currentField}} to carry these die sizes into the {{assignmentTransfer.label}} step.</p>
+      </section>
+      {{/if}}
+      {{#if roll}}
+      <section class="hero-create-panel hero-create-roll">
+        <h2>Optional Roll: {{roll.label}}</h2>
+        {{#unless assignmentTransfer}}{{#if roll.dice.length}}<div class="hero-create-dice">
+          {{#each roll.dice}}<span class="hero-create-die SCRPG" draggable="true" data-creation-drag="die" data-creation-drag-key="{{die}}" title="Drag {{label}} onto a trait’s die rating">{{scrpgDieLabel die true}}</span>{{/each}}
+        </div>{{/if}}{{/unless}}
+        <button type="button" data-action="roll" {{#if busy}}disabled{{/if}}>Roll {{roll.formula}} to Chat</button>
+        {{#if assignmentTransfer.archetype}}<p>Use one die result or add any two to find a choice on the Archetypes chart (Core Rulebook, p. 72). Rolling does not apply an Archetype.</p>
+        {{else}}<p>This does not make a choice for the Hero.</p>{{/if}}
+      </section>
+      {{/if}}
+    </main>
+  </div>
+  {{/if}}
+</section>

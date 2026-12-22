@@ -1,0 +1,6 @@
+{{!-- Native DocumentSheetV2 value and enriched display; legacy sheet keeps its stock helper. --}}
+{{#if @root.nativeHeroSheet}}
+<prose-mirror name="{{path}}" toggled data-document-uuid="{{@root.actor.uuid}}" {{#if @root.editable}}value="{{raw}}"{{else}}disabled{{/if}}>{{{display}}}</prose-mirror>
+{{else}}
+{{editor display target=path button=true editable=@root.editable}}
+{{/if}}

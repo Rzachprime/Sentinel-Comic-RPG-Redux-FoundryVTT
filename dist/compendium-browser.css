@@ -1,0 +1,82 @@
+/* Standalone compendium window. No character sheet styles are changed. */
+.scrpg-compendium-browser .window-content { min-height: 0; overflow: hidden; }
+.scrpg-compendium-browser-content {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+}
+.scrpg-compendium-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: .5rem;
+}
+.scrpg-compendium-filters label { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.scrpg-compendium-filters label[hidden] { display: none; }
+.scrpg-compendium-filters :is(input, select) { min-width: 0; width: 100%; }
+.scrpg-compendium-search { grid-column: 1 / -1; }
+.scrpg-compendium-toolbar, .scrpg-compendium-page { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.scrpg-compendium-toolbar p { flex: 1 1 12rem; margin: 0; }
+.scrpg-compendium-results { flex: 1 1 0; min-height: 0; overflow: auto; }
+.scrpg-compendium-results table { width: 100%; table-layout: fixed; margin: 0; }
+.scrpg-compendium-results th { text-align: left; }
+.scrpg-compendium-results th:first-child { width: 42%; }
+.scrpg-compendium-results th:nth-child(2) { width: 21%; }
+.scrpg-compendium-results :is(td, th) { padding: .4rem .45rem; overflow-wrap: anywhere; }
+.scrpg-compendium-results td { vertical-align: top; }
+.scrpg-compendium-results small { display: block; margin-top: .15rem; }
+.scrpg-compendium-results .scrpg-compendium-entry {
+    border: 0; background: transparent; color: inherit; padding: 0; height: auto;
+    text-align: left; font-weight: 700; white-space: normal; justify-content: flex-start;
+}
+.scrpg-compendium-results .scrpg-compendium-entry { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; }
+.scrpg-compendium-thumbnail {
+    width: 32px; height: 32px; flex: 0 0 32px;
+    object-fit: contain; image-rendering: pixelated; border: 0;
+}
+.scrpg-compendium-results .scrpg-compendium-entry:hover { text-decoration: underline; }
+.scrpg-compendium-page { justify-content: center; }
+.scrpg-compendium-page button { width: 2.5rem; }
+
+
+.scrpg-compendium-toolbar button[hidden] { display: none; }
+
+/* Give the browser a local, readable paper surface rather than depending
+   on the underlying Foundry application texture and mixed theme variables. */
+.scrpg-compendium-browser .scrpg-compendium-browser-content {
+    color-scheme: only light;
+    color: #2b2229;
+    background: #fff8ec;
+    padding: .4rem;
+    box-sizing: border-box;
+}
+.scrpg-compendium-browser .scrpg-compendium-filters :is(input,select) {
+    color: #2b2229;
+    background: #fffefa;
+    border-color: #8d7366;
+}
+.scrpg-compendium-browser .scrpg-compendium-filters input::placeholder {
+    color: #5c4b51;
+    opacity: 1;
+}
+.scrpg-compendium-browser .scrpg-compendium-results :is(thead,tbody tr) {
+    color: inherit;
+    background: #fffefa;
+}
+.scrpg-compendium-browser .scrpg-compendium-results thead { background: #f4e0c6; }
+.scrpg-compendium-browser .scrpg-compendium-results tbody tr:nth-child(even) { background: #f8eedf; }
+.scrpg-compendium-browser :is(.scrpg-compendium-toolbar,.scrpg-compendium-page) button {
+    color: #2b2229;
+    background: #f7e7d2;
+    border-color: #8d7366;
+}
+.scrpg-compendium-browser :is(.scrpg-compendium-toolbar,.scrpg-compendium-page) button:disabled {
+    color: #58464d;
+    background: #eee6df;
+    opacity: 1;
+}
+.scrpg-compendium-browser :is(input,select,button):focus-visible {
+    outline: 2px solid #624172;
+    outline-offset: 1px;
+}

@@ -1,0 +1,74 @@
+<section class="npc-sheet npc-product-sheet scrpg-summons-roster">
+  <header class="npc-product-banner">
+    <label class="npc-product-name scrpg-fit-title" data-scrpg-fit-title>
+      <input name="name" value="{{rosterName}}" aria-label="Summons Roster name" {{#unless rosterEditable}}disabled{{/unless}} />
+    </label>
+    <span class="npc-product-type">Summons Roster</span>
+  </header>
+  <div class="summon-roster-stack" data-summon-roster-drop>
+    <section class="summon-roster-list npc-section" aria-label="Linked Summons">
+      <h3>Linked Summons</h3>
+      {{#if rosterEditable}}<p>Drag Summon Actors here from the Actors directory. Each Summon can be linked once per roster.</p>{{/if}}
+      {{#if members}}
+      <ul class="summon-roster-grid" aria-label="Summon roster cards">
+        {{#each members}}
+        <li><button type="button" data-summon-select="{{uuid}}" aria-pressed="{{selected}}" title="{{name}}" aria-label="Details for {{name}}: {{status}}">
+          <span class="summon-roster-thumb">{{#if img}}<img src="{{img}}" alt="" />{{/if}}</span>
+          <span class="summon-roster-identity"><strong class="scrpg-companion-name">{{name}}</strong><small>{{status}}</small></span>
+        </button></li>
+        {{/each}}
+      </ul>
+      {{else}}<p>No Summons linked yet.</p>{{/if}}
+    </section>
+    <section class="summon-roster-inspector npc-section" data-comic-npc-side="{{#if detail.villainSummon}}opposing{{else}}heroic{{/if}}" aria-label="Selected Summon">
+      {{#if detail}}
+        <header class="summon-roster-detail-header">
+          {{#if detail.token}}<img src="{{detail.token}}" alt="Prototype token" />{{/if}}
+          <div><h3>{{detail.name}}</h3><p>{{detail.status}} · {{detail.die}}</p></div>
+        </header>
+        <div class="npc-buttons">
+          <button type="button" data-summon-open="{{selected}}">Open source sheet</button>
+          {{#if rosterEditable}}<button type="button" data-summon-unlink="{{selected}}" title="Remove the link without deleting the Summon">Unlink from roster</button>{{/if}}
+        </div>
+        <div class="npc-page-toggle" role="group" aria-label="Selected Summon view">
+          <button type="button" data-summon-page="overview" aria-pressed="{{#if combat}}false{{else}}true{{/if}}">Overview</button>
+          <button type="button" data-summon-page="combat" aria-pressed="{{#if combat}}true{{else}}false{{/if}}">Combat</button>
+        </div>
+        {{#if combat}}
+          <p><strong>Current die:</strong> {{detail.die}} · <strong>Save modifier:</strong> {{detail.saveModifier}}</p>
+          <p><strong>Basic action(s):</strong> {{detail.actions}}</p>
+          {{#if detail.combatCanRoll}}
+            <div data-summon-combat-card="{{selected}}" data-npc-combat>
+              {{> "systems/scrpg/templates/partials/npc-compact-combat.hbs" compactCombat=detail.compactCombat externalSummon=true manualSaveModifier=detail.saveModifier}}
+            </div>
+          {{else}}
+            {{#if detail.combatEditable}}<p><small>Only active Summons can act or save.</small></p>{{/if}}
+          {{/if}}
+          <h4>Signature Abilities</h4>
+          {{#each detail.abilities}}
+            <details><summary>{{name}}{{#if kind}} ({{kind}}){{/if}}</summary><div class="npc-rules">{{{text}}}</div></details>
+          {{else}}<p>No signature abilities yet.</p>{{/each}}
+          <p><small>Open the source sheet for full controls. Combat here updates the linked Summon.</small></p>
+        {{else}}
+          {{#if detail.alias}}<p><strong>Alias:</strong> {{detail.alias}}</p>{{/if}}
+          {{#if detail.summoner}}<p><strong>Summoner:</strong> {{detail.summoner}}</p>{{/if}}
+          {{#if detail.origin}}<p><strong>Source ability:</strong> {{detail.origin}}</p>{{/if}}
+          <p><strong>Acts:</strong> {{detail.timing}}</p>
+          <p><strong>Expires:</strong> {{detail.duration}}</p>
+          {{#if detail.durationNotes}}<p>{{detail.durationNotes}}</p>{{/if}}
+          <h4>Minion Forms</h4>
+          {{#each detail.forms}}
+            <details><summary>{{name}}</summary><div class="npc-rules">{{{text}}}</div></details>
+          {{else}}<p>No Forms attached.</p>{{/each}}
+        {{/if}}
+      {{else}}
+        {{#if selected}}
+          <p>This Summon was removed or is not shared with you.</p>
+          {{#if rosterEditable}}<button type="button" data-summon-unlink="{{selected}}">Unlink from roster</button>{{/if}}
+        {{else}}
+          <p>Select a linked Summon to inspect or open its source.</p>
+        {{/if}}
+      {{/if}}
+    </section>
+  </div>
+</section>

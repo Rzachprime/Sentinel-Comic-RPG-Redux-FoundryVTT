@@ -1,0 +1,74 @@
+<div class="{{cssClass}}">
+    <div class="minion-count">
+        <h3 style="padding-right: 4px;">{{localize "SCRPG.sheet.group"}}:</h3>
+        <select name="system.groups" aria-label="{{localize "SCRPG.sheet.group"}}">
+            {{#each legacyRoster.options}}<option value="{{number}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+        </select>
+    </div>
+
+    {{#with legacyRoster.group}}
+        {{#if showDivider}}<div class="line-1"></div>{{/if}}
+        <div class="box-border minion-group-name">
+            <h3><input class="minion-group-name-input" type="text" name="{{nameField}}" value="{{name}}"
+                placeholder="{{localize "SCRPG.minion.minionlieutenant"}}"></h3>
+            <select name="{{dieField}}" aria-label="{{localize "SCRPG.sheet.die"}}">
+                {{selectOptions @root.config.dieTypes selected=die localize=true}}
+            </select>
+            <a class="item-create minion-group-item" data-type="heroMinion" data-group="{{number}}" data-dietype="{{die}}"
+                title="{{localize "SCRPG.button.addNew"}}"><i class="fas fa-plus" aria-hidden="true"></i></a>
+            <a class="roll-all-minions minion-group-item" data-group="{{number}}"
+                title="{{localize "SCRPG.button.rollAllMinions"}}"><i class="fas fa-dice" aria-hidden="true"></i></a>
+            <a class="delete-all-minions minion-group-item" data-type="heroMinion" data-group="{{number}}"
+                title="{{localize "SCRPG.button.deleteMinions"}}"><i class="fas fa-trash" aria-hidden="true"></i></a>
+        </div>
+
+        <div class="minion-form-list item-list">
+            <div class="villain-abilities box-border minion-form-table">
+                <div class="villain-minion-form-title">
+                    <div class="minion-form-title-child">{{localize "SCRPG.minion.ability"}}</div>
+                    <div class="minion-form-title-child">{{localize "SCRPG.sheet.description"}}</div>
+                    <div class="minion-form-title-child">
+                        <a class="item-create" data-type="minionForm" data-group="{{number}}"
+                            title="{{localize "SCRPG.button.addNew"}}"><i class="fas fa-plus" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                {{#each forms}}
+                    <div class="minionForm-item villain-minionForm-parent item" data-item-id="{{id}}">
+                        <div class="minionForm-child">{{name}}</div>
+                        <div class="minionForm-child"><div>{{{description}}}</div></div>
+                        <div class="minionForm-child">
+                            <a class="roll-item" title="{{localize "SCRPG.button.displayMinionForm"}}"><i class="fas fa-comment-alt" aria-hidden="true"></i></a>
+                            {{#if @root.editable}}<button type="button" class="item-manage" aria-label="Manage {{name}}" title="Edit or delete {{name}}">&#8943;</button>{{/if}}
+                        </div>
+                    </div>
+                {{/each}}
+            </div>
+        </div>
+
+        <div class="heroMinion-list item-list box-border">
+            {{#each minions}}
+                <div class="heroMinion-item item" data-item-id="{{id}}">
+                    <table class="villain-abilities box-border minion-stats">
+                        <tbody>
+                            <tr><th colspan="2" class="minion-title">
+                                <div class="minion-name">
+                                    <div class="scrpg-minion-name-actions">
+                                        <h3>{{name}}</h3>
+                                        {{#if @root.editable}}<button type="button" class="item-manage" aria-label="Manage {{name}}" title="Edit or delete {{name}}">&#8943;</button>{{/if}}
+                                    </div>
+                                    <div class="minion-button">
+                                        <a class="roll-minion" title="{{localize "SCRPG.button.rollMinion"}}"><i class="fas fa-dice" aria-hidden="true"></i></a>
+                                        <a class="downgrade-minion" title="{{localize "SCRPG.button.downgrade"}}"><i class="fas fa-angle-double-down" aria-hidden="true"></i></a>
+                                        <a class="upgrade-minion" title="{{localize "SCRPG.button.upgrade"}}"><i class="fas fa-angle-double-up" aria-hidden="true"></i></a>
+                                    </div>
+                                </div>
+                            </th></tr>
+                            <tr><th>{{localize "SCRPG.minion.action"}}</th><td>{{getLocalizeMinionAbility action}}</td></tr>
+                            <tr><th>{{localize "SCRPG.sheet.die"}}</th><td>{{die}}</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            {{/each}}
+        </div>
+    {{/with}}
+</div>

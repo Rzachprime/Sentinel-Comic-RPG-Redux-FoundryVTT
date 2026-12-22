@@ -1,0 +1,84 @@
+{{#*inline "legacyMinionControl"}}
+  <a class="{{hook}}" title="{{localize caption}}" {{#if itemType}}data-type="{{itemType}}"{{/if}}>
+    <i class="fas fa-{{glyph}}" aria-hidden="true"></i>
+  </a>
+{{/inline}}
+{{#*inline "legacyMinionManage"}}
+  {{#if @root.editable}}
+    <button type="button" class="item-manage" aria-label="Manage {{name}}" title="Edit or delete {{name}}">{{mark}}</button>
+  {{/if}}
+{{/inline}}
+
+{{#if (eq actor.type "hero")}}
+  <h3 class="section-name section-name-ability">Minion Forms</h3>
+  <p>Drag a Minion Form onto an editable Sidekick, Summon, or roster card to attach its rules.</p>
+{{else}}
+  <h3 class="section-name section-name-ability">{{localize "SCRPG.minion.minionAbilities"}}</h3>
+{{/if}}
+<div class="minion-form-list item-list">
+  <section class="villain-abilities box-border minion-form-table">
+    <header class="{{#if (eq actor.type "hero")}}minion-form-title{{else}}villain-minion-form-title{{/if}}">
+      <div class="minion-form-title-child">{{localize "SCRPG.sheet.name"}}</div>
+      <div class="minion-form-title-child">{{localize "SCRPG.sheet.description"}}</div>
+      {{#if (eq actor.type "hero")}}<div class="minion-form-title-child">{{localize "SCRPG.sheet.bonus"}}</div>{{/if}}
+      <div class="minion-form-title-child">
+        {{> legacyMinionControl hook="item-create" itemType="minionForm" caption="SCRPG.button.addNew" glyph="plus"}}
+      </div>
+    </header>
+    {{#each actor.minionForm}}
+      <article class="minionForm-item {{#if (eq ../actor.type "hero")}}minionForm-parent{{else}}villain-minionForm-parent{{/if}} item" data-item-id="{{_id}}">
+        <div class="minionForm-child">{{name}}</div>
+        <div class="minionForm-child"><div>{{{system.description}}}</div></div>
+        {{#if (eq ../actor.type "hero")}}
+          <div class="minionForm-child">{{getLocalizeMinionBonus system.bonus}}</div>
+        {{/if}}
+        <div class="minionForm-child">
+          {{> legacyMinionControl hook="roll-item" caption="SCRPG.button.displayMinionForm" glyph="comment-alt"}}
+          {{> legacyMinionManage mark="?"}}
+        </div>
+      </article>
+    {{/each}}
+  </section>
+</div>
+
+<section {{#if (and @root.editable gm (eq actor.type "hero"))}}data-hero-minion-drop{{/if}}>
+  <header class="section-name section-name-minion">
+    <h3>{{#if (eq actor.type "hero")}}GM-Granted Minions{{else}}{{localize "SCRPG.minion.minions"}}{{/if}}</h3>
+    {{#if (or gm (eq actor.type "villain") (eq actor.type "environment"))}}
+      <div class="buttons">
+        {{> legacyMinionControl hook="item-create" itemType="heroMinion" caption="SCRPG.button.addNew" glyph="plus"}}
+        {{> legacyMinionControl hook="delete-all" itemType="heroMinion" caption="SCRPG.button.deleteMinions" glyph="trash"}}
+      </div>
+    {{/if}}
+  </header>
+  {{#if (eq actor.type "hero")}}
+    <p>Optional house rule, separate from permanent Sidekicks.</p>
+    {{#if (and @root.editable gm)}}<p class="scrpg-hero-minion-drop-note">Drop an Individual Minion Actor here to grant it to this Hero.</p>{{/if}}
+  {{/if}}
+  <div class="heroMinion-list item-list box-border">
+    {{#each actor.heroMinion}}
+      <article class="heroMinion-item item" data-item-id="{{_id}}"
+        {{#if (and @root.editable (eq @root.actor.type "hero"))}}data-minion-form-target{{/if}}>
+        <table class="villain-abilities box-border minion-stats">
+          <thead>
+            <tr><th colspan="2" class="minion-title">
+              <div class="minion-name">
+                <div class="scrpg-minion-name-actions"><h3 class="scrpg-companion-name" title="{{name}}">{{name}}</h3>{{> legacyMinionManage mark="⋯"}}</div>
+                <div class="minion-button">
+                  {{> legacyMinionControl hook="roll-minion" caption="SCRPG.button.rollMinion" glyph="dice"}}
+                  {{> legacyMinionControl hook="downgrade-minion" caption="SCRPG.button.downgrade" glyph="angle-double-down"}}
+                  {{> legacyMinionControl hook="upgrade-minion" caption="SCRPG.button.upgrade" glyph="angle-double-up"}}
+                </div>
+              </div>
+            </th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">{{localize "SCRPG.minion.action"}}</th><td>{{getLocalizeMinionAbility system.action}}</td></tr>
+            <tr><th scope="row">{{#if (eq ../actor.type "hero")}}{{localize "SCRPG.minion.form"}}{{else}}{{localize "SCRPG.minion.ability"}}{{/if}}</th><td>{{system.form}}</td></tr>
+            <tr><th scope="row">{{localize "SCRPG.sheet.die"}}</th><td>{{system.dieType}}</td></tr>
+          </tbody>
+        </table>
+      </article>
+    {{/each}}
+  </div>
+</section>

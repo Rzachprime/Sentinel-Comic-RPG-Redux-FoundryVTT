@@ -1,0 +1,40 @@
+<{{#if nativePlanning}}section{{else}}form{{/if}} class="{{cssClass}} scrpg-plan-sheet scrpg-environment-plan" data-environment-theme="{{environmentTheme}}" autocomplete="off">
+    <header class="scrpg-env-banner">
+        <div class="scrpg-env-identity">
+            <span>Environment</span>
+            <span class="scrpg-fit-title" data-scrpg-fit-title><input type="text" name="name" value="{{actor.name}}" aria-label="Environment name"></span>
+        </div>
+        {{#if editable}}
+        <label class="scrpg-env-theme">Theme
+            <select data-environment-theme-choice data-scrpg-local aria-label="Environment theme">
+                {{#each environmentThemes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
+        </label>
+        {{/if}}
+    </header>
+    <nav class="sheet-tabs tabs box-border scrpg-actor-tabs" data-group="primary">
+        <a class="item{{#if nativePlanning}}{{#unless environmentOnNotes}} active{{/unless}}{{/if}}" data-tab="info" {{#if nativePlanning}}role="button" tabindex="0" aria-current="{{#if environmentOnNotes}}false{{else}}true{{/if}}"{{/if}}>{{localize "SCRPG.tabs.environmentInfo"}}</a>
+        {{#if environmentGM}}<a class="item{{#if nativePlanning}}{{#if environmentOnNotes}} active{{/if}}{{/if}}" data-tab="minions" {{#if nativePlanning}}role="button" tabindex="0" aria-current="{{#if environmentOnNotes}}true{{else}}false{{/if}}"{{/if}}>GM Notes</a>{{/if}}
+    </nav>
+    <section class="sheet-body">
+        <div class="tab info{{#if nativePlanning}}{{#unless environmentOnNotes}} active{{/unless}}{{/if}}" data-group="primary" data-tab="info">
+            {{> "systems/scrpg/templates/partials/environment.hbs"}}
+        </div>
+        {{#if environmentGM}}
+        <div class="tab minions{{#if nativePlanning}}{{#if environmentOnNotes}} active{{/if}}{{/if}}" data-group="primary" data-tab="minions">
+            <section class="scrpg-env-panel">
+                <h3>Artwork</h3>
+                <img class="scrpg-env-art-select" src="{{actor.img}}" data-edit="img" title="Edit environment artwork" alt="{{actor.name}}">
+                <div data-environment-art-tools>{{#if nativePlanning}}{{#if canPlanTokenArt}}<button type="button" data-planning-token-art data-token-art-editor>Token Art</button>{{/if}}{{/if}}</div>
+            </section>
+            <div data-environment-private-notes></div>
+            <div data-environment-scene-setup></div>
+            {{#if actor.heroMinion.length}}<details class="scrpg-env-panel"><summary>Legacy minion records</summary>
+                {{> "systems/scrpg/templates/partials/minions.hbs"}}
+            </details>{{else}}{{#if actor.minionForm.length}}<details class="scrpg-env-panel"><summary>Legacy minion records</summary>
+                {{> "systems/scrpg/templates/partials/minions.hbs"}}
+            </details>{{/if}}{{/if}}
+        </div>
+        {{/if}}
+    </section>
+</{{#if nativePlanning}}section{{else}}form{{/if}}>

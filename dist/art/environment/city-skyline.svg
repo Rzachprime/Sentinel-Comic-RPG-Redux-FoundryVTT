@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1080" width="960" height="1080">
+  <title>City: an original daytime comic skyline</title>
+  <defs>
+    <linearGradient id="sky" x2=".32" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#739ac2"/><stop offset=".48" stop-color="#a3cbed"/><stop offset="1" stop-color="#ededcf"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".62" cy=".33" r=".7">
+      <stop stop-color="#fff2d2" stop-opacity=".8"/><stop offset="1" stop-color="#e3f5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="haze" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f5d9cc" stop-opacity="0"/><stop offset=".57" stop-color="#c6b0c1" stop-opacity=".12"/><stop offset="1" stop-color="#a7bbad" stop-opacity=".55"/>
+    </linearGradient>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#364565" fill-opacity=".25"/>
+    </pattern>
+    <pattern id="windows" width="18" height="25" patternUnits="userSpaceOnUse">
+      <path d="M5 5h6v12H5z" fill="#c2a9ac" fill-opacity=".32"/>
+      <path d="M5 16h6" stroke="#34415d" stroke-opacity=".35"/>
+    </pattern>
+    <pattern id="lit" width="30" height="46" patternUnits="userSpaceOnUse">
+      <path d="M5 9h6v10H5zM20 29h5v8h-5z" fill="#e4c1a7" fill-opacity=".45"/>
+    </pattern>
+    <filter id="far"><feGaussianBlur stdDeviation="4.6"/></filter>
+    <filter id="near"><feGaussianBlur stdDeviation="2.3"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h960v1080H0z"/>
+  <path fill="url(#light)" d="M0 0h960v1080H0z"/>
+  <path fill="url(#dots)" opacity=".72" d="M0 0h960v1080H0z"/>
+  <g filter="url(#far)">
+    <circle cx="815" cy="135" r="58" fill="#fff0be" opacity=".84"/>
+    <path d="M44 199q18-23 63-18 12-33 49-32 40-2 50 23 39-14 70 11 40-7 57 12-63 16-289 4zm333 48q23-15 66-18 7-24 44-22 33-16 67 13 30-8 59 12 43-10 78 12-147 18-314 3zM9 292q36-20 78-17 8-21 42-19 55-8 72 18 43-6 70 5-47 25-262 13z" fill="#f5f9fc" opacity=".79"/>
+  </g>
+  <g fill="#8b9cb4" opacity=".65" filter="url(#far)">
+    <path d="M0 526h38V407h24v-18h42v18h17v92h30V365h42v-37h7v37h41v94h24V424h42v-29h45v29h16v81h47V362h48v-30h8v30h49v98h23v-43h48V309h19v-31h44v31h18v144h46v-96h47v-21h21v21h38v98h42v-92h26v-31h34v31h38v130h30v-70h16v553H0z"/>
+    <path d="m0 503 68-21 129 33 112-17 53 17 154-20 57 17 135-15 111 20 141-19v522H0z" fill="#8597ae"/>
+  </g>
+  <g fill="#647d9a" stroke="#536d89" stroke-width="3" filter="url(#near)">
+    <path d="M-24 1085V479H20v-72h14v-19h84v19h16v680z"/>
+    <path d="M101 1085V622h23v-49h46v-27h28v-18h6v18h30v27h17v512z"/>
+    <path d="M225 1085V496h21v-54h82v54h12v589z"/>
+    <path d="M330 1085V673l24-14v-59h32v-24h50v24h16v485z"/>
+    <path d="M450 1085V477h28v-76h15v-47h22v-45h5v45h22v47h18v76h26v608z"/>
+    <path d="M566 1085V623h34v-70h17v-21h39v21h26v64l18 6v462z"/>
+    <path d="M688 1085V457l102-36v664z" fill="#6b87a2"/>
+    <path d="M790 1085V421l44 27v637z" fill="#8da2b2"/>
+    <path d="M809 1085V684h27v-86l52-20v-20h30v20l41 20v487z"/>
+    <path d="M930 1085V476h17v-55h35v664z"/>
+  </g>
+  <g fill="url(#windows)" filter="url(#near)">
+    <path d="M20 432h99v395H20zM141 603h91v311h-91zM246 512h78v415h-78zM361 635h73v354h-73zM481 491h82v393h-82zM604 638h69v306h-69zM703 468h71v460h-71zM840 624h104v354H840z"/>
+  </g>
+  <g fill="url(#lit)" filter="url(#near)">
+    <path d="M25 464h88v328H25zM250 513h69v310h-69zM484 520h75v354h-75zM707 479h65v347h-65zM861 632h81v303h-81z"/>
+  </g>
+  <g filter="url(#near)">
+    <path d="M0 963q101-56 213-32 159 30 7-15 243 19 467-90v261H0z" fill="#6c936f"/>
+    <path d="M0 1001q172-57 409-32 244 24 551-37v148H0z" fill="#8eaa78"/>
+    <path d="M329 1080q83-36 242-75t171-81q5 41-113 91t-146 65z" fill="#d3ca9f" opacity=".67"/>
+  </g>
+  <path fill="url(#haze)" d="M0 0h960v1080H0z"/>
+</svg>
+

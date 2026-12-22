@@ -1,0 +1,53 @@
+<section class="scrpg-env-workspace">
+    <div class="scrpg-env-pool scrpg-env-panel">
+        <h3>Environment Dice</h3>
+        <div class="scrpg-env-dice">
+            {{#each environmentDice}}
+            <div class="scrpg-env-die">
+                <input name="system.{{key}}Name" value="{{name}}" aria-label="{{label}} name" placeholder="{{label}}">
+                {{#if ../editable}}
+                <details class="scrpg-env-picker">
+                    <summary aria-label="{{label}}: {{rating}}. Choose die" title="{{label}}: {{rating}}">
+                        {{scrpgDieLabel rating true}}
+                    </summary>
+                    <div>
+                        {{#each @root.config.dieTypes}}
+                        <button type="button" data-environment-die="{{../key}}" data-rating="{{this}}" aria-pressed="{{#if (eq this ../rating)}}true{{else}}false{{/if}}">
+                            <span aria-hidden="true">{{scrpgDieLabel this true}}</span>{{this}}
+                        </button>
+                        {{/each}}
+                    </div>
+                </details>
+                {{else}}<span class="scrpg-env-static-die" title="{{rating}}">{{scrpgDieLabel rating true}}</span>{{/if}}
+            </div>
+            {{/each}}
+        </div>
+        {{#if editable}}
+        <div class="scrpg-env-actions" role="group" aria-label="Basic action for next roll">
+            {{#each environmentActions}}
+            <button type="button" data-environment-action="{{name}}" aria-label="{{name}}" title="{{name}}" aria-pressed="false">
+                <img src="systems/scrpg/dist/art/actions/{{key}}.svg" alt="">
+            </button>
+            {{/each}}
+            <button type="button" class="scrpg-env-roll" data-environment-roll>Roll</button>
+        </div>
+        {{/if}}
+    </div>
+    <figure class="scrpg-env-panel scrpg-env-artwork"><img src="{{actor.img}}" class="scrpg-env-portrait" alt="{{actor.name}}"></figure>
+    {{#each environmentZones}}{{#if (eq title "green")}}{{> "systems/scrpg/templates/partials/environmenttwist.hbs"}}{{/if}}{{/each}}
+    <div class="scrpg-env-later-twists">
+        {{#each environmentZones}}{{#unless (eq title "green")}}{{> "systems/scrpg/templates/partials/environmenttwist.hbs"}}{{/unless}}{{/each}}
+    </div>
+    <div class="scrpg-env-description">
+        <section class="scrpg-env-panel"><h3>Description</h3>
+            {{#if nativePlanning}}
+            <prose-mirror name="system.description" toggled data-document-uuid="{{actor.uuid}}" {{#if editable}}value="{{actor.system.description}}"{{else}}disabled{{/if}}>{{{enrichedEnvironmentDescription}}}</prose-mirror>
+            {{else}}{{editor enrichedEnvironmentDescription target="system.description" button=true editable=editable}}{{/if}}
+        </section>
+        <section class="scrpg-env-panel"><h3>Environment Notes</h3>
+            {{#if nativePlanning}}
+            <prose-mirror name="flags.scrpg.environmentNotes" toggled data-document-uuid="{{actor.uuid}}" {{#if editable}}value="{{actor.flags.scrpg.environmentNotes}}"{{else}}disabled{{/if}}>{{{enrichedEnvironmentNotes}}}</prose-mirror>
+            {{else}}{{editor enrichedEnvironmentNotes target="flags.scrpg.environmentNotes" button=true editable=editable}}{{/if}}
+        </section>
+    </div>
+</section>

@@ -1,0 +1,34 @@
+{{#*inline "activeModeChoice"}}
+  <option class="{{band}}-abilities" value="{{key}}" {{scrpgSelected @root.actor.system.mode key}}>{{lookup actor.system.modeName key}}</option>
+{{/inline}}
+
+{{#*inline "activeModeDetails"}}
+  {{#if (eq actor.system.mode key)}}
+    <table class="box-border {{band}}-abilities">
+      <thead><tr {{#if statusGate}}style="{{getAbilitiesEnabledFromStatusClass key actor.system}}"{{/if}}>
+        <th scope="col">{{localize "SCRPG.abilities.description"}}</th>
+      </tr></thead>
+      <tbody><tr {{#if statusGate}}style="{{getAbilitiesEnabledFromStatusClass key actor.system}}"{{/if}}>
+        <td>{{{lookup actor.system.modeDescription key}}}</td>
+      </tr></tbody>
+    </table>
+    {{#if showAbilities}}
+      {{> "systems/scrpg/templates/partials/abilitiestable.hbs" mode=key}}
+    {{/if}}
+  {{/if}}
+{{/inline}}
+
+<select name="system.mode" class="section-name section-name-formmode change-mode" aria-label="{{localize "SCRPG.button.changeMode"}}">
+  {{> activeModeChoice key="main" band="green"}}
+  {{> activeModeChoice key="green1" band="green"}}
+  {{#if (eq actor.system.powerless true)}}{{> activeModeChoice key="green2" band="green"}}{{/if}}
+  {{> activeModeChoice key="yellow1" band="yellow"}}
+  {{#if (eq actor.system.modular true)}}
+    {{> activeModeChoice key="yellow2" band="yellow"}}
+    {{> activeModeChoice key="red1" band="red"}}
+  {{/if}}
+</select>
+{{> activeModeDetails key="main" band="green"}}
+{{> activeModeDetails key="green1" band="green" showAbilities=true}}
+{{> activeModeDetails key="green2" band="green" showAbilities=(eq actor.system.formchanger true)}}
+{{> activeModeDetails key="yellow1" band="yellow" showAbilities=true statusGate=true}}

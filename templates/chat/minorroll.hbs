@@ -1,0 +1,27 @@
+{{#*inline "traitHeading"}}
+    {{#if (eq this "power")}}<th>{{localize "SCRPG.powerquality.power"}}</th>
+    {{else if (eq this "quality")}}<th>{{localize "SCRPG.powerquality.quality"}}</th>
+    {{else if (eq this "status")}}<th>{{localize "SCRPG.powerquality.status"}}</th>
+    {{else if (eq this "minion")}}<th>{{localize "SCRPG.minion.minion"}}</th>
+    {{/if}}
+{{/inline}}
+<div class="SCRPG chat roll">
+    {{> "systems/scrpg/templates/chat/partials/modDisplay.hbs"}}
+    {{#with rollResult}}
+    <div class="dice-results dice-rolled box-border minor-roll" style="border: 2px solid {{@root.coloring}}">
+        <table><tbody><tr>
+            {{> traitHeading rollType}}
+            <td>
+                {{#if (eq rollName "green")}}{{localize "SCRPG.scene.green"}}
+                {{else if (eq rollName "yellow")}}{{localize "SCRPG.scene.yellow"}}
+                {{else if (eq rollName "red")}}{{localize "SCRPG.scene.red"}}
+                {{else}}{{rollName}}{{/if}}
+            </td>
+            <td><div class="dice" style="margin-right: 6px">
+                <label>{{total}}</label>
+                {{#if img}}<img class="{{imgClass}}" src="{{img}}" alt="{{#if dice.[0].faces}}d{{dice.[0].faces}}{{/if}}">{{/if}}
+            </div></td>
+        </tr></tbody></table>
+    </div>
+    {{/with}}
+</div>

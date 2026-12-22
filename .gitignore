@@ -1,0 +1,34 @@
+# Private or generated files do not belong in Git.
+packs/*
+!packs/macros/
+packs/macros/*
+!packs/macros/CURRENT
+!packs/macros/MANIFEST-*
+!packs/macros/[0-9]*.log
+!packs/macros/[0-9]*.ldb
+!packs/macros/[0-9]*.sst
+/private/
+/staging/
+/builds/
+/worlds/
+/Data/
+/node_modules/
+*.db
+*.ldb
+*.sqlite*
+# The original example pack is intentionally public, not private staging.
+!packs/twist-examples/
+packs/twist-examples/*
+!packs/twist-examples/CURRENT
+!packs/twist-examples/MANIFEST-*
+!packs/twist-examples/[0-9]*.log
+!packs/twist-examples/[0-9]*.ldb
+!packs/twist-examples/[0-9]*.sst
+*.zip
+*.7z
+*.pdf
+*.xlsx
+.env
+.env.*
+Thumbs.db
+.DS_Store

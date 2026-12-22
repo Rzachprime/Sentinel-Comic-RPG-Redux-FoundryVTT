@@ -1,0 +1,495 @@
+/* Product-style cards for the dedicated single-minion, minion-group, and lieutenant sheets. */
+.scrpg-npc .npc-product-sheet {
+    --npc-card-ink: #241a24;
+    --npc-card-paper: #fdf9ee;
+    --npc-card-edge: #835747;
+    container: npc-product / inline-size;
+    color: var(--npc-card-ink);
+    background: var(--npc-card-paper);
+}
+/* Reserve the same horizontal space when only one page needs a scrollbar. */
+.scrpg-npc .window-content:has(.npc-product-pages) { scrollbar-gutter: stable; }
+.scrpg-npc .npc-product-banner {
+    position: relative;
+    isolation: isolate;
+    border: 2px solid #681b27;
+    padding: 7px 12px;
+    background: linear-gradient(105deg, #d33137, #b92430 73%, #a0212b);
+    box-shadow: 2px 2px #44151d45;
+}
+.scrpg-npc .npc-product-banner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle, #7d1428cc 1.35px, transparent 1.8px) left top / 7px 7px;
+    mask-image: linear-gradient(105deg, #000, transparent 67%);
+}
+.scrpg-npc .npc-product-banner .npc-product-name { display: grid; grid-template-columns: minmax(0,1fr); min-inline-size: 0; }
+.scrpg-npc .npc-product-banner :is(.npc-product-name input, .npc-product-name-display, .npc-product-inline-name) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 1.2em;
+    height: auto;
+    /* Leave room for the slanted display glyphs and their shadow. */
+    padding: .08em .45em;
+    border: 0;
+    border-radius: 0;
+    color: white;
+    opacity: 1;
+    background: transparent;
+    box-shadow: none;
+    text-align: end;
+    text-shadow: -1px -1px #2a161e, 1px -1px #2a161e, -1px 1px #2a161e, 1px 2px #2a161e;
+    font: 400 clamp(1.65rem, 6cqi, 3.1rem)/1.04 "SCRPG Bangers", Impact, sans-serif;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.scrpg-npc .npc-product-banner .npc-product-name input:not(:focus) {
+    text-overflow: ellipsis;
+}
+.scrpg-npc .npc-product-name:has(.npc-product-name-display) > :is(input,.npc-product-name-display) {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+}
+/* Chromium clips the editable text run at its advance width, even with input padding. */
+.scrpg-npc .npc-product-name:has(.npc-product-name-display) > input:not(:focus) {
+    color: transparent;
+    text-shadow: none;
+}
+.scrpg-npc .npc-product-name-display {
+    z-index: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+.scrpg-npc .npc-product-name:has(.npc-product-name-display) > input:focus { text-align: start; }
+.scrpg-npc .npc-product-name > input:focus + .npc-product-name-display { visibility: hidden; }
+.scrpg-npc .npc-product-banner .npc-product-inline-name {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.scrpg-npc .npc-product-statline {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .38rem;
+    min-height: 1.65rem;
+    padding: 0 .12rem;
+    color: #fff8ef;
+    text-shadow: 1px 1px #2a161e;
+    font: 400 1.32rem/1.1 "SCRPG Bangers", Impact, sans-serif;
+    letter-spacing: .035em;
+}
+.scrpg-npc .npc-product-statline .scrpg-polymath-die {
+    font-size: 1.45rem;
+    --scrpg-die-ink: #fff9ee;
+    --scrpg-die-weight: 700;
+}
+.scrpg-npc .lieutenant-sheet .npc-product-statline :is(.npc-product-type, .npc-product-count) { color: #ffd18f; }
+.scrpg-npc .npc-product-per-hero {
+    display: grid;
+    color: #261620;
+    background: #fba9a2;
+    text-shadow: none;
+    place-items: center;
+    inline-size: 1.3em;
+    block-size: 1.3em;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    text-decoration: none;
+    font-style: normal;
+}
+.scrpg-npc .npc-product-spread {
+    display: grid;
+    grid-template-columns: minmax(7rem, .65fr) minmax(0, 2fr);
+    gap: .65rem;
+    align-items: start;
+}
+.scrpg-npc .npc-product-spread-large {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+}
+.scrpg-npc .npc-product-art, .scrpg-npc .npc-product-copy {
+    display: grid;
+    gap: .4rem;
+    min-width: 0;
+}
+.scrpg-npc .npc-product-art-preview {
+    box-sizing: border-box;
+    display: block;
+    block-size: auto;
+    inline-size: 100%;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 2px solid var(--npc-card-edge);
+    border-radius: 0;
+    background: #efe3cb;
+    box-shadow: 2px 2px #3c293237;
+}
+.scrpg-npc .npc-product-art-preview img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    border: 0;
+}
+.scrpg-npc .npc-product-spread:not(.npc-product-spread-large) .npc-product-art-preview {
+    max-inline-size: 8.5rem;
+}
+.scrpg-npc .npc-product-token {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: .45rem;
+    padding: .35rem;
+    border: 1px solid var(--npc-card-edge);
+}
+.scrpg-npc .npc-product-token:has(.npc-token-preview) {
+    grid-template-columns: auto minmax(0, 1fr);
+}
+.scrpg-npc .npc-product-token > strong { overflow-wrap: anywhere; }
+.scrpg-npc .npc-product-token > .npc-buttons {
+    grid-column: 1 / -1;
+}
+.scrpg-npc .npc-product-token > .npc-buttons > button {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: 1.75rem;
+    block-size: auto;
+    padding: .22rem .32rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+}
+.scrpg-npc .npc-product-token .npc-token-preview {
+    border: 1px solid var(--npc-card-edge);
+}
+.scrpg-npc .npc-product-sheet .npc-section {
+    border-radius: 0;
+    border-color: var(--npc-card-edge);
+}
+.scrpg-npc .npc-product-copy > .npc-section { background: #eeebe5; }
+.scrpg-npc .npc-product-copy > .npc-product-abilities { background: #f2d2c5; }
+.scrpg-npc .npc-product-copy h3 {
+    border-bottom: 1px solid var(--npc-card-edge);
+    padding-bottom: .1rem;
+    color: #7b262c;
+    font: 400 1.32rem/1.12 "SCRPG Bangers", Impact, sans-serif;
+    letter-spacing: .035em;
+}
+.scrpg-npc .npc-product-copy textarea { width: 100%; }
+.scrpg-npc .npc-product-sheet :is(input,textarea,select,button,summary):focus-visible {
+    outline: 2px solid #ae3036;
+    outline-offset: 2px;
+}
+.scrpg-npc .npc-product-banner input:focus-visible { outline-color: white !important; }
+@container npc-product (max-width: 470px) {
+    .scrpg-npc .npc-product-spread { grid-template-columns: minmax(0,1fr); }
+    .scrpg-npc .npc-product-spread-large .npc-product-art-preview {
+        max-inline-size: 19rem;
+        justify-self: center;
+    }
+}
+
+.scrpg-npc .npc-product-statline .npc-product-count-picker {
+    inline-size: auto;
+    min-inline-size: 3.2rem;
+    min-block-size: 1.45rem;
+    border: 1px solid #f7c0ae;
+    background: #fff0e6;
+    color: #321b28;
+    font: 700 1rem/1 system-ui, sans-serif;
+    text-shadow: none;
+}
+.scrpg-npc .npc-product-banner .npc-product-count-picker:focus-visible { outline-color: white; }
+.scrpg-npc .npc-roster-drop {
+    padding: .45rem .6rem;
+    border: 1px dashed var(--npc-card-edge);
+}
+.scrpg-npc :is(.npc-roster-slots,.summon-roster-grid) {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    grid-auto-rows: 6rem;
+    gap: .55rem;
+}
+.scrpg-npc .npc-roster-slots {
+    list-style: none;
+    padding: .08rem .14rem .17rem .06rem;
+    margin: .5rem 0;
+}
+.scrpg-npc .npc-roster-slot {
+    display: grid;
+    place-items: center;
+    min-inline-size: 0;
+    min-block-size: 0;
+    border: 1px solid var(--npc-card-edge);
+    border-radius: 3px;
+    background: #f0d5c9;
+    box-shadow: 1px 2px #68483f40;
+    font: 700 .75rem/1 system-ui, sans-serif;
+}
+.scrpg-npc .npc-roster-slot.is-empty {
+    background: #fff2e5 linear-gradient(145deg,#fff2e5,#efd6ca);
+    color: #614f48;
+}
+.scrpg-npc .npc-roster-slot.is-empty > span {
+    font-size: 1rem;
+}
+.scrpg-npc .npc-roster-slot:not(.is-empty) {
+    grid-template-rows: minmax(0,1fr) auto;
+    align-items: stretch;
+    justify-items: stretch;
+    padding: .18rem;
+}
+.scrpg-npc .npc-roster-slot:not(:has(.npc-roster-defeated)) { grid-template-rows: minmax(0,1fr); }
+.scrpg-npc .npc-roster-slot.is-selected {
+    border-color: #8b212d;
+    box-shadow: inset 0 0 0 1px #8b212d;
+    background: #fce3d8;
+}
+.scrpg-npc .npc-roster-member {
+    display: grid;
+    grid-template: 1.65rem minmax(0,1fr) / minmax(0,1fr) minmax(0,1fr);
+    place-items: center;
+    align-content: start;
+    gap: .13rem .2rem;
+    min-inline-size: 0;
+    min-block-size: 0;
+    border: 0;
+    padding: .22rem .13rem .1rem;
+    background: transparent;
+    box-shadow: none;
+    color: var(--npc-card-ink);
+    text-shadow: none;
+    line-height: 1.15;
+    block-size: 100%;
+    text-align: center;
+}
+.scrpg-npc .npc-roster-defeated {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-inline-size: 0;
+    min-block-size: 1.5rem;
+    column-gap: .22rem;
+    border-top: 1px solid #83574766;
+    cursor: pointer;
+    font: 700 .65rem/1 system-ui, sans-serif;
+    color: var(--npc-card-ink);
+}
+.scrpg-npc .npc-roster-defeated input[type="checkbox"] {
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: 0;
+    accent-color: #8b212d;
+}
+.scrpg-npc .npc-roster-identity { display: contents; }
+.scrpg-npc .npc-roster-identity img {
+    grid-area: 1 / 1;
+    width: 1.55rem;
+    height: 1.55rem;
+    object-fit: contain;
+    border: 0;
+}
+.scrpg-npc .npc-roster-die { grid-area: 1 / 2; }
+.scrpg-npc .npc-roster-member:not(:has(img)) .npc-roster-die { grid-column: 1 / -1; }
+.scrpg-npc .npc-roster-identity span {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: start;
+    justify-self: stretch;
+    text-align: start;
+    inline-size: 100%;
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.scrpg-npc .npc-member-detail {
+    display: flow-root;
+    background: #f5ede5;
+}
+.scrpg-npc .npc-member-detail .npc-product-spread { margin-block-start: .45rem; }
+.scrpg-npc .npc-member-detail-actions { margin-block-start: .45rem; }
+.scrpg-npc .npc-member-fallback { margin-block: .45rem; }
+.scrpg-npc .npc-product-banner .npc-product-inline-name:focus-visible {
+    outline: 2px solid #fff7ed;
+    outline-offset: 1px;
+}
+.scrpg-npc [data-roster-disclosure] > summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+.scrpg-npc [data-roster-disclosure][open] > summary { margin-block-end: .55rem; }
+@container npc-product (max-width: 610px) {
+    .scrpg-npc :is(.npc-roster-slots,.summon-roster-grid) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@container npc-product (max-width: 470px) {
+    .scrpg-npc :is(.npc-roster-slots,.summon-roster-grid) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@container npc-product (max-width: 340px) {
+    .scrpg-npc :is(.npc-roster-slots,.summon-roster-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@container npc-product (min-width: 355px) and (max-width: 470px) {
+    .scrpg-npc :is(.minion-npc-sheet, .npc-member-detail) .npc-product-spread {
+        grid-template-columns: minmax(5.05rem, .6fr) minmax(0, 1.65fr);
+    }
+}
+
+.scrpg-npc .npc-page-toggle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .2rem;
+    margin-block-start: .2rem;
+}
+.scrpg-npc .npc-page-toggle button {
+    margin: 0;
+    min-inline-size: 0;
+    min-block-size: 2rem;
+    padding: .15rem .15rem;
+    font: inherit;
+    font-weight: 600;
+}
+.scrpg-npc .npc-page-toggle button[aria-pressed="true"] {
+    color: #fff8ed;
+    background: #8b2835;
+    border-color: #69212d;
+}
+.scrpg-npc .npc-product-copy .npc-product-combat {
+    background: #f4ece1;
+}
+.scrpg-npc .npc-product-combat .npc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .28rem .5rem;
+}
+.scrpg-npc .npc-product-combat .npc-combat-ratings p { grid-column: 1 / -1; }
+.scrpg-npc .npc-product-combat .npc-combat-modifiers {
+    border: 1px solid var(--npc-card-edge);
+    background: #f8e7df;
+    margin-block: .4rem;
+    padding: .35rem .5rem;
+}
+.scrpg-npc .npc-product-combat .npc-buttons { margin-block: .3rem; }
+
+.scrpg-npc .npc-product-spread.npc-product-spread-combat {
+    grid-template-columns: clamp(6.25rem, 23%, 10.5rem) minmax(0, 1fr);
+}
+.scrpg-npc .npc-product-spread-combat .npc-product-art-preview {
+    inline-size: min(100%, 6.5rem);
+    justify-self: start;
+}
+@container npc-product (max-width: 355px) {
+    .scrpg-npc .npc-product-spread.npc-product-spread-combat { grid-template-columns: minmax(0, 1fr); }
+    .scrpg-npc .npc-product-spread-combat .npc-product-art-preview { display: none; }
+}
+
+/* One shared masthead style keeps the page controls in the same row on both views. */
+.scrpg-npc .npc-product-banner.npc-paged-banner {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    align-items: center;
+    min-block-size: 3.35rem;
+    padding-block: .28rem;
+    margin-block-start: .35rem;
+    padding-inline-start: 4rem;
+}
+.scrpg-npc .npc-paged-banner :is(.npc-product-name input,.npc-product-name-display,.npc-product-inline-name) {
+    font-size: clamp(1.25rem,4.3cqi,2rem);
+}
+.scrpg-npc .npc-paged-banner .npc-product-statline { min-block-size: 1.15rem;font-size:1.06rem; }
+.scrpg-npc .npc-paged-banner .npc-product-statline .scrpg-polymath-die { font-size: 1.15rem; }
+.scrpg-npc .npc-combat-portrait {
+    position: absolute;
+    inset: -.38rem auto auto .42rem;
+    inline-size: 3rem;
+    block-size: 3.35rem;
+    object-fit: contain;
+    background: var(--npc-card-paper);
+    border: 2px solid var(--npc-card-ink);
+    box-shadow: 2px 2px #241a2466;
+}
+.scrpg-npc .npc-product-spread.npc-product-spread-combat,
+.scrpg-npc .scrpg-summon-product .npc-product-spread.scrpg-summon-spread.npc-product-spread-combat {
+    grid-template-columns: minmax(0,1fr);
+}
+.scrpg-npc .npc-product-pages { margin-block: .45rem; }
+.scrpg-npc .npc-product-pages button[aria-pressed="false"] {
+    color: var(--npc-card-ink);
+    background: #fffaf1;
+}
+.scrpg-npc .npc-product-banner.npc-heroic-banner {
+    border-color: #164b59;
+    background: linear-gradient(107deg,#264b86,#23647d 53%,#176052);
+    box-shadow: 2px 2px #164b5966;
+}
+.scrpg-npc .npc-heroic-banner::before {
+    background-image: radial-gradient(circle,#102546ad 1.28px,transparent 1.72px);
+    mask-image: linear-gradient(104deg,#000 2%,transparent 78%);
+}
+.scrpg-npc .npc-product-sheet .npc-heroic-banner ~ .npc-product-pages button[aria-pressed="true"] {
+    background: #1b5360;
+    border-color: #164b59;
+    color: #fff;
+}
+.scrpg-npc .npc-current-die { display:flex;align-items:center;gap:.48rem; }
+.scrpg-npc .npc-current-die-picker { position:relative; }
+.scrpg-npc .npc-current-die-picker summary {
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    min-inline-size:2.25rem;
+    min-block-size:2.1rem;
+    list-style:none;
+    border:1px solid var(--npc-card-edge);
+    background:var(--npc-card-paper);
+    font-size:1.35rem;
+}
+.scrpg-npc .npc-current-die-picker summary::-webkit-details-marker { display:none; }
+.scrpg-npc .npc-current-die-options {
+    position:absolute;
+    inset-block-start:100%;
+    inset-inline-start:0;
+    z-index:3;
+    display:grid;
+    width:max-content;
+    border:1px solid var(--npc-card-edge);
+    background:var(--npc-card-paper);
+    padding:.15rem;
+}
+.scrpg-npc .npc-current-die-options button { display:flex;align-items:center;justify-content:start;gap:.5rem;padding:.15rem .35rem; }
+.scrpg-npc .npc-current-die-options button[aria-pressed="true"] { border-color:#204d75;background:#dfebf5; }
+.scrpg-npc .npc-current-die-picker :is(summary,button):focus-visible { outline:2px solid #244d72;outline-offset:1px; }
+
+/* Product cards are printed on light paper in both Foundry themes. Keep the
+   dark nameplate's existing light ink; only style controls on the paper. */
+.scrpg-npc .npc-product-sheet :is(.npc-product-art,.npc-product-copy,.summon-roster-stack,[data-roster-disclosure])
+    button:not(.npc-product-art-preview,[aria-pressed="true"],[data-npc-chip-action]) {
+    --button-text-color: var(--npc-card-ink);
+    --button-hover-text-color: var(--npc-card-ink);
+    --button-disabled-text-color: #5a484d;
+    color: var(--npc-card-ink);
+    background-color: #fffaf1;
+}
+.scrpg-npc .npc-product-sheet :is(.npc-product-art,.npc-product-copy,.summon-roster-stack,[data-roster-disclosure])
+    button:disabled:not([aria-pressed="true"],[data-npc-chip-action]) {
+    color: #5a484d;
+    background: #eee5dd;
+    opacity: 1;
+}
+.scrpg-npc .npc-product-sheet .npc-product-banner > .npc-product-type {
+    display: block;
+    text-align: end;
+    color: #fff8ef;
+    font: 1.25rem/1.1 "SCRPG Bangers", Impact, sans-serif;
+    text-shadow: 1px 1px #2a161e;
+}

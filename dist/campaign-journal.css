@@ -1,0 +1,135 @@
+.scrpg-campaign-page {
+    --campaign-ink:#000; --campaign-paper:#fff9eb; --campaign-rule:#ac9082;
+    --campaign-letters:"SCRPG Bangers",Impact,sans-serif;
+    color-scheme:only light; container:campaign / inline-size; background:var(--campaign-paper); color:var(--campaign-ink);
+    display:grid; gap:1rem; padding:1rem; min-width:0;
+}
+.scrpg-campaign-window .window-content { background:#fff9eb; }
+.scrpg-campaign-page :is(input,textarea,select,button) {
+    background:#fffdf8; border:1px solid var(--campaign-rule); min-width:0;
+}
+.scrpg-campaign-page button:not(:disabled):hover {background:#ffe5ac;}
+.scrpg-campaign-page :is(button,a,input,textarea,select):focus-visible { outline:2px solid #79328d; outline-offset:2px; }
+.campaign-masthead {
+    display:flex; align-items:start; justify-content:space-between; flex-wrap:wrap; gap:.5rem;
+    padding:.55rem .65rem; border:1px solid #7c242e; border-left:5px solid #7c242e;
+    background:radial-gradient(circle,#9b48253e .7px,transparent 1px) 0 0/5px 5px, linear-gradient(100deg,#ffd280,#fff3cb);
+}
+/* These panels are always light, even when embedded in a dark Foundry journal. */
+.scrpg-campaign-page :is(h2,h3,h4,p,label,a,button,input,textarea,select,option,.campaign-prose,.campaign-links li,.scrpg-polymath-die) {
+    color:var(--campaign-ink) !important;
+    -webkit-text-fill-color:currentColor;
+}
+.scrpg-campaign-page :is(h2,h3,h4,p) {margin:0;}
+.scrpg-campaign-page :is(input,textarea)::placeholder {color:var(--campaign-ink); opacity:1;}
+.campaign-masthead h2 {font:2rem/1.08 var(--campaign-letters);}
+.campaign-masthead .campaign-kicker {font:1.3rem/1 var(--campaign-letters); letter-spacing:.07em;}
+.campaign-masthead p:last-child {margin-top:.35rem;}
+.campaign-edit-note,.campaign-drop-hint,.campaign-empty {font-size:.83rem;}
+.campaign-block {display:grid; grid-template-columns:minmax(0,1.85fr) minmax(0,1fr); gap:.48rem; align-items:stretch;}
+.campaign-block > * {border:1px solid var(--campaign-rule); box-shadow:2px 2px #4830332c; min-width:0; background:#fffefa;}
+.campaign-story, .campaign-links {padding:.55rem;}
+.campaign-story > h3,.campaign-links > h3 {
+    width:fit-content; padding:.15rem .48rem; background:#ffd174; border:1px solid #874924;
+    font:1.28rem/1.05 var(--campaign-letters); margin:-.88rem 0 .44rem -.25rem;
+}
+.campaign-heading-label {display:grid; gap:.2rem;}
+.campaign-heading-label input {width:100%;}
+.campaign-editor-tools,.campaign-block-actions {display:flex; flex-wrap:wrap; align-items:center; gap:.25rem; margin:.35rem 0;}
+.campaign-editor-tools label {display:flex; align-items:center; gap:.2rem;}
+.campaign-editor-tools button,.campaign-block-actions button {width:auto;}
+.campaign-story textarea {display:block; width:100%; min-height:8rem; padding:.45rem; resize:vertical;}
+.campaign-prose,.scrpg-campaign-excerpt {white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.48;}
+.campaign-prose .scrpg-polymath-die {
+    font:1.45em/1 "SCRPG Polymath",sans-serif; font-feature-settings:"liga" 1,"calt" 1;
+}
+.campaign-prose .scrpg-polymath-die[data-die="d12"] { text-transform:uppercase; }
+.campaign-prose a {text-decoration:underline; cursor:pointer;}
+.campaign-prose button[data-campaign-preview] {display:block; width:fit-content; max-width:100%; padding:.22rem; height:auto; cursor:zoom-in;}
+.campaign-prose img {display:block; max-width:100%; max-height:24rem; object-fit:contain;}
+.campaign-drop-hint {border:1px dashed #997559; margin-bottom:.4rem !important; padding:.28rem .35rem;}
+.campaign-links :is(ul,li) {list-style:none; margin:0; padding:0;}
+.campaign-links h4 {margin-top:.4rem; padding:.14rem .3rem; background:#f3e1ba; font:1.05rem/1.06 var(--campaign-letters);}
+.campaign-links li {display:flex; gap:.18rem; align-items:start; padding:.15rem 0; border-bottom:1px solid #eee0d2;}
+.campaign-links li > :first-child {flex:1; min-width:0; overflow-wrap:anywhere;}
+.campaign-links button {width:auto; height:auto; padding:.14rem .25rem; line-height:1.15;}
+.campaign-link-open {text-align:start;}
+.campaign-add-block {justify-self:start;}
+@container campaign (max-width: 480px) {
+    .campaign-block {grid-template-columns:minmax(0,1fr); gap:.95rem;}
+}
+
+.scrpg-campaign-share-handout {
+    flex: none;
+    width: auto;
+    padding-inline: .5rem;
+    white-space: nowrap;
+}
+.scrpg-excerpt-picture-options { margin-block: .55rem; }
+.scrpg-include-picture { display: flex; align-items: center; gap: .3rem; }
+.scrpg-excerpt-thumbnails { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .35rem; }
+.scrpg-excerpt-thumbnails label { display: flex; align-items: center; gap: .25rem; }
+.scrpg-excerpt-thumbnails img { display: block; max-width: 7rem; max-height: 5rem; object-fit: contain; }
+.scrpg-campaign-excerpt .scrpg-excerpt-open-image {
+    display: block; width: 100%; max-width: 18rem; height: auto;
+    padding: .18rem; margin: 0 0 .35rem; cursor: zoom-in;
+}
+.scrpg-excerpt-open-image img { display: block; width: 100%; max-height: 13rem; object-fit: contain; }
+
+/* Foundry renders page metadata and form buttons outside the journal body. */
+.scrpg-campaign-window :is(.scrpg-campaign-editor-header,.scrpg-campaign-editor-footer) {
+    --campaign-editor-ink: #202020;
+    color: var(--campaign-editor-ink);
+    color-scheme: only light;
+}
+.scrpg-campaign-window :is(.scrpg-campaign-editor-header,.scrpg-campaign-editor-footer)
+    :is(label,input,select,option,button,i,span) {
+    color: var(--campaign-editor-ink) !important;
+    -webkit-text-fill-color: currentColor;
+}
+.scrpg-campaign-window .scrpg-campaign-editor-header :is(input:not([type="checkbox"]),select),
+.scrpg-campaign-window .scrpg-campaign-editor-footer button {
+    background: #fffdf8;
+    border: 1px solid #ac9082;
+}
+.scrpg-campaign-window .scrpg-campaign-editor-header input.title::placeholder {
+    color: #414141;
+    opacity: 1;
+}
+.scrpg-campaign-window .scrpg-campaign-editor-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: .45rem;
+    flex: none;
+    padding: .4rem 0;
+}
+.scrpg-campaign-window .scrpg-campaign-editor-footer button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 5.25rem;
+    padding-inline: .75rem;
+}
+.scrpg-campaign-window .scrpg-campaign-editor-footer button:not(:disabled):hover { background: #ffe5ac; }
+.scrpg-campaign-window :is(.scrpg-campaign-editor-header,.scrpg-campaign-editor-footer)
+    :is(input,select,button):focus-visible { outline: 2px solid #79328d; outline-offset: 2px; }
+
+/* Keep the preview and the table-wide action visually distinct. */
+.campaign-links .campaign-foundry-scene { align-items: center; flex-wrap: wrap; }
+.campaign-links .campaign-foundry-scene > .campaign-link-open {
+    flex: 0 1 auto;
+    max-width: 100%;
+    padding: .15rem .35rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.campaign-links .campaign-foundry-scene > .campaign-scene-activate {
+    flex: none;
+    margin-inline-start: auto;
+    background: #ffe4a1;
+    border-color: #935324;
+}
+.campaign-links .campaign-foundry-scene > .campaign-scene-activate:disabled {
+    background: #e9f2df;
+    border-color: #698259;
+    opacity: 1;
+}

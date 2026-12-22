@@ -1,0 +1,40 @@
+/* Keep a normal one-line form input for keyboard editing and submission. */
+.scrpg-fit-title {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    min-inline-size: 0;
+}
+/* The Hero dossier's legacy field reset uses all: unset. Keep the
+   native input and the formatted title in the same cell above that reset. */
+:is(.scrpg-fit-title,.SCRPG.sheet.actor .char-info .scrpg-fit-title) > :is(input,.scrpg-fit-title-display) {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+.scrpg-fit-title > input { inline-size: 100%; }
+:is(.scrpg-fit-title,.SCRPG.sheet.actor .char-info .scrpg-fit-title)[data-title-fit] > input:not(:focus) {
+    opacity: 0;
+    text-shadow: none;
+}
+[data-scrpg-fit-title] > .scrpg-fit-title-display { display: none; }
+[data-scrpg-fit-title][data-title-fit] > :is(.scrpg-fit-title-display,.npc-product-name-display) {
+    display: block;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    pointer-events: none;
+    padding-inline: max(.45em,4px);
+    white-space: nowrap;
+    overflow: hidden;
+}
+.scrpg-fit-title[data-title-fit] > .scrpg-fit-title-display { z-index: 1; }
+[data-scrpg-fit-title][data-title-fit] > input:focus + :is(.scrpg-fit-title-display,.npc-product-name-display) {
+    visibility: hidden;
+}
+/* Native words wrap first; anywhere is only an escape for an overlong word. */
+[data-scrpg-fit-title][data-title-fit="wrap"] > .scrpg-fit-title-display,
+.scrpg-npc .npc-product-name[data-title-fit="wrap"] > .npc-product-name-display {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+}

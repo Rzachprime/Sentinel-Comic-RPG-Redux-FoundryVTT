@@ -1,0 +1,15 @@
+{{!-- Shared body for the three description-only character creation records. --}}
+<div class="{{cssClass}}">
+    <div class="{{kind}} sheet-content">
+        <div class="box-border">
+            <div class="{{kind}}-title">
+                <h3><input type="text" name="name" value="{{item.name}}"
+                    aria-label="{{localize title}}" placeholder="{{localize title}}"></h3>
+            </div>
+            <div class="{{kind}}-description">
+                <prose-mirror name="system.description" aria-label="{{localize "SCRPG.sheet.description"}}" toggled
+                    data-document-uuid="{{item.uuid}}" {{#if editable}}value="{{item.system.description}}"{{else}}disabled{{/if}}>{{{description}}}</prose-mirror>
+            </div>
+        </div>
+    </div>
+</div>

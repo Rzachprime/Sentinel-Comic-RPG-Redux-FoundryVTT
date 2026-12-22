@@ -1,0 +1,24 @@
+{{#*inline "standalonePowerMode"}}
+<table class="box-border white-abilities type-table"><tbody><tr>
+    <th scope="row">{{localize "SCRPG.type.power"}}</th>
+    <td>
+        <select name="system.aux" aria-label="{{localize "SCRPG.type.power"}}">
+            {{selectOptions config.types selected=item.system.aux localize=true}}
+        </select>
+    </td>
+</tr></tbody></table>
+{{/inline}}
+
+<div class="{{cssClass}} scrpg-trait-item">
+    <header class="power-title sheet-header">
+        <h3 class="box-border white-abilities"><input type="text" name="name" value="{{item.name}}"
+            aria-label="{{localize 'Name'}}" placeholder="{{localize 'Name'}}"></h3>
+    </header>
+    <div class="sheet-content power-content">
+        {{#if (eq item.actor null)}}{{> standalonePowerMode}}{{/if}}
+        <section class="scrpg-trait-description box-border" aria-labelledby="{{item.uuid}}-description">
+            <h4 id="{{item.uuid}}-description">{{localize "SCRPG.sheet.description"}}</h4>
+            <prose-mirror name="system.description" aria-labelledby="{{item.uuid}}-description" toggled data-document-uuid="{{item.uuid}}" {{#if editable}}value="{{item.system.description}}"{{else}}disabled{{/if}}>{{{enrichedPowerDescription}}}</prose-mirror>
+        </section>
+    </div>
+</div>

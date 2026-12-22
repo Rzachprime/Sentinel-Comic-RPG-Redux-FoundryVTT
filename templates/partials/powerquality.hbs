@@ -1,0 +1,143 @@
+{{#*inline "poolColumnHeading"}}
+  <td>
+    <header class="section-name section-name-powerquality">
+      <h3>{{localize caption}}</h3>
+      <div class="buttons">
+        <button type="button" class="roll-{{slot}}" title="{{localize rollLabel}}" aria-label="{{localize rollLabel}}">
+          <i class="fas fa-dice" aria-hidden="true"></i>
+        </button>
+        {{#if allowAdd}}
+          <a class="item-create" title="{{localize "SCRPG.button.addNew"}}" data-type="{{kind}}"
+            {{#if (eq kind "power")}}data-aux="{{actor.system.mode}}"{{/if}}><i class="fas fa-plus" aria-hidden="true"></i></a>
+        {{/if}}
+      </div>
+    </header>
+  </td>
+{{/inline}}
+
+{{#*inline "poolTraitRow"}}
+  <button type="button" class="{{kind}}-item item set-{{slot}}{{#if (eq system.selected slot)}} {{kind}}-item-selected{{/if}}"
+    data-item-id="{{_id}}" title="{{localize "SCRPG.button.addToRoll"}}" aria-pressed="{{#if (eq system.selected slot)}}true{{else}}false{{/if}}"
+    {{#unless @root.heroCanEditVital}}disabled{{/unless}}>
+    <span class="name">{{name}}</span>
+    <span class="center" data-hero-creation-trait-die>{{scrpgDieLabel system.dieType @root.heroSheetStyled}}</span>
+  </button>
+{{/inline}}
+
+{{#*inline "poolTraitColumn"}}
+  <td class="top-align">
+    <div class="{{kind}}-list item-list" data-hero-creation-trait-type="{{kind}}">
+      {{#if (eq kind "power")}}
+        {{#if @root.heroPowerless.active}}
+          {{#each @root.heroPowerless.powerRows}}
+            <button type="button" data-powerless-select="{{id}}" aria-pressed="{{selected}}" {{#unless @root.heroPowerless.editable}}disabled{{/unless}}>{{name}} {{scrpgDieLabel die @root.heroSheetStyled}}</button>
+          {{/each}}
+        {{else}}
+          {{#each actor.power}}
+            {{#if (eq system.aux ../actor.system.mode)}}{{> poolTraitRow kind=../kind slot=../slot}}{{/if}}
+          {{/each}}
+        {{/if}}
+      {{else}}
+        {{#each actor.quality}}{{> poolTraitRow kind=../kind slot=../slot}}{{/each}}
+      {{/if}}
+    </div>
+  </td>
+{{/inline}}
+
+{{#if (eq heroSheetLayout "book")}}
+  {{> "systems/scrpg/templates/partials/book-roll-grid.hbs" traitColumns=bookTraitColumns}}
+{{else}}
+  <section class="powersqualities box-border">
+    <table>
+      {{#if (eq actor.type "hero")}}
+        <colgroup>
+          <col width="31%"><col width="31%">
+          {{#unless (and (eq heroSheetLayout "beta") (not auxiliaryCombat))}}<col width="23%"><col>{{/unless}}
+        </colgroup>
+      {{/if}}
+      {{#if (eq actor.type "villain")}}<colgroup><col width="33.33%"><col width="33.33%"><col></colgroup>{{/if}}
+      <tbody>
+        <tr>
+          {{#if (and (eq actor.system.dividedPsyche true) (eq actor.system.civilianMode true))}}
+            {{> poolColumnHeading slot="power" kind="quality" caption="SCRPG.powerquality.qualities" rollLabel="SCRPG.button.rollQuality" allowAdd=true}}
+          {{else}}
+            {{> poolColumnHeading slot="power" kind="power" caption="SCRPG.powerquality.powers" rollLabel="SCRPG.button.rollPower" allowAdd=(not @root.heroPowerless.active)}}
+          {{/if}}
+          {{#if (and (eq actor.system.dividedPsyche true) (eq actor.system.poweredMode true))}}
+            {{> poolColumnHeading slot="quality" kind="power" caption="SCRPG.powerquality.powers" rollLabel="SCRPG.button.rollPower" allowAdd=(not @root.heroPowerless.active)}}
+          {{else}}
+            {{> poolColumnHeading slot="quality" kind="quality" caption="SCRPG.powerquality.qualities" rollLabel="SCRPG.button.rollQuality" allowAdd=true}}
+          {{/if}}
+          {{#unless (and (eq heroSheetLayout "beta") (not auxiliaryCombat))}}
+            {{> poolColumnHeading slot="status" kind="villainStatus" caption="SCRPG.powerquality.statusDice" rollLabel="SCRPG.button.rollStatus" allowAdd=(eq actor.type "villain")}}
+            {{#if (eq actor.type "hero")}}
+              <td><header class="section-name section-name-powerquality"><h3>{{localize "SCRPG.powerquality.status"}}</h3></header></td>
+            {{/if}}
+          {{/unless}}
+        </tr>
+        <tr>
+          {{#if (and (eq actor.system.dividedPsyche true) (eq actor.system.civilianMode true))}}
+            {{> poolTraitColumn kind="quality" slot="power"}}
+          {{else}}
+            {{> poolTraitColumn kind="power" slot="power"}}
+          {{/if}}
+          {{#if (and (eq actor.system.dividedPsyche true) (eq actor.system.poweredMode true))}}
+            {{> poolTraitColumn kind="power" slot="quality"}}
+          {{else}}
+            {{> poolTraitColumn kind="quality" slot="quality"}}
+          {{/if}}
+          {{#if (and (eq actor.type "hero") (or (ne heroSheetLayout "beta") auxiliaryCombat))}}
+            <td class="top-align">{{> "systems/scrpg/templates/partials/hero-status-dice.hbs" separateHealth=false}}</td>
+          {{/if}}
+          {{#if (eq actor.type "villain")}}
+            <td class="top-align">
+              <div class="villain-status-list item-list">
+                {{#each actor.villainStatus}}
+                  <a class="villain-status-item item set-villain-status{{#if (eq system.selected true)}} villain-status-item-selected{{/if}}"
+                    title="{{localize "SCRPG.button.addToRoll"}}" data-item-id="{{_id}}">
+                    <div>{{name}}</div><div style="text-align:center">{{system.dieType}}</div>
+                  </a>
+                {{/each}}
+              </div>
+            </td>
+          {{/if}}
+          {{#if (and (eq actor.type "hero") (or (ne heroSheetLayout "beta") auxiliaryCombat))}}
+            <td class="top-align">{{> "systems/scrpg/templates/partials/hero-status-current.hbs"}}</td>
+          {{/if}}
+        </tr>
+      </tbody>
+    </table>
+  </section>
+{{/if}}
+
+<section>
+  <div class="combined-roll box-border">
+    <p>
+      <b>{{#if (and (eq actor.system.dividedPsyche true) (ne actor.system.poweredMode true))}}{{localize "SCRPG.powerquality.quality"}}{{else}}{{localize "SCRPG.powerquality.power"}}{{/if}}:</b>
+      {{#if @root.heroPowerless.active}}
+        {{#if @root.heroPowerless.selected}}{{@root.heroPowerless.selected.name}} {{scrpgDieLabel @root.heroPowerless.selected.die @root.heroSheetStyled}}{{else}}Choose a Power{{/if}}
+      {{else}}
+        {{#if @root.heroRollTraits.first}}{{@root.heroRollTraits.first.name}} {{scrpgDieLabel @root.heroRollTraits.first.die @root.heroSheetStyled}}{{else}}Choose a trait{{/if}}
+      {{/if}}
+    </p>
+    <p>
+      <b>{{#if (and (eq actor.system.dividedPsyche true) (ne actor.system.civilianMode true))}}{{localize "SCRPG.powerquality.power"}}{{else}}{{localize "SCRPG.powerquality.quality"}}{{/if}}:</b>
+      {{#if @root.heroRollTraits.second}}{{@root.heroRollTraits.second.name}} {{scrpgDieLabel @root.heroRollTraits.second.die @root.heroSheetStyled}}{{else}}Choose a trait{{/if}}
+    </p>
+    <p>
+      <b>{{localize "SCRPG.powerquality.status"}}:</b>
+      {{#if (eq actor.system.thirdDieName "N/A")}}
+        {{localize "SCRPG.sheet.newItem"}}
+      {{else}}
+        {{#if (eq actor.system.thirdDieName "green")}}{{localize "SCRPG.scene.green"}}{{/if}}
+        {{#if (eq actor.system.thirdDieName "yellow")}}{{localize "SCRPG.scene.yellow"}}{{/if}}
+        {{#if (eq actor.system.thirdDieName "red")}}{{localize "SCRPG.scene.red"}}{{/if}}
+        {{#if (eq actor.type "villain")}}{{actor.system.thirdDieName}}{{/if}}
+      {{/if}}
+      {{scrpgDieLabel actor.system.thirdDie (eq heroSheetLayout "book")}}
+    </p>
+    <button type="button" class="make-roll" title="{{localize "SCRPG.button.rollMain"}}" aria-label="{{localize "SCRPG.button.rollMain"}}">
+      <i class="fas fa-dice" aria-hidden="true"></i>
+    </button>
+  </div>
+</section>

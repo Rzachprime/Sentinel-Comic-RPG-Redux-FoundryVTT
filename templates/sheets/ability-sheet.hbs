@@ -1,0 +1,171 @@
+{{!-- Sheet for displaying Abilities --}}
+
+<div class="{{cssClass}} scrpg-ability-item" data-ability-zone="{{#color}}{{item.system.aux}}{{/color}}">
+    <header class="scrpg-ability-item-banner">
+        <label><span>{{localize "TYPES.Item.ability"}}</span>
+            <input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'Name'}}" aria-label="{{localize 'Name'}}">
+        </label>
+    </header>
+
+    <div class="sheet-content scrpg-ability-item-body">
+        <section class="scrpg-ability-item-panel scrpg-ability-item-meta" aria-label="{{localize 'SCRPG.abilities.type'}}">
+            <div class="scrpg-ability-item-fields">
+                {{#if (eq item.actor null)}}
+                <label><span>{{localize "SCRPG.type.ability"}}</span>
+                    <select name="system.aux">{{selectOptions config.modes selected=item.system.aux localize=true}}</select>
+                </label>
+                {{/if}}
+                <label><span>{{localize "SCRPG.abilities.type"}}</span>
+                    <select name="system.type">
+                        {{#each config.abilityType}}
+                        <option value="{{this.type}}" {{scrpgSelected @root.item.system.type this.type}} title="{{localize this.tooltip}}">{{localize this.desc}}</option>
+                        {{/each}}
+                    </select>
+                </label>
+                {{#if upgradeHealth}}
+                <label><span>Upgrade Health</span>
+                    <input type="number" min="0" max="9999" step="1" data-item-upgrade-health
+                        value="{{upgradeHealth.value}}" {{#unless editable}}disabled{{/unless}}>
+                </label>
+                {{/if}}
+            </div>
+            <div>
+                <div class="scrpg-ability-item-caption">{{localize "SCRPG.abilities.icon"}}</div>
+                <div class="scrpg-ability-item-actions" role="group" aria-label="{{localize 'SCRPG.abilities.icon'}}">
+                        <button type="button" data-item-action-icon="attack" title="{{localize "SCRPG.abilitytypes.attack"}}"
+                            aria-label="{{localize "SCRPG.abilitytypes.attack"}}" aria-pressed="{{#if item.system.icon.attack}}true{{else}}false{{/if}}" {{#unless editable}}disabled{{/unless}}>
+                            <img src="systems/scrpg/dist/art/actions/attack.svg" alt="" aria-hidden="true">
+                        </button>
+                        <button type="button" data-item-action-icon="defend" title="{{localize "SCRPG.abilitytypes.defend"}}"
+                            aria-label="{{localize "SCRPG.abilitytypes.defend"}}" aria-pressed="{{#if item.system.icon.defend}}true{{else}}false{{/if}}" {{#unless editable}}disabled{{/unless}}>
+                            <img src="systems/scrpg/dist/art/actions/defend.svg" alt="" aria-hidden="true">
+                        </button>
+                        <button type="button" data-item-action-icon="boost" title="{{localize "SCRPG.abilitytypes.boost"}}"
+                            aria-label="{{localize "SCRPG.abilitytypes.boost"}}" aria-pressed="{{#if item.system.icon.boost}}true{{else}}false{{/if}}" {{#unless editable}}disabled{{/unless}}>
+                            <img src="systems/scrpg/dist/art/actions/boost.svg" alt="" aria-hidden="true">
+                        </button>
+                        <button type="button" data-item-action-icon="hinder" title="{{localize "SCRPG.abilitytypes.hinder"}}"
+                            aria-label="{{localize "SCRPG.abilitytypes.hinder"}}" aria-pressed="{{#if item.system.icon.hinder}}true{{else}}false{{/if}}" {{#unless editable}}disabled{{/unless}}>
+                            <img src="systems/scrpg/dist/art/actions/hinder.svg" alt="" aria-hidden="true">
+                        </button>
+                        <button type="button" data-item-action-icon="overcome" title="{{localize "SCRPG.abilitytypes.overcome"}}"
+                            aria-label="{{localize "SCRPG.abilitytypes.overcome"}}" aria-pressed="{{#if item.system.icon.overcome}}true{{else}}false{{/if}}" {{#unless editable}}disabled{{/unless}}>
+                            <img src="systems/scrpg/dist/art/actions/overcome.svg" alt="" aria-hidden="true">
+                        </button>
+                        <button type="button" data-item-action-icon="recover" title="{{localize "SCRPG.abilitytypes.recover"}}"
+                            aria-label="{{localize "SCRPG.abilitytypes.recover"}}" aria-pressed="{{#if item.system.icon.recover}}true{{else}}false{{/if}}" {{#unless editable}}disabled{{/unless}}>
+                            <img src="systems/scrpg/dist/art/actions/recover.svg" alt="" aria-hidden="true">
+                        </button>
+                </div>
+            </div>
+        </section>
+        {{#if traitBindings.length}}
+        <section class="scrpg-ability-item-panel scrpg-ability-item-bindings" aria-label="Ability trait bindings">
+            <h3>Trait Bindings</h3>
+            <ul>{{#each traitBindings}}<li>[{{label}}]: {{#if trait}}{{trait}}{{else}}Unbound{{/if}}</li>{{/each}}</ul>
+            {{#if editable}}<button type="button" data-rebind-ability><i class="fas fa-link" aria-hidden="true"></i> Rebind Traits</button>{{/if}}
+        </section>
+        {{/if}}
+        <section class="scrpg-ability-item-panel scrpg-ability-item-rules" aria-labelledby="ability-game-text-{{item.id}}">
+            <h3 id="ability-game-text-{{item.id}}">{{localize "SCRPG.abilities.gameText"}}</h3>
+            {{#if editable}}
+            <div class="scrpg-ability-item-tags" data-ability-tag-toolbar role="group" aria-label="Insert a trait placeholder">
+                <button type="button" data-ability-tag="Power" disabled>[Power]</button>
+                <button type="button" data-ability-tag="Quality" disabled>[Quality]</button>
+                <button type="button" data-ability-tag="Power/Quality" disabled>[Power/Quality]</button>
+                <small>Open the rich text editor to insert at the cursor.</small>
+            </div>
+            {{/if}}
+            <prose-mirror name="system.gameText" aria-labelledby="ability-game-text-{{item.id}}" toggled data-document-uuid="{{item.uuid}}" {{#if editable}}value="{{item.system.gameText}}"{{else}}disabled{{/if}}>{{{enrichedAbilityGameText}}}</prose-mirror>
+        </section>
+        {{#if inherentBoostEditor}}
+        <details class="scrpg-ability-automation" data-inherent-boost-editor>
+            <summary>Boost Setup</summary>
+            <p>Add a button that creates an available Bonus. The player decides when to click it; it does not trigger automatically.</p>
+            <label class="scrpg-ability-auto-check"><input type="checkbox" data-grant-boost-enabled
+                {{#if inherentBoostEditor.enabled}}checked{{/if}} {{#unless inherentBoostEditor.editable}}disabled{{/unless}}> Show Create Boost button</label>
+            <div class="scrpg-ability-auto-custom" data-grant-boost-options {{#unless inherentBoostEditor.enabled}}hidden{{/unless}}>
+                <label class="scrpg-ability-auto-field">Boost value <input data-grant-boost-amount type="number" min="1" max="4" step="1"
+                    value="{{inherentBoostEditor.amount}}" {{#unless inherentBoostEditor.editable}}disabled{{/unless}}></label>
+                <label class="scrpg-ability-auto-check"><input type="checkbox" data-grant-boost-empty
+                    {{#if inherentBoostEditor.onlyWithoutBonuses}}checked{{/if}} {{#unless inherentBoostEditor.editable}}disabled{{/unless}}> Only if the Hero has no bonuses</label>
+                <label class="scrpg-ability-auto-field">Timing reminder <input data-grant-boost-timing type="text" maxlength="120"
+                    value="{{inherentBoostEditor.timing}}" {{#unless inherentBoostEditor.editable}}disabled{{/unless}}></label>
+            </div>
+            {{#if inherentBoostEditor.editable}}
+            <footer><button type="button" data-grant-boost-save>Save Boost Setup</button><span role="status" data-grant-boost-status></span></footer>
+            {{/if}}
+        </details>
+        {{/if}}
+        <details class="scrpg-ability-automation" data-ability-automation-editor>
+            <summary>Roll Setup</summary>
+            <p>By default the system reads the Ability’s game text. When it cannot tell how to roll, resolve the Ability manually. Custom setup overrides that reading. It calculates and posts the effects you configure; apply targets, conditions, and other special rules yourself.</p>
+            <section class="scrpg-ability-auto-inference" aria-label="Inferred Roll Setup">
+                <h4>Inferred from saved game text</h4>
+                {{#if abilityAutomation.inference.diceLabel}}
+                <p><strong>{{abilityAutomation.inference.diceLabel}}</strong></p>
+                <ol>
+                    {{#each abilityAutomation.inference.effects}}
+                    <li><strong>{{label}}:</strong> {{result}}</li>
+                    {{/each}}
+                </ol>
+                {{/if}}
+                {{#if abilityAutomation.inference.explanation}}<p>{{abilityAutomation.inference.explanation}}</p>{{/if}}
+                {{#if abilityAutomation.editable}}{{#if abilityAutomation.inference.seed}}
+                <button type="button" data-ability-auto-seed>Copy to Custom Setup</button>
+                {{/if}}{{/if}}
+            </section>
+            <label class="scrpg-ability-auto-field">Automation
+                <select data-ability-auto-mode {{#unless abilityAutomation.editable}}disabled{{/unless}}>
+                    {{#each abilityAutomation.modes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                </select>
+            </label>
+            <div class="scrpg-ability-auto-custom" data-ability-auto-custom {{#unless (eq abilityAutomation.mode "custom")}}hidden{{/unless}}>
+                <label class="scrpg-ability-auto-field">Dice to roll
+                    <select data-ability-auto-die {{#unless abilityAutomation.editable}}disabled{{/unless}}>
+                        {{#each abilityAutomation.dice}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                    </select>
+                </label>
+                <p data-ability-auto-raw {{#if (eq abilityAutomation.die "pool")}}hidden{{/if}}>Each included effect uses the single die’s result. Multiple effects can reuse that result.</p>
+                {{#each abilityAutomation.slots}}
+                <fieldset data-ability-auto-slot>
+                    <legend>Effect {{number}}</legend>
+                    <label class="scrpg-ability-auto-check"><input type="checkbox" data-ability-auto-enable {{#if enabled}}checked{{/if}}
+                        {{#unless @root.abilityAutomation.editable}}disabled{{/unless}}> Include Effect {{number}}</label>
+                    <div class="scrpg-ability-auto-options" data-ability-auto-options {{#unless enabled}}hidden{{/unless}}>
+                        <label class="scrpg-ability-auto-field">Effect type
+                            <select data-ability-auto-kind {{#unless @root.abilityAutomation.editable}}disabled{{/unless}}>
+                                {{#each effects}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                            </select>
+                        </label>
+                        <div class="scrpg-ability-auto-results" data-ability-auto-ranks {{#unless (eq @root.abilityAutomation.die "pool")}}hidden{{/unless}}>
+                            <label class="scrpg-ability-auto-field">Results
+                                <select data-ability-auto-rank-mode {{#unless @root.abilityAutomation.editable}}disabled{{/unless}}>
+                                    {{#each rankModes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                                </select>
+                            </label>
+                            <div data-ability-auto-fixed {{#if choose}}hidden{{/if}}>
+                                <p>Choose one result or combine several.</p>
+                                <div role="group" aria-label="Effect {{number}} roll results">
+                                    {{#each ranks}}<label class="scrpg-ability-auto-check"><input type="checkbox" data-ability-auto-rank value="{{value}}"
+                                        {{#if selected}}checked{{/if}} {{#unless @root.abilityAutomation.editable}}disabled{{/unless}}> {{label}}</label>{{/each}}
+                                </div>
+                            </div>
+                            <div data-ability-auto-choices {{#unless choose}}hidden{{/unless}}>
+                                <p>Offer two or three options. The player picks one before rolling.</p>
+                                <div role="group" aria-label="Effect {{number}} roll-time options">
+                                    {{#each choices}}<label class="scrpg-ability-auto-check"><input type="checkbox" data-ability-auto-choice value="{{value}}"
+                                        {{#if selected}}checked{{/if}} {{#unless @root.abilityAutomation.editable}}disabled{{/unless}}> {{label}}</label>{{/each}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                {{/each}}
+            </div>
+            {{#if abilityAutomation.editable}}
+            <footer><button type="button" data-ability-auto-save>Save Roll Setup</button><span role="status" data-ability-auto-status></span></footer>
+            {{/if}}
+        </details>
+    </div>
+</div>

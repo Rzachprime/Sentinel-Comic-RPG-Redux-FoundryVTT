@@ -1,0 +1,217 @@
+.scrpg-combat-effect-editor {
+    --effect-paper:#fff9ed;
+    --effect-ink:#2f2531;
+    --effect-accent:#70263d;
+    --effect-border:#a4766d;
+    display:grid;
+    gap:.5rem;
+    min-width:0;
+    padding:.55rem;
+    background:var(--effect-paper);
+    color:var(--effect-ink);
+}
+.scrpg-combat-effect-editor [hidden] { display:none !important; }
+.scrpg-combat-effect-editor :is(p,fieldset) { margin:0; }
+.scrpg-combat-effect-editor p { line-height:1.3; }
+.scrpg-effect-help { padding-inline-start:.4rem;border-inline-start:.2rem solid var(--effect-accent); }
+.scrpg-effect-summary, .scrpg-effect-ranks, .scrpg-effect-modifier-options { display:flex;flex-wrap:wrap;gap:.25rem .6rem; }
+.scrpg-effect-summary span {
+    padding:.2rem .36rem;
+    border:1px solid var(--effect-border);
+    border-radius:.12rem;
+    background:#f6e4dc;
+}
+.scrpg-effect-field { display:grid;gap:.18rem;min-width:0;font-weight:600; }
+.scrpg-combat-effect-editor :is(input[type=number], input[type=text], select) {
+    min-width:0;
+    width:100%;
+    background:#fffdf8;
+    color:var(--effect-ink);
+    border:1px solid var(--effect-border);
+    box-sizing:border-box;
+}
+.scrpg-effect-parts, .scrpg-effect-modifier, .scrpg-effect-multiple { display:grid;gap:.35rem; }
+.scrpg-effect-part {
+    min-inline-size:0;
+    display:grid;
+    gap:.25rem;
+    padding:.35rem .45rem .45rem;
+    border:1px solid var(--effect-border);
+    background:#fffdf8;
+}
+.scrpg-effect-part legend {
+    color:var(--effect-accent);
+    padding:0 .24rem;
+    font-weight:800;
+}
+.scrpg-effect-part-fields {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    align-items:end;
+    gap:.35rem .65rem;
+}
+.scrpg-effect-part-fields > .scrpg-effect-field { flex:1 0 min(100%,7rem);max-width:8.5rem; }
+.scrpg-effect-rank, .scrpg-effect-check {
+    display:inline-flex;
+    align-items:center;
+    gap:.24rem;
+    width:auto;
+    white-space:normal;
+}
+.scrpg-effect-rank {
+    min-height:2rem;
+    padding:.12rem .28rem;
+    border:1px solid var(--effect-border);
+    border-radius:.1rem;
+    font-size:.92rem;
+}
+.scrpg-effect-rank:has(:checked) {
+    border-color:var(--effect-accent);
+    background:#f4d8de;
+}
+.scrpg-combat-effect-editor :is(.scrpg-effect-rank,.scrpg-effect-check) input {
+    margin:0;
+    flex:none;
+    width:1.05rem;
+    height:1.05rem;
+    accent-color:var(--effect-accent);
+}
+.scrpg-combat-effect-editor :is(input,select):focus-visible {
+    outline:2px solid #46368a;
+    outline-offset:1px;
+}
+
+.scrpg-effect-builder,
+.scrpg-effect-builder [data-attack-list] {
+    display:grid;
+    gap:.45rem;
+}
+
+.scrpg-attack-tray {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:.3rem;
+    min-height:2rem;
+    padding:.25rem;
+    border:1px dashed var(--effect-border);
+}
+
+.scrpg-attack-chip {
+    display:inline-grid;
+    max-width:100%;
+    gap:.15rem;
+    padding:.25rem;
+    border:1px solid var(--effect-border);
+    border-radius:.24rem;
+    cursor:grab;
+}
+.scrpg-attack-chip[data-amount^="-"] { background:#f4d8de; }
+.scrpg-attack-chip:not([data-amount^="-"]) { background:#d8edda; }
+.scrpg-attack-chip span { overflow-wrap:anywhere; }
+
+.scrpg-chat-effect-row {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:.25rem;
+}
+
+.scrpg-effect-builder [data-attack-list] {
+    max-height:min(38dvh, 22rem);
+    overflow-y:auto;
+    padding:2px;
+}
+
+.scrpg-effect-builder [data-attack-list]:focus-visible,
+.scrpg-effect-builder button:focus-visible {
+    outline:2px solid #46368a;
+    outline-offset:1px;
+}
+
+.scrpg-chat-effect-row > button { max-width:100%; height:auto; white-space:normal; overflow-wrap:anywhere; }
+.scrpg-chat-attack-rank { display:inline-block; white-space:nowrap; }
+
+/* Comic styling lives only inside SCRPG roll and effect output, never the chat message shell. */
+:is(.scrpg-comic-roll,.scrpg-comic-effects) {
+    --comic-ink:#261e26;
+    --comic-paper:#fff8e9;
+    --comic-accent:#f4bc5b;
+    --comic-accent-edge:#ee9851;
+    --comic-rule:#d4b894;
+    --scrpg-die-ink:var(--comic-ink);
+    color:var(--comic-ink);
+    min-width:0;
+    font-family:system-ui,sans-serif;
+    font-size:.82rem;
+    line-height:1.3;
+    overflow-wrap:anywhere;
+}
+.scrpg-comic-roll,.scrpg-comic-effects .scrpg-chat-effect-row {
+    overflow:hidden;
+    border:2px solid var(--comic-ink);
+    border-radius:.25rem;
+    background:var(--comic-paper);
+    box-shadow:2px 2px 0 #261e2640;
+}
+.scrpg-comic-roll[data-roll-tone="red"] { border-color:#9e2841; }
+:is(.scrpg-comic-roll,.scrpg-comic-effects) .scrpg-comic-banner {
+    width:100%;
+    text-align:left;
+    margin:0;
+    padding:.32rem .5rem;
+    border-bottom:2px solid var(--comic-ink);
+    background:
+        radial-gradient(circle at 1px 1px,#261e2630 1px,transparent 1.15px) right center / 5px 5px,
+        linear-gradient(100deg,var(--comic-accent),var(--comic-accent-edge));
+    color:var(--comic-ink);
+    font-weight:850;
+    letter-spacing:.045em;
+    text-transform:uppercase;
+}
+.SCRPG.chat.roll.scrpg-comic-roll :is(.main-roll,.mod-box) { border:0 !important; margin:0; }
+.scrpg-comic-roll .main-roll table { margin:0; border:0; background:none; color:inherit; }
+.SCRPG.chat.roll.scrpg-comic-roll .main-roll :is(th,td) { padding:.18rem .45rem; color:var(--comic-ink); text-align:left; }
+.SCRPG.chat.roll.scrpg-comic-roll .main-roll th:first-child { width:34%; min-width:0; }
+.SCRPG.chat.roll.scrpg-comic-roll .main-roll td:nth-child(2) { max-width:none; }
+.scrpg-comic-roll .main-roll tr { background:var(--comic-paper); }
+.scrpg-comic-roll .main-roll tr:nth-child(even) { background:#f3e8d4; }
+.scrpg-comic-roll .scrpg-comic-dice {
+    display:flex; gap:.3rem; margin:0; padding:.35rem .4rem; border-top:1px solid var(--comic-rule);
+}
+.scrpg-comic-result { flex:1 1 0; min-width:0; text-align:center; padding:.12rem; border:1px solid var(--comic-ink); background:#fffdf8; }
+.scrpg-comic-result dt { font-weight:750; text-transform:uppercase; letter-spacing:.03em; }
+.scrpg-comic-result dd { display:flex; gap:.18em; justify-content:center; align-items:center; margin:0; line-height:1.25; }
+.scrpg-comic-result dd strong { font-size:1.35em; white-space:nowrap; }
+.scrpg-comic-effects { display:grid; gap:.35rem; }
+.scrpg-comic-effects .scrpg-chat-effect-row { display:grid; gap:0; }
+.scrpg-comic-effects [data-comic-kind="boost"] { --comic-accent:#c6db8e; --comic-accent-edge:#a6c484; }
+.scrpg-comic-effects [data-comic-kind="hinder"] { --comic-accent:#f8c2c9; --comic-accent-edge:#e9a2ab; }
+.scrpg-comic-effects [data-comic-kind="defend"] { --comic-accent:#cde1f5; --comic-accent-edge:#a8c6e7; }
+.scrpg-comic-effects [data-comic-kind="overcome"] { --comic-accent:#e6d5fa; --comic-accent-edge:#cab1ed; }
+.scrpg-comic-effects [data-comic-kind="recover"] { --comic-accent:#c9eee2; --comic-accent-edge:#a7d5ca; }
+.scrpg-comic-effects [data-comic-kind="none"] { --comic-accent:#e2ddcd; --comic-accent-edge:#d5d2c8; box-shadow:none; }
+.scrpg-comic-effects .scrpg-comic-effect-details {
+    display:flex; align-items:center; justify-content:flex-start; gap:.25rem; flex-wrap:wrap;
+    text-align:left; min-width:0; min-height:0; margin:0; border:0; padding:.3rem .5rem; font:inherit;
+    background:var(--comic-paper); color:var(--comic-ink);
+}
+.scrpg-comic-effects .scrpg-comic-effect-chip { cursor:grab; border-radius:0; }
+.scrpg-comic-effects .scrpg-comic-effect-chip:hover { background:#f8e6bd; color:var(--comic-ink); }
+.scrpg-comic-effects .scrpg-comic-effect-value { font-size:1.32rem; line-height:1; font-weight:900; }
+.scrpg-comic-effects .scrpg-comic-no-effect { font-weight:700; }
+.scrpg-comic-effects .scrpg-chat-attack-rank { font-weight:700; }
+.scrpg-comic-effects :is(.scrpg-comic-apply,.scrpg-comic-post) {
+    justify-self:start; height:auto; min-height:1.45rem; margin:.12rem .45rem .35rem; padding:.15rem .4rem;
+    font:inherit; font-weight:750; color:var(--comic-ink); border:1px solid var(--comic-ink); background:#f5e7ce;
+}
+.scrpg-comic-effects .scrpg-comic-post { margin:.1rem 0; }
+.scrpg-comic-effects button:focus-visible { outline:2px solid #5c2b82; outline-offset:-2px; }
+.scrpg-comic-effects > small { display:block; color:inherit; background:var(--comic-paper); padding:.15rem .32rem; border-radius:.12rem; }
+
+.scrpg-combat-effect-editor :is(button,select,input[type=text],input[type=number]):disabled {
+    background: #eee6df;
+    color: #58464d;
+    opacity: 1;
+}

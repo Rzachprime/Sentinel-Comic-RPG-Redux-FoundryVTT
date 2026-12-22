@@ -1,0 +1,41 @@
+<div class="{{cssClass}}">
+    <header class="environment-twist-title sheet-header">
+        <h3 class="box-border {{#color}}{{item.system.type}}{{/color}}-abilities">
+            <input type="text" name="name" value="{{item.name}}" placeholder="{{localize "Name"}}" aria-label="{{localize "Name"}}">
+        </h3>
+    </header>
+    <div class="sheet-content environment-twist-content">
+        <label>
+            <input type="checkbox" name="flags.scrpg.rollEnvironmentDice" {{checked item.flags.scrpg.rollEnvironmentDice}} {{#unless editable}}disabled{{/unless}}>
+            Roll the Environment's three dice when posting this Twist
+        </label>
+        <label>
+            Roll action
+            <select name="flags.scrpg.environmentAction" {{#unless editable}}disabled{{/unless}}>
+                <option value="">None (dice only)</option>
+                {{#each environmentActions}}
+                    <option value="{{name}}" {{#if (eq name ../item.flags.scrpg.environmentAction)}}selected{{/if}}>{{name}}</option>
+                {{/each}}
+            </select>
+        </label>
+        {{#if (eq item.actor null)}}
+            <table class="box-border type-table {{#color}}{{actor.system.type}}{{/color}}-abilities">
+                <tbody><tr>
+                    <th scope="row"><label for="{{item.id}}-twist-kind">{{localize "SCRPG.type.twist"}}</label></th>
+                    <td><select id="{{item.id}}-twist-kind" name="system.type">
+                        {{selectOptions config.twistType selected=item.system.type localize=true}}
+                    </select></td>
+                </tr></tbody>
+            </table>
+        {{/if}}
+        <table class="box-border {{#color}}{{item.system.type}}{{/color}}-abilities">
+            <tbody>
+                <tr><th scope="col" id="{{item.id}}-twist-description">{{localize "SCRPG.sheet.description"}}</th></tr>
+                <tr><td>
+                    <prose-mirror name="system.description" toggled aria-labelledby="{{item.id}}-twist-description"
+                        data-document-uuid="{{item.uuid}}" {{#if editable}}value="{{item.system.description}}"{{else}}disabled{{/if}}>{{{enrichedEnvironmentTwistDescription}}}</prose-mirror>
+                </td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>

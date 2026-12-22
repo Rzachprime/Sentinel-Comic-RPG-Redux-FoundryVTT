@@ -1,0 +1,98 @@
+{{#*inline "legacyIdentityToggle"}}
+  <td>
+    <label class="auxiliary-item">
+      <input class="{{controlClass}}" name="{{field}}" type="checkbox" {{checked enabled}} data-dtype="boolean">
+      <span>{{localize caption}}</span>
+    </label>
+  </td>
+{{/inline}}
+
+{{#*inline "legacyExtraMode"}}
+  {{#if (eq actor.system.mode key)}}
+    <table class="box-border {{zone}}-abilities">
+      <thead><tr style="{{getAbilitiesEnabledFromStatusClass key actor.system}}">
+        <th scope="col">{{localize "SCRPG.abilities.description"}}</th>
+      </tr></thead>
+      <tbody><tr style="{{getAbilitiesEnabledFromStatusClass key actor.system}}">
+        <td>{{{lookup actor.system.modeDescription key}}}</td>
+      </tr></tbody>
+    </table>
+    {{> "systems/scrpg/templates/partials/abilitiestable.hbs" mode=key}}
+  {{/if}}
+{{/inline}}
+
+{{#if (and (eq actor.system.divided true) (not sharedCombat))}}
+  <div class="section-name section-name-divided">
+    <h3>{{localize "SCRPG.auxiliary.dividedPsyche"}}</h3>
+  </div>
+  <div class="auxiliary-table" style="margin-bottom:4px">
+    <table class="box-border">
+      <tbody><tr>
+        {{> legacyIdentityToggle controlClass="set-powered" field="system.poweredMode" enabled=actor.system.poweredMode caption="SCRPG.auxiliary.powered"}}
+        {{> legacyIdentityToggle controlClass="set-civilian" field="system.civilianMode" enabled=actor.system.civilianMode caption="SCRPG.auxiliary.civilian"}}
+      </tr></tbody>
+    </table>
+  </div>
+{{/if}}
+
+{{#if (eq actor.system.civilianMode false)}}
+  {{#if (eq actor.system.formchanger true)}}
+    {{> "systems/scrpg/templates/partials/abilitiesmodeformcommon.hbs"}}
+  {{/if}}
+  {{#if (eq actor.system.modular true)}}
+    {{> "systems/scrpg/templates/partials/abilitiesmodeformcommon.hbs"}}
+    {{> legacyExtraMode key="yellow2" zone="yellow"}}
+    {{> legacyExtraMode key="red1" zone="red"}}
+  {{/if}}
+{{/if}}
+
+<header class="scrpg-abilities-heading">
+    <h3 class="section-name section-name-ability">{{localize "SCRPG.abilities.abilities"}}</h3>
+    {{#if (eq actor.type "hero")}}{{#if @root.editable}}
+    <div class="scrpg-hero-effect-actions" role="group" aria-label="Basic Actions">
+        <span>Basic Actions</span>
+        {{#each @root.heroBasicActions}}
+        <button type="button" data-hero-effect-roll="{{name}}" title="{{name}}" aria-label="{{name}}">
+            {{#if (eq @root.heroSheetLayout "book")}}
+                <img src="systems/scrpg/dist/art/actions/{{key}}.svg" alt="" width="16" height="16" />
+            {{else}}
+                <i class="fas fa-{{legacyIcon}}" aria-hidden="true"></i>
+            {{/if}}
+        </button>
+        {{/each}}
+    </div>
+    {{/if}}{{/if}}
+</header>
+<div class="ability-list scrpg-main-abilities">
+    {{#if (eq actor.type "hero")}}
+    {{> "systems/scrpg/templates/partials/abilitiestable.hbs" mode="green"}}
+    {{> "systems/scrpg/templates/partials/abilitiestable.hbs" mode="yellow"}}
+    {{> "systems/scrpg/templates/partials/abilitiestable.hbs" mode="red"}}
+    <section class="box-border out-box scrpg-hero-out" data-hero-out-drop
+        style="{{getAbilitiesEnabledFromStatusClass 'out' actor.system soft=heroSheetStyled}}">
+        <header class="scrpg-hero-out-heading"><h4>{{localize "SCRPG.charInfo.out"}}</h4>
+            {{#if @root.heroOut.die}}{{{scrpgDieLabel @root.heroOut.die @root.heroSheetStyled}}}{{/if}}
+            {{#if @root.heroOut.editable}}
+            <div class="scrpg-hero-out-actions">
+                {{#if @root.heroOut.hasTags}}<button type="button" data-hero-out-action="bind" title="Link Out traits" aria-label="Link Out traits"><i class="fas fa-link" aria-hidden="true"></i></button>{{/if}}
+                {{#if @root.heroOut.canRoll}}<button type="button" data-hero-out-action="roll" title="Roll Out ability" aria-label="Roll Out ability"><i class="fas fa-dice" aria-hidden="true"></i> Roll</button>{{/if}}
+                {{#if @root.heroOut.hasText}}<button type="button" data-hero-out-action="post" title="Post Out ability to chat" aria-label="Post Out ability to chat"><i class="fas fa-comment-alt" aria-hidden="true"></i></button>{{/if}}
+            </div>
+            {{/if}}
+        </header>
+        {{#if @root.heroOut.hasText}}<div class="scrpg-hero-out-text">{{{@root.heroOut.html}}}</div>
+        {{else}}<p class="scrpg-hero-out-text">No Out ability. Apply a Personality or drop an Ability here.</p>{{/if}}
+        {{#if @root.heroOut.editable}}
+        <details class="scrpg-hero-out-edit"><summary>Edit Out text</summary>
+            <textarea name="system.out" rows="3" aria-label="Out ability game text">{{actor.system.out}}</textarea>
+        </details>
+        {{/if}}
+    </section>
+
+    {{/if}}
+
+    {{!-- displays the villain abilities if the actor type is villain --}}
+    {{#if (eq actor.type "villain")}}
+    {{> "systems/scrpg/templates/partials/abilitiestable.hbs" mode="villain"}}
+    {{/if}}
+</div>

@@ -1,0 +1,41 @@
+{{#*inline "minionChoice"}}
+<td>
+    <select name="system.{{property}}" aria-label="{{localize label}}">
+        {{selectOptions choices selected=saved localize=true}}
+    </select>
+</td>
+{{/inline}}
+
+<div class="{{cssClass}}">
+    <header class="hero-minion-title sheet-header">
+        <h3 class="box-border villain-abilities"><input type="text" name="name" value="{{item.name}}"
+            aria-label="{{localize 'Name'}}" placeholder="{{localize 'Name'}}"></h3>
+    </header>
+    <div class="sheet-content heroMinion-sheet">
+        <table class="box-border">
+            <tbody>
+                <tr class="villain-abilities">
+                    <th scope="col">{{localize "SCRPG.minion.action"}}</th>
+                    {{#unless (eq item.actor.type "minion")}}
+                    <th scope="col">{{#if (eq item.actor.type "hero")}}{{localize "SCRPG.minion.form"}}{{else}}{{localize "SCRPG.minion.ability"}}{{/if}}</th>
+                    {{/unless}}
+                    <th scope="col">{{localize "SCRPG.sheet.die"}}</th>
+                </tr>
+                <tr class="villain-abilities">
+                    {{> minionChoice property="action" label="SCRPG.minion.action" choices=config.actionType saved=item.system.action}}
+                    {{#unless (eq item.actor.type "minion")}}
+                    <td>
+                        <select name="system.form" aria-label="{{#if (eq item.actor.type "hero")}}{{localize "SCRPG.minion.form"}}{{else}}{{localize "SCRPG.minion.ability"}}{{/if}}">
+                            <option value="N/A" {{scrpgSelected item.system.form "N/A"}}>N/A</option>
+                            {{#each availableMinionForms}}
+                            <option value="{{name}}" {{scrpgSelected @root.item.system.form name}}>{{name}}</option>
+                            {{/each}}
+                        </select>
+                    </td>
+                    {{/unless}}
+                    {{> minionChoice property="dieType" label="SCRPG.sheet.die" choices=config.dieTypes saved=item.system.dieType}}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

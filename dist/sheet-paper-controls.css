@@ -1,0 +1,176 @@
+/* Comic sheets have paper-colored bodies under either Foundry window theme.
+   Keep core form surfaces local to those bodies and leave the window chrome,
+   artwork, colored status panels, and other apps in their existing palettes. */
+:is(.scrpg-hero-v2,.scrpg-npc.application,.scrpg-planning-v2,.scrpg-twist.application) > .window-content {
+    --scrpg-sheet-ink: #221e20;
+    --scrpg-sheet-control: #fffdf7;
+    --scrpg-sheet-edge: #a08c76;
+}
+:is(.scrpg-hero-v2,.scrpg-npc.application,.scrpg-planning-v2,.scrpg-twist.application) > .window-content
+    :where(select,input:not([type=checkbox],[type=radio],[type=range]),textarea) {
+    color-scheme: only light;
+    --input-text-color: var(--scrpg-sheet-ink);
+    --input-background-color: var(--scrpg-sheet-control);
+    --input-border-color: var(--scrpg-sheet-edge);
+    --input-placeholder-color: #5f5249;
+}
+:is(.scrpg-hero-v2,.scrpg-npc.application,.scrpg-planning-v2,.scrpg-twist.application) > .window-content
+    :where(select) option {
+    color: var(--scrpg-sheet-ink);
+    background: var(--scrpg-sheet-control);
+}
+.scrpg-hero-v2 > .window-content .sheet-tabs :where([data-tab]) {
+    color: var(--scrpg-sheet-ink);
+    text-shadow: none;
+}
+.scrpg-hero-v2 > .window-content .sheet-tabs :where([data-tab].active) {
+    color: var(--hero-accent, #773719);
+    text-shadow: none;
+}
+.scrpg-hero-v2 .sheet-body :is(.status-die-update,.scene-update,.scrpg-ascending-damage) { color: var(--scrpg-sheet-ink); }
+
+/* GM notes are separate pale panels even on the Stellar theme. */
+.scrpg-planning-v2 :is([data-twist-log-drop],.tab.minions) .scrpg-plan-panel :is(h2,h3,h4),
+.scrpg-planning-v2 [data-twist-log-drop] :is(h2,h3,h4),
+.scrpg-planning-v2 .scrpg-clock-band > h4 {
+    color: var(--plan-ink);
+}
+
+/* Match the printed sheet's quiet outer edge while preserving wheel, touch,
+   keyboard, and programmatic scrolling. Leave inner rosters and text editors
+   alone, and retain a visible scrollbar when the OS requests forced colors. */
+@media (forced-colors: none) {
+    :is(.scrpg-hero-v2,.scrpg-npc.application,.scrpg-planning-v2,.scrpg-twist.application) > .window-content {
+        scrollbar-width: none;
+        scrollbar-gutter: auto;
+    }
+}
+
+.SCRPG.sheet.item .npc-build-item {
+    display: grid;
+    gap: .6rem;
+    min-inline-size: 0;
+    color: #251f23;
+    background: #fff9ee;
+    border: 1px solid #79665c;
+    padding: .7rem;
+}
+.SCRPG.sheet.item .npc-build-item :is(h2,label,input,prose-mirror) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+.SCRPG.sheet.item .npc-build-item h2 {
+    margin: 0;
+    font: 1.85rem/1.12 "SCRPG Bangers", Impact, sans-serif;
+    color: inherit;
+}
+.SCRPG.sheet.item .npc-build-item input {
+    inline-size: 100%;
+    box-sizing: border-box;
+    color-scheme: only light;
+    color: #251f23;
+    background: #fffdf8;
+    border-color: #a08b79;
+}
+.SCRPG.sheet.item .npc-build-item input[name=name] {
+    font: inherit;
+    block-size: auto;
+    padding: .25rem .4rem;
+}
+.SCRPG.sheet.item .npc-build-item prose-mirror {
+    --min-height: 8rem;
+    --input-text-color: #251f23;
+    --editor-text-color: #251f23;
+}
+.scrpg-hero-v2 .sheet-body .hero-damage-toggle {
+    color: var(--scrpg-sheet-ink);
+    background: #f7efe0;
+    border-color: #aa967e;
+}
+.scrpg-hero-v2 .sheet-body .hero-damage-toggle[aria-checked=true] {
+    background: #e1eacb;
+}
+.scrpg-hero-v2 .issues-grid :is(.collections,.back-issues) input[type=text] {
+    line-height: normal;
+    min-block-size: 1.25rem;
+}
+.scrpg-hero-v2 .char-info table {
+    table-layout: fixed;
+}
+.scrpg-hero-v2 .char-info table :where(h4) {
+    margin-block: 0;
+    line-height: normal;
+}
+/* Classic and Beta share the compact ledger. Foundry V2 gives headings
+   document-like margins; keep those margins out of the fixed-height rows. */
+.scrpg-hero-v2:not(:has(.scrpg-hero-book)) .principle-section {
+    font: 400 1rem/1.15 var(--font-primary);
+    margin: 0 0 .5rem;
+}
+.scrpg-hero-v2:not(:has(.scrpg-hero-book)) .char-info table h3 {
+    font: 600 1.15rem/1.15 var(--font-primary);
+    margin: 0;
+}
+.scrpg-hero-v2:not(:has(.scrpg-hero-book)) .char-info table h4 {
+    font: 400 .9rem/1.15 var(--font-primary);
+    margin: 0;
+}
+.scrpg-hero-v2:not(:has(.scrpg-hero-book)) .issues-grid h3 {
+    font: 600 1.05rem/1.15 var(--font-primary);
+    margin: 0 0 .2rem;
+}
+.scrpg-hero-v2:not(:has(.scrpg-hero-book)) .hero-reward-grid > div {
+    align-self: center;
+}
+.scrpg-hero-v2 .scrpg-hero-book select[name="system.scene"] {
+    min-inline-size: min(100%, 5.5rem);
+    max-inline-size: 100%;
+}
+@container scrpg-hero (max-width: 365px) {
+    .scrpg-hero-v2 .scrpg-hero-book .scrpg-book-roll-grid .scrpg-book-traits {
+        grid-template-columns: minmax(0,1fr);
+    }
+    .scrpg-hero-v2 .scrpg-hero-book .scrpg-book-traits .scrpg-book-trait-panel + .scrpg-book-trait-panel {
+        border-inline-start: 0;
+        border-block-start: 1px solid var(--hero-line);
+    }
+}
+
+/* The popup and closed control must both use light paper, even when the
+   Foundry window requests dark native widgets. Scope this to SCRPG menus;
+   leave Foundry's own dialogs, pickers and toolbar alone. */
+:is(.scrpg-hero-v2, .scrpg-npc.application, .scrpg-planning-v2, .scrpg-twist.application,
+    .SCRPG.sheet.item, .scrpg-token-art, .scrpg-campaign-page, .scrpg-campaign-window,
+    .scrpg-hero-creation, .scrpg-villain-creation, .scrpg-compendium-browser, .scrpg-combat-effect-editor, .scrpg-combat-scene-view,
+    .scrpg-actor-create, .hero-create-principle-dialog, .scrpg-challenge-row-editor) select,
+select.scrpg-paper-select {
+    color-scheme: only light;
+    --input-text-color: #221e20;
+    --input-background-color: #fffdf7;
+    --input-focus-text-color: #221e20;
+    --input-disabled-text-color: #554b46;
+    color: var(--input-text-color);
+    background-color: var(--input-background-color);
+}
+:is(.scrpg-hero-v2, .scrpg-npc.application, .scrpg-planning-v2, .scrpg-twist.application,
+    .SCRPG.sheet.item, .scrpg-token-art, .scrpg-campaign-page, .scrpg-campaign-window,
+    .scrpg-hero-creation, .scrpg-villain-creation, .scrpg-compendium-browser, .scrpg-combat-effect-editor, .scrpg-combat-scene-view,
+    .scrpg-actor-create, .hero-create-principle-dialog, .scrpg-challenge-row-editor) select :is(option, optgroup),
+select.scrpg-paper-select :is(option, optgroup) {
+    color: #221e20;
+    background-color: #fffdf7;
+}
+:is(.npc-current-die-options, .scrpg-book-die-options) {
+    color-scheme: only light;
+    --button-text-color: #221e20;
+    --button-hover-text-color: #221e20;
+    --hero-panel: #fffdf7;
+    --hero-ink: #221e20;
+}
+.scrpg-npc .npc-current-die-options button {
+    color: #221e20;
+    background-color: #fffdf7;
+}
+.scrpg-npc .npc-current-die-options button[aria-pressed=true] {
+    background-color: #dfebf5;
+}

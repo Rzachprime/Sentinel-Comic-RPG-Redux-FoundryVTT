@@ -1,0 +1,33 @@
+{{#*inline "modifierSwitch"}}
+<td><input type="checkbox" name="system.{{property}}" data-dtype="boolean"
+    aria-label="{{localize label}}" {{checked state}}></td>
+{{/inline}}
+
+<div class="{{cssClass}}">
+    <header class="mod-title sheet-header">
+        <h3 class="box-border villain-abilities"><input type="text" name="name" value="{{item.name}}"
+            aria-label="{{localize 'Name'}}" placeholder="{{localize 'Name'}}"></h3>
+    </header>
+    <div class="sheet-content mod-sheet">
+        <table class="box-border villain-abilities">
+            <tbody>
+                <tr>
+                    <th scope="col">{{localize "SCRPG.mod.mod"}}</th>
+                    <th scope="col">{{localize "SCRPG.mod.persistent"}}</th>
+                    <th scope="col">{{localize "SCRPG.mod.exclusive"}}</th>
+                </tr>
+                <tr>
+                    <td>
+                        <select name="system.value" aria-label="{{localize "SCRPG.mod.mod"}}">
+                            {{#each config.mod as |label value|}}
+                            <option value="{{value}}" {{scrpgSelected @root.item.system.value value}}>{{localize label}}</option>
+                            {{/each}}
+                        </select>
+                    </td>
+                    {{> modifierSwitch property="persistent" label="SCRPG.mod.persistent" state=item.system.persistent}}
+                    {{> modifierSwitch property="exclusive" label="SCRPG.mod.exclusive" state=item.system.exclusive}}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

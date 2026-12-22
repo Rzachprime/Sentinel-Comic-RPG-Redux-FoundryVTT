@@ -1,0 +1,115 @@
+/* Generic Item components; later stylesheets specialize the book and Ability views. */
+.SCRPG.sheet.item {
+  & form, & .sheet-content {
+    flex-direction: column;
+    display: flex;
+  }
+  & .sheet-content { height: 100%; }
+
+  & .sheet-content .editor {
+    border: solid 1px #565656;
+    border-radius: 3px;
+    background-color: rgb(255 255 255 / 20%);
+    height: 6.25rem;
+  }
+  & .sheet-content .editor p { margin: .25rem; }
+
+  & .green-abilities, & .green-status-background { background-color: #b6d6aa; }
+  & .yellow-abilities, & .yellow-status-background { background-color: #faf5b1; }
+  & .red-abilities, & .red-status-background { background-color: #f8b7a8; }
+  & .villain-abilities { background-color: #d8d8da; }
+  & .white-abilities { background-color: white; }
+
+  & .box-border {
+    margin-bottom: 4px;
+    box-shadow: 2px 2px gray;
+    border: solid 2px black;
+  }
+  & :is(.green-abilities, .yellow-abilities, .red-abilities, .villain-abilities, .white-abilities) :is(td, th, tr) {
+    padding: 4px;
+    border: dotted 1px black;
+  }
+  & .icon-position {
+    display: grid;
+    text-align: center;
+    grid-template-columns: repeat(2, 50%);
+    gap: 2px;
+  }
+  & .minion-form-sheet td:nth-child(2) {
+    vertical-align: top;
+    width: 7.5rem;
+  }
+  & :is(.mod-sheet, .heroMinion-sheet) td, & .minion-form-sheet td:nth-child(2) {
+    text-align: center;
+  }
+  & .minion-form-sheet td:nth-child(2) select { margin-top: 3px; }
+
+  & .archetype-title { --scrpg-item-banner-start: #ef5fa3; --scrpg-item-banner-end: #986cae; }
+  & .background-title { --scrpg-item-banner-start: #9cdaf5; --scrpg-item-banner-end: #419ed6; }
+  & .power-source-title { --scrpg-item-banner-start: #fbe65b; --scrpg-item-banner-end: #f5914c; }
+  & .personality-title { --scrpg-item-banner-start: #5bc4bd; --scrpg-item-banner-end: #0d848e; }
+  & :is(.archetype-title, .background-title, .power-source-title, .personality-title) {
+    background: linear-gradient(90deg, var(--scrpg-item-banner-start) 0%, var(--scrpg-item-banner-end) 100%);
+  }
+  & .principle-title {
+    background: linear-gradient(#e06026, #fbc015);
+    padding: 2px;
+    box-shadow: 2px 2px black;
+    border: solid 1px black;
+  }
+  & .principle-title input { font-weight: bold; border: 0; }
+
+  & :is(.ability-title, .power-title, .quality-title, .villain-status-title, .environment-twist-title,
+    .hero-minion-title, .minion-form-title, .mod-title, .archetype-title, .background-title,
+    .personality-title, .power-source-title) {
+    & h3 {
+      display: flex;
+      flex-direction: row;
+      margin: 0;
+    }
+    & input {
+      border: 0;
+      font-weight: bold;
+      width: 100%;
+      height: 32px;
+    }
+  }
+  & :is(.archetype-description, .background-description, .personality-description, .power-source-description) {
+    padding: 4px;
+    background-color: white;
+  }
+  & .personality-description {
+    display: grid;
+    grid-template-columns: auto 80px;
+  }
+  & .personality-description input {
+    border: 0;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    height: 32px;
+    width: 100%;
+    background-color: #d8d8da;
+  }
+
+  & .status-dice { display: grid; }
+  & .status-dice-child { margin: auto; }
+  & .green-border { border: solid 2px #3eae4a; }
+  & .yellow-border { border: solid 2px #c9b41b; }
+  & .red-border { border: solid 2px #db363d; }
+
+  & .principle-section {
+    text-align: center;
+    border-top: dotted 2px black;
+    border-bottom: dotted 2px black;
+  }
+  & .principle {
+    padding: 4px;
+    background-color: white;
+  }
+  & .principle .editor { margin-bottom: 8px; }
+  & :is(.ability-content, .environment-twist-content, .power-content) {
+    & table { margin-bottom: 0; }
+    & .type-table th { width: 160px; }
+    & .type-table td { text-align: center; }
+  }
+}

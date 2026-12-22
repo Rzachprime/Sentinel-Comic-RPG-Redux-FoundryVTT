@@ -1,0 +1,23 @@
+{{#*inline "principlePanel"}}
+  <article class="principle {{panelClass}}">
+    <h3 class="section-name section-name-principle{{#if (eq heroSheetLayout "book")}} scrpg-book-principle-tab{{/if}}">
+      <input type="text" name="{{namePath}}" value="{{principle.name}}" placeholder="{{localize caption}}" aria-label="{{localize caption}}">
+    </h3>
+    {{> principleText captionKey="SCRPG.principles.duringRoleplaying" field=roleplayingPath value=principle.roleplaying rendered=roleplaying}}
+    {{> principleText captionKey="SCRPG.twist.minorTwist" field=minorPath value=principle.minorTwist rendered=minor}}
+    {{> principleText captionKey="SCRPG.twist.majorTwist" field=majorPath value=principle.majorTwist rendered=major}}
+  </article>
+{{/inline}}
+{{#*inline "principleText"}}
+  <h4 class="principle-section">{{localize captionKey}}</h4>
+  <div>{{> "systems/scrpg/templates/partials/hero-rich-text.hbs" display=rendered path=field raw=value}}</div>
+{{/inline}}
+
+<section class="sheet-content principles twocolgrid box-border">
+  {{> principlePanel principle=actor.system.firstPrinciple panelClass="DroppableFirstPrinciple" caption="SCRPG.sheet.firstPrinciple"
+    namePath="system.firstPrinciple.name" roleplayingPath="system.firstPrinciple.roleplaying" minorPath="system.firstPrinciple.minorTwist" majorPath="system.firstPrinciple.majorTwist"
+    roleplaying=enrichedFirstPrincipleRoleplaying minor=enrichedFirstPrincipleMinorTwist major=enrichedFirstPrincipleMajorTwist}}
+  {{> principlePanel principle=actor.system.secondPrinciple panelClass="left-border DroppableSecondPrinciple" caption="SCRPG.sheet.secondPrinciple"
+    namePath="system.secondPrinciple.name" roleplayingPath="system.secondPrinciple.roleplaying" minorPath="system.secondPrinciple.minorTwist" majorPath="system.secondPrinciple.majorTwist"
+    roleplaying=enrichedSecondPrincipleRoleplaying minor=enrichedSecondPrincipleMinorTwist major=enrichedSecondPrincipleMajorTwist}}
+</section>

@@ -1,0 +1,25 @@
+<div class="{{cssClass}}">
+    <header class="minion-form-title sheet-header">
+        <h3 class="box-border villain-abilities"><input type="text" name="name" value="{{item.name}}"
+            aria-label="{{localize 'Name'}}" placeholder="{{localize 'Name'}}"></h3>
+    </header>
+    <div class="sheet-content minion-form-sheet">
+        <table class="villain-abilities box-border"><tbody>
+            <tr>
+                <th scope="col">{{localize "SCRPG.sheet.description"}}</th>
+                {{#if showMinionFormBonus}}<th scope="col">{{localize "SCRPG.sheet.bonus"}}</th>{{/if}}
+            </tr>
+            <tr>
+                <td><prose-mirror name="system.description" aria-label="{{localize "SCRPG.sheet.description"}}" toggled
+                    data-document-uuid="{{item.uuid}}" {{#if editable}}value="{{item.system.description}}"{{else}}disabled{{/if}}>{{{enrichedMinionFormSheetDescription}}}</prose-mirror></td>
+                {{#if showMinionFormBonus}}
+                <td class="top-align">
+                    <select name="system.bonus" aria-label="{{localize "SCRPG.sheet.bonus"}}">
+                        {{selectOptions config.bonus selected=item.system.bonus localize=true}}
+                    </select>
+                </td>
+                {{/if}}
+            </tr>
+        </tbody></table>
+    </div>
+</div>

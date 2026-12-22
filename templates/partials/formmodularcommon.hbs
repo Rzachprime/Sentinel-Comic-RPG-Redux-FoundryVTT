@@ -1,0 +1,51 @@
+{{#*inline "auxiliaryModeCard"}}
+  <div class="{{#if (eq actor.system.mode key)}}select-border{{else}}box-border{{/if}} {{band}}-abilities mode-name">
+    <input class="mode-name-input" type="text" name="system.modeName.{{key}}" value="{{lookup actor.system.modeName key}}"
+      placeholder="{{localize caption}}" aria-label="{{localize caption}}">
+    <a class="show-{{key}} mode-item" data-aux="{{key}}" title="{{localize "SCRPG.button.show"}}"
+      aria-expanded="{{#if (eq (lookup actor.system.modeDisplayed key) true)}}true{{else}}false{{/if}}" {{#if (eq (lookup actor.system.modeDisplayed key) true)}}style="color:green"{{/if}}>
+      <i class="fas fa-expand-arrows-alt" aria-hidden="true"></i>
+    </a>
+    <a class="set-mode mode-item" data-aux="{{key}}" title="{{localize "SCRPG.button.changeMode"}}"
+      {{#if (eq actor.system.mode key)}}style="color:green"{{/if}}>
+      <i class="fas fa-upload" aria-hidden="true"></i>
+    </a>
+  </div>
+  {{#if (eq (lookup actor.system.modeDisplayed key) true)}}
+    <section class="mode-card box-border {{band}}-abilities">
+      <div class="forms">
+        {{> "systems/scrpg/templates/partials/auxiliarypowers.hbs" mode=key}}
+        <div>
+          <table class="box-border">
+            <thead><tr><th scope="col">{{localize "SCRPG.abilities.description"}}</th></tr></thead>
+            <tbody><tr><td>
+              {{> "systems/scrpg/templates/partials/hero-rich-text.hbs" display=description path=descriptionPath raw=(lookup actor.system.modeDescription key)}}
+            </td></tr></tbody>
+          </table>
+        </div>
+        {{#if showAbilities}}
+          {{> "systems/scrpg/templates/partials/abilitiestable.hbs" mode=key}}
+        {{/if}}
+      </div>
+    </section>
+  {{else}}
+    <br>
+  {{/if}}
+{{/inline}}
+
+{{> auxiliaryModeCard key="main" band="green" caption="SCRPG.modes.main"
+  description=enrichedModeDescriptionMain descriptionPath="system.modeDescription.main"}}
+{{> auxiliaryModeCard key="green1" band="green" caption="SCRPG.modes.green1" showAbilities=true
+  description=enrichedModeDescriptionGreen1 descriptionPath="system.modeDescription.green1"}}
+{{#if (eq actor.system.powerless true)}}
+  {{> auxiliaryModeCard key="green2" band="green" caption="SCRPG.modes.green2" showAbilities=(eq actor.system.formchanger true)
+    description=enrichedModeDescriptionGreen2 descriptionPath="system.modeDescription.green2"}}
+{{/if}}
+{{> auxiliaryModeCard key="yellow1" band="yellow" caption="SCRPG.modes.yellow1" showAbilities=true
+  description=enrichedModeDescriptionYellow1 descriptionPath="system.modeDescription.yellow1"}}
+{{#if extendedModes}}
+  {{> auxiliaryModeCard key="yellow2" band="yellow" caption="SCRPG.modes.yellow2" showAbilities=true
+    description=enrichedModeDescriptionYellow2 descriptionPath="system.modeDescription.yellow2"}}
+  {{> auxiliaryModeCard key="red1" band="red" caption="SCRPG.modes.red1" showAbilities=true
+    description=enrichedModeDescriptionRed1 descriptionPath="system.modeDescription.red1"}}
+{{/if}}
